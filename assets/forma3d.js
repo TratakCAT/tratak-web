@@ -296,7 +296,7 @@
   }
   function slug() { return (S.nombre || 'pieza').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'pieza'; }
   function stlBlob() {
-    var n = M.n, buf = new ArrayBuffer(84 + n * 50), dv = new DataView(buf), o = 84, i, q, h = 'TRATAK CAT Taller 3D';
+    var n = M.n, buf = new ArrayBuffer(84 + n * 50), dv = new DataView(buf), o = 84, i, q, h = 'Traka - TRATAK CAT';
     for (i = 0; i < h.length; i++) dv.setUint8(i, h.charCodeAt(i));
     dv.setUint32(80, n, true);
     for (i = 0; i < n; i++) { for (q = 0; q < 3; q++) dv.setFloat32(o + q * 4, M.nor[i * 9 + q], true); for (q = 0; q < 9; q++) dv.setFloat32(o + 12 + q * 4, M.pos[i * 9 + q], true); dv.setUint16(o + 48, 0, true); o += 50; }
@@ -313,7 +313,7 @@
       }
       if (idx[0] !== idx[1] && idx[1] !== idx[2] && idx[0] !== idx[2]) fs.push('f ' + idx.join(' '));
     }
-    return new Blob(['# TRATAK CAT · Taller 3D (mm, Z arriba)\no ' + slug() + '\n' + vs.join('\n') + '\n' + fs.join('\n') + '\n'], { type: 'text/plain' });
+    return new Blob(['# Traka · TRATAK CAT (mm, Z arriba)\no ' + slug() + '\n' + vs.join('\n') + '\n' + fs.join('\n') + '\n'], { type: 'text/plain' });
   }
   function rutaOk() { if (+S.orient) { alert('La trayectoria se genera con la pieza orientada como se modeló. Pon la orientación en «Como se modeló» o exporta el STL y lamínalo en Cura.'); return null; } var p = trayectoria(); if (!p) { alert('La trayectoria en espiral solo aplica a piezas huecas. Activa «Pieza hueca» en Pared y base.'); return null; } return p; }
   function csvBlob() { var p = rutaOk(); if (!p) return null; return new Blob(['x,y,z\n' + p.pts.map(function (q) { return q[0].toFixed(3) + ',' + q[1].toFixed(3) + ',' + q[2].toFixed(3); }).join('\n') + '\n'], { type: 'text/csv' }); }
@@ -323,7 +323,7 @@
     var p = rutaOk(); if (!p) return null;
     var mo = S.maq === 'moore1', k = factorE(), f = function (v) { return v.toFixed(3); }, L = [], zmax = 0, out = false;
     p.pts.forEach(function (q) { if (q[2] > zmax) zmax = q[2]; var X = q[0] + S.cx, Y = q[1] + S.cy; if (mo && (X < 0 || X > MOORE.vol || Y < 0 || Y > MOORE.vol || q[2] > MOORE.vol)) out = true; });
-    L.push('; TRATAK CAT · Taller 3D · trayectoria en espiral de una pared (modo vaso)', '; Pieza: ' + (S.nombre || 'sin nombre') + ' · capa ' + S.capa + ' mm · cordón ' + S.pared + ' mm');
+    L.push('; Traka · TRATAK CAT · trayectoria en espiral de una pared (modo vaso)', '; Pieza: ' + (S.nombre || 'sin nombre') + ' · capa ' + S.capa + ' mm · cordón ' + S.pared + ' mm');
     if (out) L.push('; ¡ATENCIÓN! Hay puntos fuera del volumen de 180×180×180 mm. No imprimir sin corregir.');
     if (mo) {
       L.push('; Máquina: Tronxy Moore 1. Datos del manual (Slicing software settings): volumen 180×180×180 mm, origen en la esquina, Marlin, boquilla 1.5 mm, material 3.0 mm.',
@@ -418,6 +418,45 @@
     }
   }
   function bucle() { if (auto) { cam.yaw += 0.01; dibujar(); } requestAnimationFrame(bucle); }
+
+  /* ---------- registro amable antes de descargar el modelo ---------- */
+  var LEAD = { wa: '523332480698', correo: 'tratakceramics@gmail.com', ls: 'tk-traka-lead', origen: 'traka-3d' };
+  var WA_MSG = 'Hola, probé el software de modelado Traka y me gustó, quiero aprender a imprimir mi creación';
+  var leadPend = null;
+  function leadGuardado() { try { return JSON.parse(localStorage.getItem(LEAD.ls) || 'null'); } catch (e) { return null; } }
+  function conLead(fn, que) { if (leadGuardado()) { fn(); return; } leadPend = { fn: fn, que: que || '' }; abrirLead(); }
+  function abrirLead() {
+    var m = $('lead'); $('lead-form').hidden = false; $('lead-ok').hidden = true; $('lead-err').textContent = ''; m.hidden = false; document.body.style.overflow = 'hidden';
+    setTimeout(function () { $('l-nombre').focus(); }, 50);
+  }
+  function cerrarLead() { $('lead').hidden = true; document.body.style.overflow = ''; leadPend = null; }
+  function enviarLead(d) {
+    var datos = { _subject: 'Traka · nuevo registro · ' + d.nombre, _template: 'table', _captcha: 'false', nombre: d.nombre, whatsapp: d.tel || '(no dio)', correo: d.mail || '(no dio)', interes: d.interes, descarga: d.que, origen: LEAD.origen, fecha: new Date().toLocaleString('es-MX') };
+    try { fetch('https://formsubmit.co/ajax/' + LEAD.correo, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(datos) }).catch(function () {}); } catch (e) {}
+  }
+  function montarLead() {
+    var wa = 'https://wa.me/' + LEAD.wa + '?text=' + encodeURIComponent(WA_MSG);
+    $('lead-wa').href = wa; $('cta-wa').href = wa;
+    $('lead-x').onclick = cerrarLead; $('lead-cerrar').onclick = cerrarLead;
+    $('lead').addEventListener('click', function (e) { if (e.target === $('lead')) cerrarLead(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('lead').hidden) cerrarLead(); });
+    $('lead-form').onsubmit = function (e) {
+      e.preventDefault(); var err = $('lead-err');
+      if ($('l-web').value) return;
+      var nombre = $('l-nombre').value.trim(), tel = $('l-tel').value.replace(/[^\d+]/g, ''), mail = $('l-mail').value.trim();
+      if (nombre.length < 2) { err.textContent = 'Dinos cómo te llamas.'; $('l-nombre').focus(); return; }
+      var telOk = tel.replace(/\D/g, '').length >= 10, mailOk = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail);
+      if (!telOk && !mailOk) { err.textContent = 'Déjanos tu WhatsApp o tu correo (con uno basta).'; $('l-tel').focus(); return; }
+      if (tel && !telOk) { err.textContent = 'Revisa tu WhatsApp: necesita 10 dígitos.'; $('l-tel').focus(); return; }
+      if (mail && !mailOk) { err.textContent = 'Revisa tu correo.'; $('l-mail').focus(); return; }
+      var d = { nombre: nombre, tel: tel, mail: mail, interes: $('l-interes').value, que: leadPend ? leadPend.que : '' };
+      try { localStorage.setItem(LEAD.ls, JSON.stringify({ nombre: nombre, t: Date.now() })); } catch (x) {}
+      enviarLead(d);
+      var fn = leadPend && leadPend.fn; leadPend = null;
+      $('lead-form').hidden = true; $('lead-ok').hidden = false; $('lead-nom').textContent = nombre.split(' ')[0];
+      if (fn) setTimeout(fn, 200);
+    };
+  }
 
   /* ---------- UI: sliders y enlaces ---------- */
   var sync = [];
@@ -614,7 +653,7 @@
     y += 10; x.font = '700 30px system-ui,sans-serif'; x.fillStyle = '#6d49b8'; x.fillText('Método THEY (Cuevas y Pugliese, 2020)', 90, y);
     x.font = '400 28px system-ui,sans-serif'; x.fillStyle = '#241f18';
     y = envolver(x, S.they ? S.they : 'Sin notas: revisa el libro «Advanced 3D Printing with Grasshopper: Clay and FDM» para orientar tu pieza.', 90, y + 40, W - 180, 36) + 30;
-    x.font = '400 24px system-ui,sans-serif'; x.fillStyle = 'rgba(36,31,24,.7)'; x.fillText('tratakcat.com · Recursos · Taller 3D', 90, y + 10);
+    x.font = '400 24px system-ui,sans-serif'; x.fillStyle = 'rgba(36,31,24,.7)'; x.fillText('tratakcat.com · Traka · Taller 3D', 90, y + 10);
     var H2 = y + 100, o = document.createElement('canvas'); o.width = W; o.height = H2; var oc = o.getContext('2d');
     var g2 = oc.createLinearGradient(0, 0, W, H2); g2.addColorStop(0, '#c9a6ee'); g2.addColorStop(0.55, '#a9d2f0'); g2.addColorStop(1, '#c3f0b9'); oc.fillStyle = g2; oc.fillRect(0, 0, W, H2);
     oc.fillStyle = 'rgba(255,255,255,.92)'; rr(oc, 40, 40, W - 80, H2 - 80, 40); oc.fill(); oc.drawImage(c, 0, 90, W, H2 - 180, 0, 90, W, H2 - 180);
@@ -679,10 +718,11 @@
     Array.prototype.forEach.call(document.querySelectorAll('[data-v]'), function (b) { b.onclick = function () { vista(b.getAttribute('data-v')); }; });
     Array.prototype.forEach.call(document.querySelectorAll('[data-dis]'), function (b) { b.onclick = function () { aplicar(DISENOS[b.getAttribute('data-dis')]()); }; });
     $('auto').onclick = function () { auto = !auto; this.classList.toggle('on', auto); this.setAttribute('aria-pressed', auto); };
-    $('x-stl').onclick = function () { bajar(stlBlob(), slug() + '.stl'); }; $('x-obj').onclick = function () { bajar(objBlob(), slug() + '.obj'); };
+    montarLead();
+    $('x-stl').onclick = function () { conLead(function () { bajar(stlBlob(), slug() + '.stl'); }, 'STL'); }; $('x-obj').onclick = function () { conLead(function () { bajar(objBlob(), slug() + '.obj'); }, 'OBJ'); };
     $('x-png').onclick = function () { dibujar(); cv.toBlob(function (b) { bajar(b, slug() + '-captura.png'); }); };
     $('x-ficha').onclick = function () { ficha().toBlob(function (b) { bajar(b, slug() + '-ficha.png'); }); };
-    $('x-csv').onclick = function () { var b = csvBlob(); if (b) bajar(b, slug() + '-trayectoria.csv'); }; $('x-gcode').onclick = function () { var b = gcodeBlob(); if (b) bajar(b, slug() + '-trayectoria.gcode'); };
+    $('x-csv').onclick = function () { var b = csvBlob(); if (b) conLead(function () { bajar(b, slug() + '-trayectoria.csv'); }, 'CSV'); }; $('x-gcode').onclick = function () { var b = gcodeBlob(); if (b) conLead(function () { bajar(b, slug() + '-trayectoria.gcode'); }, 'G-code'); };
     $('x-azar').onclick = aleatorio; $('x-json').onclick = exportarDiseno; $('x-load').onchange = function () { if (this.files[0]) importarDiseno(this.files[0]); this.value = ''; };
     $('they-aplicar').onclick = function () { S.orient = String(theyAnalisis().o); sync.forEach(function (fn) { fn(); }); pedir(); };
     $('maq-aplicar').onclick = function () { S.maq = 'moore1'; S.capa = 0.5; S.pared = 1.5; S.cx = 90; S.cy = 90; S.avance = MOORE.pared * 60; S.flujo = 100; sync.forEach(function (fn) { fn(); }); pedir(); };
