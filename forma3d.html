@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="assets/shishi.css?v=38">
 <meta name="apple-mobile-web-app-title" content="TRATAK CAT">
 <meta name="theme-color" content="#b9edb2">
-<title>Taller 3D · TRATAK CAT</title>
+<title>Traka · Taller de modelado 3D · TRATAK CAT</title>
 <meta name="description" content="Crea figuras simples en 3D (vasos, jarrones, formas geométricas), modifica altura, perfil y textura, y exporta a STL u OBJ.">
 <style>
   :root{ --tk-ink:#241f18; --tk-mor:#6d49b8; }
@@ -48,6 +48,16 @@
   .ed{ margin-top:12px; } .ed .edt{ display:block; margin-bottom:4px; font-size:14px; } .edc{ width:100%; max-width:320px; aspect-ratio:1; border-radius:16px; touch-action:none; display:block; cursor:crosshair; }
   .theyg{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:8px 0; } .theyg div{ background:#f4f0fb; border-radius:14px; padding:8px 10px; font-size:13px; line-height:1.35; } .theyg b{ display:block; font:700 26px Georgia,serif; color:var(--tk-mor); }
   .b.ch{ font-size:12px; padding:5px 9px; } label.b{ display:inline-block; }
+  .lead{ position:fixed; inset:0; z-index:100000; background:rgba(36,31,24,.55); display:flex; align-items:center; justify-content:center; padding:16px; overflow:auto; }
+  .lead .box{ background:#fff; border-radius:26px; max-width:430px; width:100%; padding:24px 22px 20px; box-shadow:0 24px 70px rgba(36,31,24,.4); position:relative; color:var(--tk-ink); font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; background-image:linear-gradient(180deg,#f1eaff,#fff 38%); }
+  .lead h2{ font-family:Georgia,serif; font-weight:400; font-size:26px; margin:0 0 6px; line-height:1.1; } .lead p{ margin:0 0 8px; font-size:15px; line-height:1.45; }
+  .lead input,.lead select{ width:100%; font:inherit; font-size:16px; padding:11px 12px; border-radius:14px; border:1.5px solid rgba(36,31,24,.22); background:#fff; color:var(--tk-ink); box-sizing:border-box; }
+  .lead label{ display:block; font-size:13.5px; font-weight:600; margin-top:10px; margin-bottom:3px; }
+  .lead .x{ position:absolute; right:12px; top:10px; border:0; background:none; font-size:24px; cursor:pointer; color:var(--tk-ink); opacity:.55; }
+  .lead .go{ width:100%; margin-top:14px; border:0; border-radius:999px; background:var(--tk-ink); color:#fff; font:inherit; font-weight:700; font-size:16px; padding:13px; cursor:pointer; }
+  .lead .wa{ display:block; text-align:center; text-decoration:none; margin-top:12px; border-radius:999px; background:#1fa855; color:#fff; font-weight:700; padding:13px; font-size:16px; }
+  .lead .nota{ font-size:12.5px; opacity:.7; margin-top:10px; line-height:1.4; } .lead .err{ color:#b3261e; font-size:14px; min-height:18px; margin-top:6px; font-weight:600; }
+  .lead .fino{ display:block; width:100%; margin-top:8px; border:0; background:none; font:inherit; font-size:14px; cursor:pointer; text-decoration:underline; color:var(--tk-ink); opacity:.7; }
   [hidden]{ display:none !important; }
 </style>
 </head>
@@ -57,7 +67,8 @@
 <div class="app">
   <div class="card">
     <span class="tag">Recursos · Taller 3D</span>
-    <h1>Diseña una forma, <em>gírala y expórtala</em></h1>
+    <h1>Traka</h1>
+    <p style="font-size:19px;font-family:Georgia,serif;margin-bottom:10px">Diseña una forma, <em style="color:var(--tk-mor)">gírala y expórtala</em></p>
     <p>Dibuja la base y la boca de tu pieza y mira cómo se transforma. Suma texturas coralinas, cuentas o tu propio dibujo, ondula las capas para impresión no plana y exporta STL, OBJ o trayectoria. Cambia altura, perfil, pared y textura, y descarga tu modelo en STL u OBJ para llevarlo a tu laminador.</p>
     <p class="suave">Las medidas están en milímetros. Arrastra para girar, rueda o pellizca para acercar.</p>
   </div>
@@ -176,11 +187,40 @@
       </div>
     </div>
   </div>
+  <div class="card" style="background-image:linear-gradient(135deg,#efe7ff,#e3f0ff 55%,#e4f7ea)"><h2>¿Quieres imprimir tu creación?</h2>
+    <p>En TRATAK CAT damos cursos para aprender a imprimir en <b>LDM con cerámica</b> y con <b>biomateriales</b>. Lleva tu diseño de la pantalla a la mesa, con ayuda de quien lo hace todos los días.</p>
+    <a class="b g" id="cta-wa" href="#" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none">Escríbenos por WhatsApp</a>
+  </div>
   <div class="card"><h2>Fuentes</h2><p class="src">1. D. García Cuevas y G. Pugliese, <i>Advanced 3D Printing with Grasshopper: Clay and FDM</i> (2020). Presentación del libro: <a href="https://www.3dwasp.com/en/3d-printing-grasshopper/" target="_blank" rel="noopener">3dwasp.com/en/3d-printing-grasshopper</a>.<br>2. Regla THEY y orientación: D. García Cuevas y G. Pugliese (2020), p. 23 (ejemplar de Gibrán).<br>3. Límite orientativo de voladizo en LDM, cercano a 30° respecto a la vertical: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11355899" target="_blank" rel="noopener">PMC11355899</a>. Depende de la arcilla y de la viscosidad: pruébalo con tu pasta.<br>4. Patrones de picos 1-0, isocurvas y atractores: D. García Cuevas y G. Pugliese (2020), capítulos con figuras en las pp. 118–155.<br>5. Perfil de la Tronxy Moore 1: <i>Moore 1 Manual</i> (Tronxy), apartados «Parameter» y «Slicing software settings» (volumen, origen, Marlin, boquilla, G-code de inicio y fin, perfil de Cura).<br>6. Texturas coralinas: modelo de reacción–difusión de Gray–Scott (J. E. Pearson, 1993, <i>Science</i> 261).</p></div>
+</div>
+<div class="lead" id="lead" hidden role="dialog" aria-modal="true" aria-labelledby="lead-t">
+  <div class="box">
+    <button type="button" class="x" id="lead-x" aria-label="Cerrar">×</button>
+    <form id="lead-form" novalidate autocomplete="on">
+      <h2 id="lead-t">Tu modelo está listo ✨</h2>
+      <p>Cuéntanos quién eres y se descarga al instante. Así sabemos para quién estamos haciendo Traka y te avisamos cuando le sumemos novedades.</p>
+      <label for="l-nombre">¿Cómo te llamas?</label><input id="l-nombre" type="text" name="name" autocomplete="given-name" maxlength="60" placeholder="Tu nombre">
+      <label for="l-tel">WhatsApp</label><input id="l-tel" type="tel" name="tel" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="33 1234 5678">
+      <label for="l-mail">Correo <span style="font-weight:400;opacity:.7">(con uno de los dos basta)</span></label><input id="l-mail" type="email" name="email" autocomplete="email" maxlength="80" placeholder="tu@correo.com">
+      <label for="l-interes">¿Qué te gustaría imprimir?</label>
+      <select id="l-interes"><option>Cerámica (LDM)</option><option>Biomateriales</option><option>Las dos cosas</option><option>Solo estoy explorando</option></select>
+      <input type="text" id="l-web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+      <div class="err" id="lead-err" role="alert"></div>
+      <button type="submit" class="go">Descargar mi modelo</button>
+      <p class="nota">Solo usamos tus datos para escribirte de Traka y de los cursos de TRATAK CAT. Nada de spam, y puedes pedirnos que los borremos cuando quieras.</p>
+    </form>
+    <div id="lead-ok" hidden>
+      <h2>¡Gracias, <span id="lead-nom"></span>! 🎉</h2>
+      <p>Tu descarga ya va en camino. No vas a tener que volver a registrarte en este dispositivo.</p>
+      <p>Si quieres llevar tu pieza a la mesa: damos cursos para <b>imprimir en LDM con cerámica y con biomateriales</b>.</p>
+      <a class="wa" id="lead-wa" href="#" target="_blank" rel="noopener">Quiero aprender a imprimir mi creación</a>
+      <button type="button" class="fino" id="lead-cerrar">Seguir modelando</button>
+    </div>
+  </div>
 </div>
 <script src="assets/site.js?v=45"></script>
 <script src="assets/shishi.js?v=38"></script>
-<script src="assets/forma3d.js?v=4"></script>
+<script src="assets/forma3d.js?v=5"></script>
 <script>
 (function () {
   fetch('content.json?_=' + Date.now()).then(function (r) { return r.json(); }).then(function (content) {
