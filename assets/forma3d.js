@@ -638,7 +638,7 @@
     var W = 1080, c = document.createElement('canvas'), L = datos(), HT = 3600; c.width = W; c.height = HT; var x = c.getContext('2d');
     var g = x.createLinearGradient(0, 0, W, HT); g.addColorStop(0, '#c9a6ee'); g.addColorStop(0.55, '#a9d2f0'); g.addColorStop(1, '#c3f0b9');
     x.fillStyle = g; x.fillRect(0, 0, W, HT); x.fillStyle = 'rgba(255,255,255,.92)'; rr(x, 40, 40, W - 80, HT - 80, 40); x.fill();
-    x.fillStyle = '#241f18'; x.font = '700 26px system-ui,sans-serif'; x.fillText('TRATAK CAT · TALLER 3D', 90, 110);
+    x.fillStyle = '#241f18'; x.font = '700 26px system-ui,sans-serif'; x.fillText('TRAKA · TALLER 3D', 90, 110);
     x.font = '400 64px Georgia,serif'; var y = envolver(x, S.nombre || 'Mi pieza', 90, 190, W - 180, 70);
     var sz = 900, ix = (W - sz) / 2; x.fillStyle = '#efeaf8'; rr(x, ix, y + 10, sz, sz, 30); x.fill(); x.drawImage(cv, ix, y + 10, sz, sz); nPath = np; dibujar(); y += sz + 50;
     var ms = 200; x.fillStyle = '#efeaf8'; rr(x, 90, y, ms + 40, ms + 70, 24); x.fill(); rr(x, 90 + ms + 70, y, ms + 40, ms + 70, 24); x.fill();
@@ -650,7 +650,7 @@
     y += 10; x.font = '700 30px system-ui,sans-serif'; x.fillStyle = '#6d49b8'; x.fillText('Método THEY (Cuevas y Pugliese, 2020)', 90, y);
     x.font = '400 28px system-ui,sans-serif'; x.fillStyle = '#241f18';
     y = envolver(x, S.they ? S.they : 'Sin notas: revisa el libro «Advanced 3D Printing with Grasshopper: Clay and FDM» para orientar tu pieza.', 90, y + 40, W - 180, 36) + 30;
-    x.font = '400 24px system-ui,sans-serif'; x.fillStyle = 'rgba(36,31,24,.7)'; x.fillText('tratakcat.com · Traka · Taller 3D', 90, y + 10);
+    x.font = '400 24px system-ui,sans-serif'; x.fillStyle = 'rgba(36,31,24,.7)'; x.fillText('Traka · Taller 3D · tratakcat.com/traka', 90, y + 10);
     var H2 = y + 100, o = document.createElement('canvas'); o.width = W; o.height = H2; var oc = o.getContext('2d');
     var g2 = oc.createLinearGradient(0, 0, W, H2); g2.addColorStop(0, '#c9a6ee'); g2.addColorStop(0.55, '#a9d2f0'); g2.addColorStop(1, '#c3f0b9'); oc.fillStyle = g2; oc.fillRect(0, 0, W, H2);
     oc.fillStyle = 'rgba(255,255,255,.92)'; rr(oc, 40, 40, W - 80, H2 - 80, 40); oc.fill(); oc.drawImage(c, 0, 90, W, H2 - 180, 0, 90, W, H2 - 180);
