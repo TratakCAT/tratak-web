@@ -431,7 +431,7 @@
   }
   function cerrarLead() { $('lead').hidden = true; document.body.style.overflow = ''; leadPend = null; }
   function enviarLead(d) {
-    var datos = { _subject: 'Traka · nuevo registro · ' + d.nombre, _template: 'table', _captcha: 'false', nombre: d.nombre, whatsapp: d.tel || '(no dio)', correo: d.mail || '(no dio)', interes: d.interes, descarga: d.que, origen: LEAD.origen, fecha: new Date().toLocaleString('es-MX') };
+    var datos = { _subject: 'Traka · nuevo registro · ' + d.nombre, _template: 'table', _captcha: 'false', nombre: d.nombre, whatsapp: d.tel, interes: d.interes, descarga: d.que, origen: LEAD.origen, fecha: new Date().toLocaleString('es-MX') };
     try { fetch('https://formsubmit.co/ajax/' + LEAD.correo, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(datos) }).catch(function () {}); } catch (e) {}
   }
   function montarLead() {
@@ -443,13 +443,10 @@
     $('lead-form').onsubmit = function (e) {
       e.preventDefault(); var err = $('lead-err');
       if ($('l-web').value) return;
-      var nombre = $('l-nombre').value.trim(), tel = $('l-tel').value.replace(/[^\d+]/g, ''), mail = $('l-mail').value.trim();
+      var nombre = $('l-nombre').value.trim(), tel = $('l-tel').value.replace(/[^\d+]/g, '');
       if (nombre.length < 2) { err.textContent = 'Dinos cómo te llamas.'; $('l-nombre').focus(); return; }
-      var telOk = tel.replace(/\D/g, '').length >= 10, mailOk = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail);
-      if (!telOk && !mailOk) { err.textContent = 'Déjanos tu WhatsApp o tu correo (con uno basta).'; $('l-tel').focus(); return; }
-      if (tel && !telOk) { err.textContent = 'Revisa tu WhatsApp: necesita 10 dígitos.'; $('l-tel').focus(); return; }
-      if (mail && !mailOk) { err.textContent = 'Revisa tu correo.'; $('l-mail').focus(); return; }
-      var d = { nombre: nombre, tel: tel, mail: mail, interes: $('l-interes').value, que: leadPend ? leadPend.que : '' };
+      if (tel.replace(/\D/g, '').length < 10) { err.textContent = 'Déjanos tu WhatsApp con 10 dígitos para mandarte la descarga y novedades.'; $('l-tel').focus(); return; }
+      var d = { nombre: nombre, tel: tel, interes: $('l-interes').value, que: leadPend ? leadPend.que : '' };
       try { localStorage.setItem(LEAD.ls, JSON.stringify({ nombre: nombre, t: Date.now() })); } catch (x) {}
       enviarLead(d);
       var fn = leadPend && leadPend.fn; leadPend = null;

@@ -200,8 +200,7 @@
       <h2 id="lead-t">Tu modelo está listo ✨</h2>
       <p>Cuéntanos quién eres y se descarga al instante. Así sabemos para quién estamos haciendo Traka y te avisamos cuando le sumemos novedades.</p>
       <label for="l-nombre">¿Cómo te llamas?</label><input id="l-nombre" type="text" name="name" autocomplete="given-name" maxlength="60" placeholder="Tu nombre">
-      <label for="l-tel">WhatsApp</label><input id="l-tel" type="tel" name="tel" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="33 1234 5678">
-      <label for="l-mail">Correo <span style="font-weight:400;opacity:.7">(con uno de los dos basta)</span></label><input id="l-mail" type="email" name="email" autocomplete="email" maxlength="80" placeholder="tu@correo.com">
+      <label for="l-tel">Tu WhatsApp</label><input id="l-tel" type="tel" name="tel" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="33 1234 5678">
       <label for="l-interes">¿Qué te gustaría imprimir?</label>
       <select id="l-interes"><option>Cerámica (LDM)</option><option>Biomateriales</option><option>Las dos cosas</option><option>Solo estoy explorando</option></select>
       <input type="text" id="l-web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
@@ -220,7 +219,7 @@
 </div>
 <script src="assets/site.js?v=45"></script>
 <script src="assets/shishi.js?v=38"></script>
-<script src="assets/forma3d.js?v=5"></script>
+<script src="assets/forma3d.js?v=6"></script>
 <script>
 (function () {
   fetch('content.json?_=' + Date.now()).then(function (r) { return r.json(); }).then(function (content) {
