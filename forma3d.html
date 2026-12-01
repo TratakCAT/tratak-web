@@ -88,7 +88,8 @@
       <details class="pn"><summary>3 · Silueta (perfil)</summary>
         <label class="fl">Silueta de partida</label>
         <select id="pre"></select>
-        <p class="suave" style="margin-top:6px">A es la boca (arriba) y E la base. Cada control es el ancho en ese punto, en % del diámetro.</p>
+        <p class="suave" style="margin-top:6px">A es la boca (arriba) y la última letra es la base. Cada control es el ancho en ese punto, en % del diámetro. Puedes tener de 2 hasta 26 controles (A–Z) para siluetas más detalladas.</p>
+        <div class="vbar"><button type="button" class="b" id="prof-mas">+ Añadir letra</button><button type="button" class="b" id="prof-menos">− Quitar letra</button><span class="suave" id="prof-n"></span></div>
         <div id="c-perfil"></div>
         <label class="check"><input type="checkbox" id="suave"> Suavizar con B-spline</label>
         <svg id="svgp" viewBox="0 0 200 120" style="width:100%;max-height:120px;margin-top:6px"></svg>
@@ -179,7 +180,7 @@
 </div>
 <script src="assets/site.js?v=45"></script>
 <script src="assets/shishi.js?v=38"></script>
-<script src="assets/forma3d.js?v=3"></script>
+<script src="assets/forma3d.js?v=4"></script>
 <script>
 (function () {
   fetch('content.json?_=' + Date.now()).then(function (r) { return r.json(); }).then(function (content) {
