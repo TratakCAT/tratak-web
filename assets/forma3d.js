@@ -86,7 +86,7 @@
       pstyle: 'liso', pinv: false, prx: 1, pry: 1, mask: null,
       ondA: 0, ondN: 3, ondG: 0,
       color: '#c98f6a', capa: 1, dens: 0, nombre: '', they: '',
-      verPath: false, avance: 1200, epm: 0, cx: 90, cy: 90, maq: 'moore1', flujo: 100, orient: '0'
+      verPath: false, avance: 1200, epm: 0, cx: 90, cy: 90, maq: 'moore1', adapt: true, flujo: 100, orient: '0'
     };
   }
   var S = porDefecto();
@@ -238,7 +238,18 @@
       len += Math.hypot(ds, dz);
       if (i > sp && ds > 0.3 && ds < 6 * paso) { var an = Math.abs(Math.atan2(dz, ds)) * 180 / Math.PI; if (an > tilt) tilt = an; }
     }
-    return { pts: P, len: len, tilt: tilt, nb: nb, rev: rev };
+    /* extrusión adaptativa: espesor local de capa = separación vertical con la vuelta de arriba × cos(inclinación del tramo) */
+    var esc = new Array(P.length), emin = 1, emax = 1;
+    for (i = 0; i < P.length; i++) {
+      var f1 = 1;
+      if (i > sp && i + 1 < P.length) {
+        var ia = i - sp, ia2 = ia + K, ib = sp + (ia2 < rev * K ? ia2 : ia - K), dzv = Math.abs(P[ib][2] - P[i][2]), nx = P[Math.min(P.length - 1, i + 1)], dd = Math.hypot(nx[0] - P[i][0], nx[1] - P[i][1]), gm = Math.atan2(Math.abs(nx[2] - P[i][2]), Math.max(dd, 1e-6));
+        if (ib >= sp && ib !== i && dd > 0.05 && dd < 6 * paso) { f1 = Math.max(0.3, Math.min(1.6, (dzv / cap) * Math.cos(gm))); }
+        if (f1 < emin) emin = f1; if (f1 > emax) emax = f1;
+      }
+      esc[i] = f1;
+    }
+    return { pts: P, len: len, tilt: tilt, nb: nb, rev: rev, esc: esc, emin: emin, emax: emax };
   }
 
   function construir() {
@@ -324,6 +335,7 @@
     var mo = S.maq === 'moore1', k = factorE(), f = function (v) { return v.toFixed(3); }, L = [], zmax = 0, out = false;
     p.pts.forEach(function (q) { if (q[2] > zmax) zmax = q[2]; var X = q[0] + S.cx, Y = q[1] + S.cy; if (mo && (X < 0 || X > MOORE.vol || Y < 0 || Y > MOORE.vol || q[2] > MOORE.vol)) out = true; });
     L.push('; Traka · TRATAK CAT · trayectoria en espiral de una pared (modo vaso)', '; Pieza: ' + (S.nombre || 'sin nombre') + ' · capa ' + S.capa + ' mm · cordón ' + S.pared + ' mm');
+    if (S.adapt && p.emax - p.emin > 0.01) L.push('; Extrusión adaptativa: E por punto × espesor local de capa (' + Math.round(p.emin * 100) + ' % a ' + Math.round(p.emax * 100) + ' % del nominal). Apágala en el panel para flujo constante.');
     if (out) L.push('; ¡ATENCIÓN! Hay puntos fuera del volumen de 180×180×180 mm. No imprimir sin corregir.');
     if (mo) {
       L.push('; Máquina: Tronxy Moore 1. Datos del manual (Slicing software settings): volumen 180×180×180 mm, origen en la esquina, Marlin, boquilla 1.5 mm, material 3.0 mm.',
@@ -339,7 +351,7 @@
     L.push('G0 X' + f(first[0] + S.cx) + ' Y' + f(first[1] + S.cy) + Fv, 'G0 Z' + f(first[2]) + Fv);
     p.pts.forEach(function (q, i) {
       var es = '';
-      if (prev && k > 0) { var dE = Math.hypot(q[0] - prev[0], q[1] - prev[1], q[2] - prev[2]) * k; if (mo) { e += dE; es = ' E' + e.toFixed(4); } else es = ' E' + dE.toFixed(4); }
+      if (prev && k > 0) { var dE = Math.hypot(q[0] - prev[0], q[1] - prev[1], q[2] - prev[2]) * k * (S.adapt ? p.esc[i] : 1); if (mo) { e += dE; es = ' E' + e.toFixed(4); } else es = ' E' + dE.toFixed(4); }
       L.push('G1 X' + f(q[0] + S.cx) + ' Y' + f(q[1] + S.cy) + ' Z' + f(q[2]) + es + (i === 0 ? Fw : '')); prev = q;
     });
     if (mo) L.push('M104 S0', 'M140 S0', ';Retract the filament', 'G92 E1', 'G1 E-1 F300', 'G1 Z' + f(Math.min(MOORE.vol, zmax + 20)) + ' F6000 ;separar la plataforma antes de volver a casa', 'G28 X0 Y0');
@@ -614,7 +626,7 @@
     var bw = M.bbox[1][0] - M.bbox[0][0], bd = M.bbox[1][1] - M.bbox[0][1], bh = M.bbox[1][2];
     if (S.maq === 'moore1' && (bw > MOORE.vol || bd > MOORE.vol || bh > MOORE.vol)) al.push('Tu pieza mide ' + f1(bw) + ' × ' + f1(bd) + ' × ' + f1(bh) + ' mm y la Moore 1 imprime hasta 180 × 180 × 180 mm (manual). Redúcela.');
     if (+S.orient && (S.verPath || S.ondA)) al.push('La trayectoria solo se genera con la orientación «como se modeló».');
-    if (S.ondA && !+S.orient) al.push('Con ondas de capa de ' + f1(S.ondA) + ' mm necesitas un laminador o trayectoria no plana. La inclinación máxima de la trayectoria es ' + f1(M.path ? M.path.tilt : 0) + '°; compárala con el ángulo libre de tu boquilla.');
+    if (S.ondA && !+S.orient) al.push('Con ondas de capa de ' + f1(S.ondA) + ' mm necesitas un laminador o trayectoria no plana. La inclinación máxima de la trayectoria es ' + f1(M.path ? M.path.tilt : 0) + '°; compárala con el ángulo libre de tu boquilla.' + (M.path && S.adapt ? ' Extrusión adaptativa: el flujo varía entre ' + Math.round(M.path.emin * 100) + ' % y ' + Math.round(M.path.emax * 100) + ' % del nominal según el espesor local de capa.' : ' Extrusión adaptativa apagada: el flujo es constante.'));
     $('alertas').innerHTML = al.map(function (t, i) { return '<div class="aviso' + (i === 0 && M.voladizo <= 30 ? ' ok' : '') + '">' + t + '</div>'; }).join('');
     var s = $('svgp'), pts = [], i, ctl = '';
     for (i = 0; i <= 40; i++) { var t = i / 40, hw = radioPerfil(t) / 150 * 80; pts.push([100 + hw, 110 - t * 100]); }
@@ -623,7 +635,7 @@
     s.innerHTML = '<line x1="100" y1="6" x2="100" y2="112" stroke="#999" stroke-dasharray="3 3"/><polygon points="' + L2.concat(R2).join(' ') + '" fill="rgba(109,73,184,.12)" stroke="#6d49b8" stroke-width="1.6"/>' + ctl;
     var an2 = theyAnalisis(); $('they-an').innerHTML = '<div class="aviso ok"><b>' + an2.t + '.</b> ' + an2.txt + '</div>'; $('they-aplicar').disabled = String(an2.o) === String(+S.orient || 0);
     $('maq-info').innerHTML = S.maq === 'moore1' ? 'Moore 1 (manual): volumen 180×180×180 mm, boquilla 1.5 mm, material 3.0 mm, Marlin, origen en la esquina. Extrusión automática: <b>' + factorE().toFixed(4) + '</b> mm de E por mm (cordón × capa ÷ (π·1.5²) × flujo). El manual usa cordón 1.5 y capa 0.5' + (Math.abs(S.pared - 1.5) > 0.3 || Math.abs(S.capa - 0.5) > 0.05 ? '; tu pieza usa cordón ' + f1(S.pared) + ' y capa ' + f1(S.capa) + '.' : '.') : 'Perfil genérico: tú pones el factor de extrusión (E relativo).';
-    $('g-gen').hidden = S.maq === 'moore1'; $('g-flujo').hidden = S.maq !== 'moore1';
+    $('g-gen').hidden = S.maq === 'moore1'; $('g-adapt').hidden = !(S.ondA > 0); $('g-flujo').hidden = S.maq !== 'moore1';
     $('tx-coral').hidden = ['coral', 'manchas', 'laberinto'].indexOf(S.tex) < 0; $('tx-picos').hidden = S.tex !== 'picos'; $('tx-patron').hidden = S.tex !== 'patron';
   }
   function envolver(ctx, txt, x, y, maxW, lh) {
@@ -707,7 +719,7 @@
     enlazar('picos', 'picos', 'txt'); enlazar('picosSuave', 'picosSuave', 'chk'); slider($('c-picos'), 'desf', 'Desfase por capa', -1, 1, 0.05, '');
     enlazar('pstyle', 'pstyle', 'sel'); enlazar('pinv', 'pinv', 'chk'); slider($('c-patron'), 'prx', 'Repeticiones alrededor', 1, 8, 1, ''); slider($('c-patron'), 'pry', 'Repeticiones en altura', 1, 8, 1, '');
     slider($('c-nop'), 'ondA', 'Amplitud de la onda (Z)', 0, 20, 0.5, ' mm'); slider($('c-nop'), 'ondN', 'Número de ondas', 1, 12, 1, ''); slider($('c-nop'), 'ondG', 'Giro de la onda con la altura', -2, 2, 0.1, '');
-    enlazar('maq', 'maq', 'sel'); enlazar('flujo', 'flujo', 'numv'); enlazar('orient', 'orient', 'sel'); enlazar('verPath', 'verPath', 'chk'); enlazar('avance', 'avance', 'numv'); enlazar('epm', 'epm', 'numv'); enlazar('cx', 'cx', 'num'); enlazar('cy', 'cy', 'num');
+    enlazar('maq', 'maq', 'sel'); enlazar('flujo', 'flujo', 'numv'); enlazar('adapt', 'adapt', 'chk'); enlazar('orient', 'orient', 'sel'); enlazar('verPath', 'verPath', 'chk'); enlazar('avance', 'avance', 'numv'); enlazar('epm', 'epm', 'numv'); enlazar('cx', 'cx', 'num'); enlazar('cy', 'cy', 'num');
     enlazar('color', 'color', 'sel'); enlazar('capa', 'capa', 'numv'); enlazar('dens', 'dens', 'numv'); enlazar('nombre', 'nombre', 'txt');
     $('they').value = S.they; $('they').oninput = function () { S.they = this.value; guardar(); }; sync.push(function () { $('they').value = S.they; });
     montarMask();
