@@ -73,7 +73,9 @@
     esfera: { n: 'Esfera / huevo', v: [30, 80, 100, 80, 30] }, reloj: { n: 'Reloj de arena', v: [90, 50, 25, 50, 90] },
     custom: { n: 'Personalizada', v: null }
   };
-  var LET = ['A · boca', 'B', 'C', 'D', 'E · base'];
+  var PMIN = 2, PMAX = 26;
+  function letra(i, n) { return String.fromCharCode(65 + i) + (i === 0 ? ' · boca' : i === n - 1 ? ' · base' : ''); }
+  function remuestrea(v, n) { var o = [], m = v.length; for (var i = 0; i < n; i++) { var x = n === 1 ? 0 : i * (m - 1) / (n - 1), a = Math.floor(x), b = Math.min(m - 1, a + 1), f = x - a; o.push(Math.round((v[a] * (1 - f) + v[b] * f) * 10) / 10); } return o; }
   function porDefecto() {
     return {
       D: 80, H: 100, sx: 100, sy: 100, tw: 0,
@@ -93,7 +95,7 @@
     if (!obj) return;
     for (var k in obj) if (k in S && k !== 'sb' && k !== 'st') S[k] = obj[k];
     ['sb', 'st'].forEach(function (k) { if (validaForma(obj[k])) S[k] = refrescar({ v: obj[k].v, s: !!obj[k].s, n: obj[k].n || 'Personalizada' }); });
-    if (!Array.isArray(S.prof) || S.prof.length !== 5) S.prof = PRESETS.jarron.v.slice();
+    if (!Array.isArray(S.prof) || S.prof.length < PMIN || S.prof.length > PMAX || S.prof.some(function (x) { return !isFinite(x); })) S.prof = PRESETS.jarron.v.slice();
     if (!PRESETS[S.pre]) S.pre = 'custom';
   }
   try { var gs = JSON.parse(localStorage.getItem(LS) || 'null'); if (gs && gs.maq == null) { gs.avance = 1200; gs.cx = 90; gs.cy = 90; } fusionar(gs); } catch (e) {}
@@ -104,9 +106,9 @@
   function sstep(a, b, x) { x = Math.max(0, Math.min(1, (x - a) / (b - a))); return x * x * (3 - 2 * x); }
   function ease(t) { switch (S.trans) { case 'lineal': return t; case 'tarde': return t * t; case 'pronto': return Math.sqrt(t); default: return t * t * (3 - 2 * t); } }
   function radioPerfil(t) {
-    var v = S.prof.slice().reverse();
-    if (!S.suave) { var s = t * 4, i = Math.min(3, Math.floor(s)), f = s - i; return v[i] * (1 - f) + v[i + 1] * f; }
-    var P = [v[0], v[0]].concat(v, [v[4], v[4]]), seg = P.length - 3, s2 = t * seg, j = Math.min(seg - 1, Math.floor(s2)), u = s2 - j, u2 = u * u, u3 = u2 * u;
+    var v = S.prof.slice().reverse(), n = v.length;
+    if (!S.suave) { var s = t * (n - 1), i = Math.min(n - 2, Math.floor(s)), f = s - i; return v[i] * (1 - f) + v[i + 1] * f; }
+    var P = [v[0], v[0]].concat(v, [v[n - 1], v[n - 1]]), seg = P.length - 3, s2 = t * seg, j = Math.min(seg - 1, Math.floor(s2)), u = s2 - j, u2 = u * u, u3 = u2 * u;
     return P[j] * (1 - 3 * u + 3 * u2 - u3) / 6 + P[j + 1] * (4 - 6 * u2 + 3 * u3) / 6 + P[j + 2] * (1 + 3 * u + 3 * u2 - 3 * u3) / 6 + P[j + 3] * u3 / 6;
   }
   function mulberry(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
@@ -421,16 +423,17 @@
   var sync = [];
   function slider(parent, key, label, min, max, step, unit) {
     var d = document.createElement('div'); d.className = 'ctl'; var idx = null;
-    if (/^prof\d$/.test(key)) { idx = +key.slice(4); key = 'prof'; }
+    if (/^prof\d+$/.test(key)) { idx = +key.slice(4); key = 'prof'; }
     d.innerHTML = '<label>' + label + '<output></output></label><input type="range" min="' + min + '" max="' + max + '" step="' + step + '">';
     var inp = d.querySelector('input'), out = d.querySelector('output');
-    function pon() { var v = idx == null ? S[key] : S.prof[idx]; inp.value = v; out.textContent = v + unit; }
+    function pon() { if (idx != null && S.prof[idx] == null) return; var v = idx == null ? S[key] : S.prof[idx]; inp.value = v; out.textContent = v + unit; }
     inp.addEventListener('input', function () {
       var v = parseFloat(inp.value); out.textContent = v + unit;
       if (idx == null) S[key] = v; else { S.prof[idx] = v; S.pre = 'custom'; $('pre').value = 'custom'; }
       if (key === 'prx' || key === 'pry') maskSucia = true;
       pedir();
     });
+    if (idx != null) pon.prof = true;
     parent.appendChild(d); sync.push(pon); pon();
   }
   function enlazar(id, key, tipo) {
@@ -551,7 +554,7 @@
     var L = [
       ['Base → boca', (S.sb.n || 'Personalizada') + ' → ' + (S.st.n || 'Personalizada') + ' · transición ' + TRANS[S.trans].toLowerCase()],
       ['Medidas', f1(W) + ' × ' + f1(Dp) + ' × ' + f1(M.bbox[1][2]) + ' mm (ancho × fondo × alto)'],
-      ['Silueta', PRESETS[S.pre].n + ' · A–E: ' + S.prof.join(' / ') + ' %' + (S.suave ? ' (B-spline)' : '')],
+      ['Silueta', PRESETS[S.pre].n + ' · A–' + String.fromCharCode(64 + S.prof.length) + ': ' + S.prof.join(' / ') + ' %' + (S.suave ? ' (B-spline)' : '')],
       ['Escala X / Y', S.sx + ' % / ' + S.sy + ' %' + (S.tw ? ' · torsión ' + S.tw + '°' : '')],
       ['Pared y base', S.hueco ? f1(S.pared) + ' mm de pared · ' + f1(S.base) + ' mm de base' : 'Pieza maciza'],
       ['Textura', tx + (S.tex === 'lisa' ? '' : ' · relieve ' + f1(S.amp) + ' mm · frecuencia ' + S.frec)]
@@ -580,7 +583,7 @@
     var s = $('svgp'), pts = [], i, ctl = '';
     for (i = 0; i <= 40; i++) { var t = i / 40, hw = radioPerfil(t) / 150 * 80; pts.push([100 + hw, 110 - t * 100]); }
     var L2 = pts.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }), R2 = pts.map(function (p) { return (200 - p[0]).toFixed(1) + ',' + p[1].toFixed(1); }).reverse();
-    for (i = 0; i < 5; i++) { var tt = 1 - i / 4, hx = 100 + S.prof[i] / 150 * 80, hy = 110 - tt * 100; ctl += '<circle cx="' + hx + '" cy="' + hy + '" r="3.5" fill="#6d49b8"/><text x="' + (hx + 6) + '" y="' + (hy + 4) + '" font-size="9" fill="#241f18">' + 'ABCDE'[i] + '</text>'; }
+    var np = S.prof.length; for (i = 0; i < np; i++) { var tt = 1 - i / (np - 1), hx = 100 + S.prof[i] / 150 * 80, hy = 110 - tt * 100; ctl += '<circle cx="' + hx + '" cy="' + hy + '" r="' + (np > 12 ? 2.2 : 3.5) + '" fill="#6d49b8"/>' + (np > 12 && i % 5 && i !== np - 1 ? '' : '<text x="' + (hx + 6) + '" y="' + (hy + 4) + '" font-size="9" fill="#241f18">' + String.fromCharCode(65 + i) + '</text>'); }
     s.innerHTML = '<line x1="100" y1="6" x2="100" y2="112" stroke="#999" stroke-dasharray="3 3"/><polygon points="' + L2.concat(R2).join(' ') + '" fill="rgba(109,73,184,.12)" stroke="#6d49b8" stroke-width="1.6"/>' + ctl;
     var an2 = theyAnalisis(); $('they-an').innerHTML = '<div class="aviso ok"><b>' + an2.t + '.</b> ' + an2.txt + '</div>'; $('they-aplicar').disabled = String(an2.o) === String(+S.orient || 0);
     $('maq-info').innerHTML = S.maq === 'moore1' ? 'Moore 1 (manual): volumen 180×180×180 mm, boquilla 1.5 mm, material 3.0 mm, Marlin, origen en la esquina. Extrusión automática: <b>' + factorE().toFixed(4) + '</b> mm de E por mm (cordón × capa ÷ (π·1.5²) × flujo). El manual usa cordón 1.5 y capa 0.5' + (Math.abs(S.pared - 1.5) > 0.3 || Math.abs(S.capa - 0.5) > 0.05 ? '; tu pieza usa cordón ' + f1(S.pared) + ' y capa ' + f1(S.capa) + '.' : '.') : 'Perfil genérico: tú pones el factor de extrusión (E relativo).';
@@ -639,7 +642,8 @@
   /* ---------- ciclo ---------- */
   function actualizar() { pend = false; construir(); if (gl) { subir(); dibujar(); } panel(); guardar(); }
   function pedir() { if (!pend) { pend = true; requestAnimationFrame(actualizar); } }
-  function todo(sincro) { if (sincro) sync.forEach(function (f) { f(); }); Object.keys(EDS).forEach(function (k) { dibujaEd(EDS[k]); }); pedir(); }
+  var rehacerPerfil = null;
+  function todo(sincro) { if (sincro && rehacerPerfil && $('c-perfil').children.length !== S.prof.length) rehacerPerfil(); if (sincro) sync.forEach(function (f) { f(); }); Object.keys(EDS).forEach(function (k) { dibujaEd(EDS[k]); }); pedir(); }
   function vista(v) { cam.zoom = 1; if (v === 'f') { cam.yaw = -Math.PI / 2; cam.pitch = 0.03; } else if (v === 'a') { cam.yaw = -Math.PI / 2; cam.pitch = 1.5; } else { cam.yaw = -50 * Math.PI / 180; cam.pitch = 28 * Math.PI / 180; } dibujar(); }
 
   function init() {
@@ -648,9 +652,18 @@
     slider(f, 'sx', 'Escala X', 50, 200, 1, ' %'); slider(f, 'sy', 'Escala Y', 50, 200, 1, ' %'); slider(f, 'tw', 'Torsión total', -360, 360, 5, '°');
     montarEditor($('ed-base'), 'sb', 'Base', ['st', 'boca']); montarEditor($('ed-boca'), 'st', 'Boca', ['sb', 'base']);
     var pre = $('pre'); Object.keys(PRESETS).forEach(function (k) { var o = document.createElement('option'); o.value = k; o.textContent = PRESETS[k].n; pre.appendChild(o); });
-    var p = $('c-perfil'); for (var i = 0; i < 5; i++) slider(p, 'prof' + i, LET[i], 10, 150, 1, ' %');
+    function montarPerfil() {
+      var p = $('c-perfil'), n = S.prof.length; p.innerHTML = ''; sync = sync.filter(function (fn) { return !fn.prof; });
+      p.style.cssText = n > 8 ? 'display:grid;grid-template-columns:1fr 1fr;gap:0 14px' : '';
+      for (var i = 0; i < n; i++) slider(p, 'prof' + i, letra(i, n), 10, 150, 1, ' %');
+      $('prof-n').textContent = n + ' controles (A–' + String.fromCharCode(64 + n) + ')';
+      $('prof-mas').disabled = n >= PMAX; $('prof-menos').disabled = n <= PMIN;
+    }
+    montarPerfil(); rehacerPerfil = montarPerfil;
+    function cambiaN(d) { var n = S.prof.length + d; if (n < PMIN || n > PMAX) return; S.prof = remuestrea(S.prof, n); S.pre = 'custom'; $('pre').value = 'custom'; montarPerfil(); pedir(); }
+    $('prof-mas').onclick = function () { cambiaN(1); }; $('prof-menos').onclick = function () { cambiaN(-1); };
     pre.value = S.pre; sync.push(function () { pre.value = S.pre; });
-    pre.onchange = function () { S.pre = pre.value; if (PRESETS[S.pre].v) { S.prof = PRESETS[S.pre].v.slice(); sync.forEach(function (fn) { fn(); }); } pedir(); };
+    pre.onchange = function () { S.pre = pre.value; if (PRESETS[S.pre].v) { S.prof = remuestrea(PRESETS[S.pre].v, S.prof.length); sync.forEach(function (fn) { fn(); }); } pedir(); };
     enlazar('suave', 'suave', 'chk'); enlazar('trans', 'trans', 'sel'); enlazar('hueco', 'hueco', 'chk');
     slider($('c-pared'), 'pared', 'Grosor de pared', 0.8, 12, 0.1, ' mm'); slider($('c-pared'), 'base', 'Grosor de base', 1, 20, 0.5, ' mm');
     enlazar('tex', 'tex', 'sel'); slider($('c-tex'), 'amp', 'Relieve (profundidad)', 0, 5, 0.1, ' mm'); slider($('c-tex'), 'frec', 'Frecuencia / repeticiones', 1, 40, 1, '');
