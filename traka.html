@@ -131,6 +131,14 @@
           <p class="suave">Lo que dibujes en negro sale en relieve. Sube también un logo o mapa en blanco y negro.</p>
           <canvas id="pm" width="256" height="128" style="width:100%;border-radius:12px;border:1.5px solid rgba(36,31,24,.25);touch-action:none;background:#fff"></canvas>
           <div class="vbar"><button type="button" class="b" id="pm-goma">Goma</button><button type="button" class="b" id="pm-borrar">Borrar</button><label class="b" style="cursor:pointer">Subir imagen<input type="file" id="pm-file" accept="image/*" hidden></label></div>
+          <div id="pm-img" hidden>
+            <p class="suave"><b>Tu imagen</b> está sobre el recuadro: arrástrala en la vista previa o usa los controles. Oscuro = relieve.</p>
+            <canvas id="pv" width="512" height="256" style="width:100%;border-radius:12px;border:1.5px solid rgba(36,31,24,.25);touch-action:none;cursor:move;background:#fff"></canvas>
+            <p class="suave" style="margin-top:4px">La vista previa es un recuadro; se repite alrededor y en altura según las repeticiones. Lo que sale por un borde entra por el opuesto.</p>
+            <div id="c-img"></div>
+            <label class="check"><input type="checkbox" id="pmir"> Voltear (espejo)</label>
+            <div class="vbar"><button type="button" class="b" id="pi-fit">Ajustar al recuadro</button><button type="button" class="b" id="pi-cen">Centrar</button><button type="button" class="b" id="pi-quitar">Quitar imagen</button></div>
+          </div>
           <label class="fl">Grosor del pincel</label><input type="range" id="pm-br" min="2" max="40" value="10" style="width:100%">
           <label class="fl">Estilo del relieve</label><select id="pstyle"><option value="liso">Liso</option><option value="cuentas">Con cuentas</option></select>
           <label class="check"><input type="checkbox" id="pinv"> Invertir (relieve donde es blanco)</label>
@@ -236,7 +244,7 @@
 </div>
 <script src="assets/site.js?v=45"></script>
 <script src="assets/shishi.js?v=38"></script>
-<script src="assets/forma3d.js?v=10"></script>
+<script src="assets/forma3d.js?v=11"></script>
 <script>
 (function () {
   fetch('content.json?_=' + Date.now()).then(function (r) { return r.json(); }).then(function (content) {
