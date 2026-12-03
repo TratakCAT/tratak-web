@@ -83,7 +83,7 @@
       sb: refrescar(forma('circ')), st: refrescar(forma('flor')), trans: 'suave',
       hueco: true, pared: 3, base: 3,
       gotas: [], tex: 'coral', amp: 1.6, frec: 3, semilla: 7, picos: '1-1-0-0', picosSuave: true, desf: 0.25,
-      pstyle: 'liso', pinv: false, prx: 1, pry: 1, mask: null,
+      pstyle: 'liso', pinv: false, prx: 1, pry: 1, mask: null, img: null, pesc: 100, pasp: 100, pdx: 50, pdy: 50, prot: 0, pskew: 0, pcon: 0, pmir: false,
       ondA: 0, ondN: 3, ondG: 0,
       color: '#c98f6a', capa: 1, dens: 0, nombre: '', they: '',
       verPath: false, avance: 1200, epm: 0, cx: 90, cy: 90, maq: 'moore1', adapt: true, flujo: 100, orient: '0'
@@ -96,6 +96,7 @@
     for (var k in obj) if (k in S && k !== 'sb' && k !== 'st') S[k] = obj[k];
     ['sb', 'st'].forEach(function (k) { if (validaForma(obj[k])) S[k] = refrescar({ v: obj[k].v, s: !!obj[k].s, n: obj[k].n || 'Personalizada' }); });
     S.gotas = (Array.isArray(S.gotas) ? S.gotas : []).filter(function (g) { return g && isFinite(g.u) && isFinite(g.z) && g.a > 0 && g.b > 0 && isFinite(g.h); }).slice(0, 80).map(function (g) { return { u: +g.u, z: +g.z, a: +g.a, b: +g.b, h: +g.h, g: !!g.g }; });
+    if (typeof S.img !== 'string' || S.img.indexOf('data:image/') !== 0) S.img = null;
     if (!Array.isArray(S.prof) || S.prof.length < PMIN || S.prof.length > PMAX || S.prof.some(function (x) { return !isFinite(x); })) S.prof = PRESETS.jarron.v.slice();
     if (!PRESETS[S.pre]) S.pre = 'custom';
   }
@@ -159,16 +160,30 @@
     PWkey = key; return (PW = w);
   }
   function picoWave(x) { var w = ondaPicos(), p = frac(x) * w.length, i = Math.floor(p), f = p - i; return w[i % w.length] * (1 - f) + w[(i + 1) % w.length] * f; }
-  var MW = 256, MH = 128, MA = null, maskSucia = true;
+  var MW = 256, MH = 128, MX = 512, MY = 256, MA = null, maskSucia = true, IMG = null, MCV = null;
+  function mascaraCompuesta() {
+    var cv = MCV || (MCV = document.createElement('canvas')); cv.width = MX; cv.height = MY; var g = cv.getContext('2d');
+    g.fillStyle = '#fff'; g.fillRect(0, 0, MX, MY);
+    if (IMG && IMG.naturalWidth) {
+      var iw = IMG.naturalWidth, ih = IMG.naturalHeight, ph = S.H / S.pry, pw = Math.PI * S.D / S.prx, hmm = ph * S.pesc / 100, wmm = hmm * (iw / ih) * S.pasp / 100, kx = MX / pw, ky = MY / ph;
+      for (var ox = -MX; ox <= MX; ox += MX) for (var oy = -MY; oy <= MY; oy += MY) {
+        g.save(); g.translate(S.pdx / 100 * MX + ox, S.pdy / 100 * MY + oy); g.scale(kx, ky); g.rotate(S.prot * Math.PI / 180); g.transform(1, 0, Math.tan(S.pskew * Math.PI / 180), 1, 0, 0);
+        if (S.pmir) g.scale(-1, 1); g.drawImage(IMG, -wmm / 2, -hmm / 2, wmm, hmm); g.restore();
+      }
+    }
+    var dw = $('pm'); if (dw) { g.globalCompositeOperation = 'multiply'; g.drawImage(dw, 0, 0, MX, MY); g.globalCompositeOperation = 'source-over'; }
+    var pv = $('pv'); if (pv && !$('pm-img').hidden) { var pg = pv.getContext('2d'); pg.drawImage(cv, 0, 0, pv.width, pv.height); pg.strokeStyle = 'rgba(109,73,184,.6)'; pg.lineWidth = 2; pg.strokeRect(1, 1, pv.width - 2, pv.height - 2); }
+    return cv;
+  }
   function maskActualizar() {
-    var c = $('pm'); if (!c) return; var d = c.getContext('2d').getImageData(0, 0, MW, MH).data, a = new Float32Array(MW * MH), i;
-    for (i = 0; i < a.length; i++) { var l = (d[i * 4] * 0.3 + d[i * 4 + 1] * 0.59 + d[i * 4 + 2] * 0.11) / 255; a[i] = S.pinv ? l : 1 - l; }
-    for (var pass = 0; pass < 2; pass++) { var b = new Float32Array(a.length); for (var y = 0; y < MH; y++) for (var x = 0; x < MW; x++) { var s = 0, n = 0; for (var dy = -1; dy <= 1; dy++) for (var dx = -1; dx <= 1; dx++) { var yy = y + dy; if (yy < 0 || yy >= MH) continue; s += a[yy * MW + (x + dx + MW) % MW]; n++; } b[y * MW + x] = s / n; } a = b; }
+    var c = $('pm'); if (!c) return; var d = mascaraCompuesta().getContext('2d').getImageData(0, 0, MX, MY).data, a = new Float32Array(MX * MY), i, kc = 1 + S.pcon / 12;
+    for (i = 0; i < a.length; i++) { var l = (d[i * 4] * 0.3 + d[i * 4 + 1] * 0.59 + d[i * 4 + 2] * 0.11) / 255; if (kc > 1) l = Math.max(0, Math.min(1, (l - 0.5) * kc + 0.5)); a[i] = S.pinv ? l : 1 - l; }
+    for (var pass = 0; pass < 2; pass++) { var b = new Float32Array(a.length); for (var y = 0; y < MY; y++) for (var x = 0; x < MX; x++) { var s = 0, n = 0; for (var dy = -1; dy <= 1; dy++) for (var dx = -1; dx <= 1; dx++) { var yy = y + dy; if (yy < 0 || yy >= MY) continue; s += a[yy * MX + (x + dx + MX) % MX]; n++; } b[y * MX + x] = s / n; } a = b; }
     MA = a; maskSucia = false;
   }
   function maskAt(u, v) {
-    if (!MA) return 0; var x = frac(u) * MW, y = Math.min(MH - 1.001, frac(v) * MH), x0 = Math.floor(x), y0 = Math.floor(y), fx = x - x0, fy = y - y0, x1 = (x0 + 1) % MW;
-    return (MA[y0 * MW + x0] * (1 - fx) + MA[y0 * MW + x1] * fx) * (1 - fy) + (MA[(y0 + 1) * MW + x0] * (1 - fx) + MA[(y0 + 1) * MW + x1] * fx) * fy;
+    if (!MA) return 0; var x = frac(u) * MX, y = Math.min(MY - 1.001, frac(v) * MY), x0 = Math.floor(x), y0 = Math.floor(y), fx = x - x0, fy = y - y0, x1 = (x0 + 1) % MX;
+    return (MA[y0 * MX + x0] * (1 - fx) + MA[y0 * MX + x1] * fx) * (1 - fy) + (MA[(y0 + 1) * MX + x0] * (1 - fx) + MA[(y0 + 1) * MX + x1] * fx) * fy;
   }
   function cuenta(gu, gv) {
     var odd = ((Math.floor(gv) % 2) + 2) % 2, du = frac(gu + 0.5 * odd) - 0.5, dv = frac(gv) - 0.5, d = Math.sqrt(du * du + dv * dv) * 2;
@@ -308,6 +323,7 @@
   }
 
   function construir() {
+    if (S.tex === 'patron') maskSucia = true;
     var t0 = performance.now(), rows = filas(), H = S.H, T = [], j, k, i, O = [];
     function tri(a, b, c) { T.push(a[0], a[1], a[2], b[0], b[1], b[2], c[0], c[1], c[2]); }
     for (j = 0; j <= rows; j++) O.push(anillo(j / rows, 0));
@@ -628,7 +644,26 @@
     function trazo(a, b) { x.strokeStyle = goma ? '#fff' : '#000'; x.lineWidth = parseFloat($('pm-br').value) || 8; x.lineCap = 'round'; x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.stroke(); maskSucia = true; }
     $('pm-goma').onclick = function () { goma = !goma; this.classList.toggle('on', goma); };
     $('pm-borrar').onclick = function () { x.fillStyle = '#fff'; x.fillRect(0, 0, MW, MH); S.mask = null; maskSucia = true; pedir(); };
-    $('pm-file').onchange = function () { var f = this.files[0]; if (!f) return; var r = new FileReader(); r.onload = function () { cargar(r.result); setTimeout(function () { S.mask = c.toDataURL('image/png'); guardar(); }, 400); }; r.readAsDataURL(f); this.value = ''; };
+    function cargarImg(src, cb) { if (!src) { IMG = null; return; } var im = new Image(); im._src = src; im.onload = function () { IMG = im; maskSucia = true; if (cb) cb(); pedir(); }; im.src = src; }
+    function ajustar() {
+      if (!IMG) return; var ph = S.H / S.pry, pw = Math.PI * S.D / S.prx, ar = IMG.naturalWidth / IMG.naturalHeight;
+      S.pesc = Math.max(5, Math.round(100 * Math.min(1, pw / (ph * ar)))); S.pasp = 100; S.pdx = 50; S.pdy = 50; S.prot = 0; S.pskew = 0; S.pmir = false; sync.forEach(function (f) { f(); }); maskSucia = true; pedir();
+    }
+    $('pm-file').onchange = function () {
+      var f = this.files[0]; if (!f) return; var r = new FileReader();
+      r.onload = function () { var im = new Image(); im.onload = function () {
+        var sc = Math.min(1, 640 / Math.max(im.naturalWidth, im.naturalHeight)), w = Math.round(im.naturalWidth * sc), h = Math.round(im.naturalHeight * sc), cc = document.createElement('canvas'); cc.width = w; cc.height = h;
+        var g = cc.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); g.drawImage(im, 0, 0, w, h); S.img = cc.toDataURL('image/jpeg', 0.85); IMG = null; $('pm-img').hidden = false; cargarImg(S.img, ajustar);
+      }; im.src = r.result; }; r.readAsDataURL(f); this.value = '';
+    };
+    $('pi-fit').onclick = ajustar; $('pi-cen').onclick = function () { S.pdx = 50; S.pdy = 50; sync.forEach(function (f) { f(); }); maskSucia = true; pedir(); };
+    $('pi-quitar').onclick = function () { S.img = null; IMG = null; $('pm-img').hidden = true; maskSucia = true; pedir(); };
+    var pv = $('pv'), arr = null;
+    pv.addEventListener('pointerdown', function (e) { if (!IMG) return; pv.setPointerCapture(e.pointerId); arr = [e.clientX, e.clientY]; });
+    pv.addEventListener('pointermove', function (e) { if (!arr) return; var r = pv.getBoundingClientRect(); S.pdx = Math.max(0, Math.min(100, S.pdx + (e.clientX - arr[0]) / r.width * 100)); S.pdy = Math.max(0, Math.min(100, S.pdy + (e.clientY - arr[1]) / r.height * 100)); arr = [e.clientX, e.clientY]; sync.forEach(function (f) { f(); }); maskSucia = true; pedir(); });
+    pv.addEventListener('pointerup', function () { arr = null; }); pv.addEventListener('pointercancel', function () { arr = null; });
+    if (S.img) cargarImg(S.img);
+    sync.push(function () { $('pm-img').hidden = !S.img; if (S.img) { if (!IMG || IMG._src !== S.img) cargarImg(S.img); } else IMG = null; maskSucia = true; });
     sync.push(function () { if (S.mask) cargar(S.mask); else { x.fillStyle = '#fff'; x.fillRect(0, 0, MW, MH); maskSucia = true; } });
   }
 
@@ -691,7 +726,7 @@
     var an2 = theyAnalisis(); $('they-an').innerHTML = '<div class="aviso ok"><b>' + an2.t + '.</b> ' + an2.txt + '</div>'; $('they-aplicar').disabled = String(an2.o) === String(+S.orient || 0);
     $('maq-info').innerHTML = S.maq === 'moore1' ? 'Moore 1 (manual): volumen 180×180×180 mm, boquilla 1.5 mm, material 3.0 mm, Marlin, origen en la esquina. Extrusión automática: <b>' + factorE().toFixed(4) + '</b> mm de E por mm (cordón × capa ÷ (π·1.5²) × flujo). El manual usa cordón 1.5 y capa 0.5' + (Math.abs(S.pared - 1.5) > 0.3 || Math.abs(S.capa - 0.5) > 0.05 ? '; tu pieza usa cordón ' + f1(S.pared) + ' y capa ' + f1(S.capa) + '.' : '.') : 'Perfil genérico: tú pones el factor de extrusión (E relativo).';
     $('g-gen').hidden = S.maq === 'moore1'; $('g-adapt').hidden = !(S.ondA > 0); $('g-flujo').hidden = S.maq !== 'moore1';
-    $('tx-coral').hidden = ['coral', 'manchas', 'laberinto'].indexOf(S.tex) < 0; $('tx-sem').hidden = ['celdas', 'grietas', 'corteza', 'dunas'].indexOf(S.tex) < 0; $('tx-picos').hidden = S.tex !== 'picos'; $('tx-patron').hidden = S.tex !== 'patron';
+    $('tx-coral').hidden = ['coral', 'manchas', 'laberinto'].indexOf(S.tex) < 0; $('tx-sem').hidden = ['celdas', 'grietas', 'corteza', 'dunas'].indexOf(S.tex) < 0; $('tx-picos').hidden = S.tex !== 'picos'; $('tx-patron').hidden = S.tex !== 'patron'; $('pm-img').hidden = !S.img;
   }
   function envolver(ctx, txt, x, y, maxW, lh) {
     var pal = String(txt).split(/\s+/), linea = '', yy = y;
@@ -865,7 +900,7 @@
     slider($('c-tex'), 'amp', 'Relieve (profundidad)', 0, 5, 0.1, ' mm'); slider($('c-tex'), 'frec', 'Frecuencia / repeticiones', 1, 40, 1, '');
     slider($('c-coral'), 'semilla', 'Semilla (cambia el dibujo)', 1, 99, 1, '');
     enlazar('picos', 'picos', 'txt'); enlazar('picosSuave', 'picosSuave', 'chk'); slider($('c-picos'), 'desf', 'Desfase por capa', -1, 1, 0.05, '');
-    enlazar('pstyle', 'pstyle', 'sel'); enlazar('pinv', 'pinv', 'chk'); slider($('c-patron'), 'prx', 'Repeticiones alrededor', 1, 8, 1, ''); slider($('c-patron'), 'pry', 'Repeticiones en altura', 1, 8, 1, '');
+    enlazar('pstyle', 'pstyle', 'sel'); enlazar('pinv', 'pinv', 'chk'); slider($('c-patron'), 'prx', 'Repeticiones alrededor', 1, 8, 1, ''); [['pesc', 'Tamaño de la imagen', 5, 400, 1, ' %'], ['pasp', 'Distorsión: ancho respecto al alto', 20, 400, 1, ' %'], ['pdx', 'Posición horizontal', 0, 100, 1, ' %'], ['pdy', 'Posición vertical (0 = arriba)', 0, 100, 1, ' %'], ['prot', 'Rotación', -180, 180, 1, '°'], ['pskew', 'Inclinación (sesgo)', -60, 60, 1, '°'], ['pcon', 'Contraste', 0, 100, 1, '']].forEach(function (q) { slider($('c-img'), q[0], q[1], q[2], q[3], q[4], q[5]); }); enlazar('pmir', 'pmir', 'chk'); slider($('c-patron'), 'pry', 'Repeticiones en altura', 1, 8, 1, '');
     slider($('c-nop'), 'ondA', 'Amplitud de la onda (Z)', 0, 20, 0.5, ' mm'); slider($('c-nop'), 'ondN', 'Número de ondas', 1, 12, 1, ''); slider($('c-nop'), 'ondG', 'Giro de la onda con la altura', -2, 2, 0.1, '');
     enlazar('maq', 'maq', 'sel'); enlazar('flujo', 'flujo', 'numv'); enlazar('adapt', 'adapt', 'chk'); enlazar('orient', 'orient', 'sel'); enlazar('verPath', 'verPath', 'chk'); enlazar('avance', 'avance', 'numv'); enlazar('epm', 'epm', 'numv'); enlazar('cx', 'cx', 'num'); enlazar('cy', 'cy', 'num');
     enlazar('color', 'color', 'sel'); enlazar('capa', 'capa', 'numv'); enlazar('dens', 'dens', 'numv'); enlazar('nombre', 'nombre', 'txt');
