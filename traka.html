@@ -59,6 +59,9 @@
   .lead .wa{ display:block; text-align:center; text-decoration:none; margin-top:12px; border-radius:999px; background:#1fa855; color:#fff; font-weight:700; padding:13px; font-size:16px; }
   .lead .nota{ font-size:12.5px; opacity:.7; margin-top:10px; line-height:1.4; } .lead .err{ color:#b3261e; font-size:14px; min-height:18px; margin-top:6px; font-weight:600; }
   .lead .fino{ display:block; width:100%; margin-top:8px; border:0; background:none; font:inherit; font-size:14px; cursor:pointer; text-decoration:underline; color:var(--tk-ink); opacity:.7; }
+  .texgrid{ display:grid; grid-template-columns:repeat(4,1fr); gap:7px; margin-top:6px; } .tgrp{ grid-column:1/-1; font-weight:700; font-size:12.5px; opacity:.72; margin-top:8px; }
+  .tbtn{ border:2px solid transparent; border-radius:14px; background:#fff; padding:3px 3px 4px; cursor:pointer; font:inherit; font-size:10.5px; line-height:1.15; color:var(--tk-ink); display:flex; flex-direction:column; gap:3px; align-items:center; box-shadow:0 1px 4px rgba(36,31,24,.18); }
+  .tbtn canvas{ width:100%; aspect-ratio:1; border-radius:10px; display:block; background:#e9e1d6; } .tbtn.on{ border-color:var(--tk-mor); box-shadow:0 0 0 2px rgba(109,73,184,.25); font-weight:700; }
   [hidden]{ display:none !important; }
 </style>
 </head>
@@ -111,18 +114,16 @@
         <div id="c-pared"></div>
       </details>
       <details class="pn"><summary>5 · Textura</summary>
-        <label class="fl">Tipo de textura</label>
-        <select id="tex">
-          <optgroup label="Básicas"><option value="lisa">Lisa</option><option value="estrias">Estrías verticales</option><option value="ondas">Ondas horizontales</option><option value="espiral">Espiral</option><option value="rombos">Rombos</option><option value="rugosa">Rugosa</option><option value="capas">Capas visibles</option></optgroup>
-          <optgroup label="Coralinas y orgánicas"><option value="coral">Coral</option><option value="laberinto">Laberinto (cerebro)</option><option value="manchas">Manchas</option></optgroup>
-          <optgroup label="Cordón y patrones"><option value="cuentas">Cuentas</option><option value="escamas">Escamas</option><option value="picos">Picos con código 1-0</option><option value="patron">Patrón propio (dibuja o sube imagen)</option></optgroup>
-        </select>
+        <label class="fl">Elige una textura</label>
+        <div class="texgrid" id="texgrid"></div>
         <div id="c-tex"></div>
         <div id="tx-coral" hidden><div id="c-coral"></div><p class="suave">Las texturas coralinas nacen de un modelo de reacción–difusión (Gray–Scott): cada semilla da un dibujo distinto. Para estas texturas usa frecuencias bajas (1 a 6); más alto se vuelve ruido.</p></div>
+        <div id="tx-sem" hidden><div id="c-sem"></div><p class="suave">Cada semilla da un dibujo distinto.</p></div>
         <div id="tx-picos" hidden>
           <label class="fl">Código de picos (1 = punto alto, 0 = punto base)</label>
           <input type="text" id="picos" maxlength="24" placeholder="1-1-0-0">
           <label class="check"><input type="checkbox" id="picosSuave"> Picos curvos (si no, rectos)</label>
+          <div class="vbar"><button type="button" class="b" data-pico="1-0">1-0</button><button type="button" class="b" data-pico="1-1-0">1-1-0</button><button type="button" class="b" data-pico="1-1-1-0">1-1-1-0</button><button type="button" class="b" data-pico="1-1-0-0">1-1-0-0</button><button type="button" class="b" data-pico="1-0-1-1-0-0">1-0-1-1-0-0</button></div>
           <div id="c-picos"></div>
           <p class="suave">Inspirado en los patrones 1-0, 1-1-0, 1-1-1-0 y 1-1-0-0 del libro (fuente 4). El desfase por capa inclina el dibujo en diagonal.</p>
         </div>
@@ -136,6 +137,20 @@
           <div id="c-patron"></div>
         </div>
         <p class="suave" style="margin-top:6px">La textura es relieve real: se exporta en el modelo.</p>
+      </details>
+      <details class="pn"><summary>5b · Gotas o chorreados (experimental)</summary>
+        <p>Suma semielipsoides alargados pegados a la pared, como una gota de material que cae. En el slicer se leen como un chorreado interesante. Toca el mapa para añadir una gota; arrástrala para moverla.</p>
+        <canvas id="gm" width="320" height="200" style="width:100%;border-radius:12px;border:1.5px solid rgba(36,31,24,.25);touch-action:none;background:#fff;cursor:crosshair"></canvas>
+        <p class="suave" style="margin-top:6px"><span id="g-n">0 gotas</span> · el mapa es la pared desenrollada (izquierda y derecha se unen).</p>
+        <div id="g-ctl" hidden>
+          <div class="ctl"><label>Ancho (mitad)<output id="g-av"></output></label><input type="range" id="g-a" min="2" max="25" step="0.5"></div>
+          <div class="ctl"><label>Largo (mitad, hacia arriba y abajo)<output id="g-bv"></output></label><input type="range" id="g-b" min="4" max="70" step="0.5"></div>
+          <div class="ctl"><label>Cuánto sale de la pared<output id="g-hv"></output></label><input type="range" id="g-h" min="0.5" max="14" step="0.5"></div>
+          <label class="check"><input type="checkbox" id="g-g"> Forma de gota (la cola sube y adelgaza)</label>
+          <div class="vbar"><button type="button" class="b" id="g-del">Borrar esta gota</button><label class="fl" style="margin:0;align-self:center">en anillo de</label><input type="number" id="g-nn" value="6" min="2" max="24" style="width:64px"><button type="button" class="b" id="g-anillo">Repartir en anillo</button></div>
+        </div>
+        <div class="vbar"><button type="button" class="b" id="g-clear">Quitar todas</button></div>
+        <p class="suave">Experimental: Traka calcula la trayectoria siguiendo el relieve, pero la forma de la caída se aprecia mejor exportando el STL y laminándolo en Cura. Un saliente grande queda en voladizo (revisa el aviso de ángulo).</p>
       </details>
       <details class="pn"><summary>6 · Impresión no plana</summary>
         <p>Ondula las capas en Z para diseñar piezas de impresión no plana: el borde y cada capa siguen la onda.</p>
@@ -180,7 +195,7 @@
         <textarea id="they" maxlength="600" placeholder="Anota la orientación que elegiste y por qué"></textarea>
       </details>
       <div class="card"><h2>Diseños</h2>
-        <div class="vbar"><button type="button" class="b" data-dis="coral">Coral</button><button type="button" class="b" data-dis="cuentas">Cuentas</button><button type="button" class="b" data-dis="ola">Ola no plana</button><button type="button" class="b" data-dis="flor">Cuadrado → flor</button><button type="button" class="b" data-dis="escamas">Escamas</button></div>
+        <div class="vbar"><button type="button" class="b" data-dis="coral">Coral</button><button type="button" class="b" data-dis="cuentas">Cuentas</button><button type="button" class="b" data-dis="ola">Ola no plana</button><button type="button" class="b" data-dis="flor">Cuadrado → flor</button><button type="button" class="b" data-dis="panal">Panal</button><button type="button" class="b" data-dis="chorreado">Chorreado</button><button type="button" class="b" data-dis="escamas">Escamas</button></div>
         <div class="vbar"><button type="button" class="b p" id="x-azar">🎲 Sorpréndeme</button><button type="button" class="b" id="x-json">Guardar diseño</button><label class="b" style="cursor:pointer">Abrir diseño<input type="file" id="x-load" accept=".json,application/json" hidden></label><button type="button" class="b" id="x-reset">Reiniciar</button></div>
       </div>
       <div class="card"><h2>Ficha de la pieza</h2>
@@ -221,7 +236,7 @@
 </div>
 <script src="assets/site.js?v=45"></script>
 <script src="assets/shishi.js?v=38"></script>
-<script src="assets/forma3d.js?v=8"></script>
+<script src="assets/forma3d.js?v=10"></script>
 <script>
 (function () {
   fetch('content.json?_=' + Date.now()).then(function (r) { return r.json(); }).then(function (content) {
