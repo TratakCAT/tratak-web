@@ -82,7 +82,7 @@
       pre: 'jarron', prof: PRESETS.jarron.v.slice(), suave: true,
       sb: refrescar(forma('circ')), st: refrescar(forma('flor')), trans: 'suave',
       hueco: true, pared: 3, base: 3,
-      tex: 'coral', amp: 1.6, frec: 3, semilla: 7, picos: '1-1-0-0', picosSuave: true, desf: 0.25,
+      gotas: [], tex: 'coral', amp: 1.6, frec: 3, semilla: 7, picos: '1-1-0-0', picosSuave: true, desf: 0.25,
       pstyle: 'liso', pinv: false, prx: 1, pry: 1, mask: null,
       ondA: 0, ondN: 3, ondG: 0,
       color: '#c98f6a', capa: 1, dens: 0, nombre: '', they: '',
@@ -95,6 +95,7 @@
     if (!obj) return;
     for (var k in obj) if (k in S && k !== 'sb' && k !== 'st') S[k] = obj[k];
     ['sb', 'st'].forEach(function (k) { if (validaForma(obj[k])) S[k] = refrescar({ v: obj[k].v, s: !!obj[k].s, n: obj[k].n || 'Personalizada' }); });
+    S.gotas = (Array.isArray(S.gotas) ? S.gotas : []).filter(function (g) { return g && isFinite(g.u) && isFinite(g.z) && g.a > 0 && g.b > 0 && isFinite(g.h); }).slice(0, 80).map(function (g) { return { u: +g.u, z: +g.z, a: +g.a, b: +g.b, h: +g.h, g: !!g.g }; });
     if (!Array.isArray(S.prof) || S.prof.length < PMIN || S.prof.length > PMAX || S.prof.some(function (x) { return !isFinite(x); })) S.prof = PRESETS.jarron.v.slice();
     if (!PRESETS[S.pre]) S.pre = 'custom';
   }
@@ -174,8 +175,45 @@
     return d >= 1 ? 0 : Math.pow(Math.cos(d * Math.PI / 2), 2);
   }
 
+  /* ---------- ruido periódico y celdas (texturas nuevas) ---------- */
+  function h2(i, j, sd) { var n = Math.sin(i * 127.1 + j * 311.7 + sd * 74.7) * 43758.5453; return n - Math.floor(n); }
+  function vnoise(x, y, per, sd) {
+    var x0 = Math.floor(x), y0 = Math.floor(y), fx = x - x0, fy = y - y0; fx = fx * fx * (3 - 2 * fx); fy = fy * fy * (3 - 2 * fy);
+    var i0 = ((x0 % per) + per) % per, i1 = (i0 + 1) % per;
+    return (h2(i0, y0, sd) * (1 - fx) + h2(i1, y0, sd) * fx) * (1 - fy) + (h2(i0, y0 + 1, sd) * (1 - fx) + h2(i1, y0 + 1, sd) * fx) * fy;
+  }
+  function fbm(x, y, per, sd, oct) { var v = 0, a = 0.5, tot = 0; for (var o = 0; o < oct; o++) { v += a * vnoise(x * (1 << o), y * (1 << o), per * (1 << o), sd + o * 5); tot += a; a *= 0.5; } return v / tot; }
+  function celular(x, y, per, sd) {
+    var ix = Math.floor(x), iy = Math.floor(y), f1 = 9, f2 = 9;
+    for (var dy = -1; dy <= 1; dy++) for (var dx = -1; dx <= 1; dx++) {
+      var cx = ix + dx, cy = iy + dy, wx = ((cx % per) + per) % per, px = cx + 0.15 + 0.7 * h2(wx, cy, sd), py = cy + 0.15 + 0.7 * h2(wx, cy, sd + 17), d = Math.hypot(x - px, y - py);
+      if (d < f1) { f2 = f1; f1 = d; } else if (d < f2) f2 = d;
+    }
+    return [f1, f2];
+  }
+  function hexCel(x, y) {
+    var RH = 0.8660254, r0 = Math.round(y / RH), d1 = 9, d2 = 9;
+    for (var r = r0 - 1; r <= r0 + 1; r++) { var off = (((r % 2) + 2) % 2) * 0.5, c0 = Math.round(x - off); for (var c = c0 - 1; c <= c0 + 1; c++) { var d = Math.hypot(x - (c + off), y - r * RH); if (d < d1) { d2 = d1; d1 = d; } else if (d < d2) d2 = d; } }
+    return [d1, d2];
+  }
+  function sat(x) { return Math.max(0, Math.min(1, x)); }
+  function capa(e) { return e * (1.5 - 0.5 * e); }
+  function gotasD(u, z, t) {
+    var G = S.gotas; if (!G || !G.length) return 0;
+    var per = Math.PI * S.D * radioPerfil(t) / 100, d = 0;
+    for (var i = 0; i < G.length; i++) {
+      var g = G[i], du = u - g.u; du -= Math.round(du); var sx = du * per, dz = z - g.z, v = 0;
+      if (Math.abs(sx) > g.a || dz > g.b || dz < -g.b) continue;
+      if (g.g && dz > 0) { var q = 1 - dz / g.b, w = g.a * q, e1 = 1 - (sx / w) * (sx / w); if (q <= 0 || e1 <= 0) continue; v = g.h * capa(e1) * q; }
+      else { var e = 1 - (sx / g.a) * (sx / g.a) - (dz / g.b) * (dz / g.b); if (e <= 0) continue; v = g.h * capa(e); }
+      if (v > d) d = v;
+    }
+    return d;
+  }
+
   /* ---------- textura (mm) y ondulación de capas ---------- */
-  function textura(u, t, z) {
+  function textura(u, t, z) { return texBase(u, t, z) + (S.gotas.length ? gotasD(u, z, t) : 0); }
+  function texBase(u, t, z) {
     var a = S.amp, f = S.frec, th = u * TAU, tx = S.tex;
     if (tx === 'lisa' || !a) return 0;
     var um = u * f, vm = z * f / (Math.PI * S.D), m;
@@ -190,6 +228,22 @@
       case 'cuentas': return a * (cuenta(um, vm * 2) - 0.4);
       case 'escamas': var odd = ((Math.floor(vm * 1.5) % 2) + 2) % 2, du = frac(um + 0.5 * odd) - 0.5, h = frac(vm * 1.5) * (1 - 4 * du * du); return a * (Math.max(0, h) - 0.35);
       case 'picos': return a * (picoWave(um + S.desf * z / S.capa) - 0.35);
+      case 'celdas': var pc = Math.max(1, Math.round(f)), c1 = celular(um, vm, pc, S.semilla)[0]; return a * (2 * Math.sqrt(Math.max(0, 1 - Math.pow(c1 / 0.72, 2))) - 1);
+      case 'grietas': var pg = Math.max(1, Math.round(f)), cc = celular(um, vm, pg, S.semilla); return a * (2 * sstep(0, 0.2, cc[1] - cc[0]) - 1);
+      case 'panal': var hc = hexCel(um, vm), eh = hc[1] - hc[0]; return a * (2 * (1 - sstep(0, 0.22, eh)) - 1);
+      case 'malla': var r1 = Math.pow(0.5 + 0.5 * Math.cos(TAU * (um + vm)), 1.6), r2 = Math.pow(0.5 + 0.5 * Math.cos(TAU * (um - vm)), 1.6); return a * (2 * Math.max(r1, r2) - 1);
+      case 'cesta':
+        var fe = Math.max(2, 2 * Math.round(f / 2)), ue = u * fe, ve = z * fe / (Math.PI * S.D), ci = Math.floor(ue), cj = Math.floor(ve), fx = ue - ci, fy = ve - cj, par = (((ci + cj) % 2) + 2) % 2;
+        var hb = par ? Math.pow(Math.sin(Math.PI * fx), 0.55) * (0.62 + 0.38 * Math.sin(Math.PI * fy)) : Math.pow(Math.sin(Math.PI * fy), 0.55) * (0.62 + 0.38 * Math.sin(Math.PI * fx)); return a * (2 * hb - 1);
+      case 'dunas': var pd = Math.max(1, Math.round(f)), ph = vm * 1.0 + 1.4 * (fbm(um, vm * 0.5, pd, S.semilla, 3) - 0.5), sn = Math.sin(TAU * ph); return a * (0.8 * sn + 0.35 * Math.sin(2 * TAU * ph + 1.2)) * 0.9;
+      case 'corteza': var pk = Math.max(1, Math.round(f)), nk = fbm(um, vm * 1.4, pk, S.semilla, 4), rk = 1 - Math.abs(2 * nk - 1); return a * (2 * Math.pow(rk, 2.2) - 1);
+      case 'lagrimas':
+        var fl = Math.max(2, 2 * Math.round(f / 2)), ul = u * fl, vl = z * fl / (Math.PI * S.D) * 0.5, cl = Math.floor(ul), oddl = (((cl % 2) + 2) % 2) * 0.5, dul = ul - cl - 0.5, dvl = frac(vl + oddl) - 0.5;
+        var hw = 0.44 * (0.38 + 0.62 * sat(0.5 - dvl)), el = 1 - (dul / hw) * (dul / hw) - (dvl / 0.47) * (dvl / 0.47); return a * (2 * (el > 0 ? Math.sqrt(el) : 0) - 1);
+      case 'plisado': var tr = 1 - Math.abs(2 * frac(um) - 1); return a * (2 * tr - 1);
+      case 'espinas':
+        var oe = ((Math.floor(vm * 2) % 2) + 2) % 2, de = Math.hypot(frac(um + 0.5 * oe) - 0.5, frac(vm * 2) - 0.5) * 2; return a * (2 * (de >= 1 ? 0 : Math.pow(1 - de, 1.4)) - 1) * 1.1;
+      case 'diamantes': var p1 = um + vm, q1 = um - vm, dm = Math.max(Math.abs(frac(p1) - 0.5), Math.abs(frac(q1) - 0.5)) * 2; return a * (2 * (1 - dm) - 1);
       case 'patron':
         if (maskSucia) maskActualizar();
         m = maskAt(u * S.prx, (1 - t) * S.pry);
@@ -213,8 +267,9 @@
     var tx = S.tex, r = 120;
     if (tx === 'lisa') r = 70;
     else if (tx === 'capas' || tx === 'picos') r = Math.min(400, Math.max(60, Math.round(2 * S.H / S.capa)));
-    else if (['coral', 'manchas', 'laberinto', 'cuentas', 'escamas', 'patron'].indexOf(tx) >= 0) r = Math.max(100, Math.min(240, Math.round(S.H * S.frec / (Math.PI * S.D) * 24)));
+    else if (['coral', 'manchas', 'laberinto', 'cuentas', 'escamas', 'patron', 'celdas', 'grietas', 'panal', 'malla', 'cesta', 'dunas', 'corteza', 'lagrimas', 'espinas', 'diamantes'].indexOf(tx) >= 0) r = Math.max(100, Math.min(240, Math.round(S.H * S.frec / (Math.PI * S.D) * 24)));
     if (S.ondA) r = Math.max(r, 110);
+    if (S.gotas.length) r = Math.max(r, Math.min(400, Math.round(S.H / 0.8)));
     return r;
   }
   function rmaxT(t) { var sc = Math.max(S.sx, S.sy) / 100, e = ease(t), m2 = 0; for (var q3 = 0; q3 < K; q3 += 4) { var v = S.sb.R[q3] * (1 - e) + S.st.R[q3] * e; if (v > m2) m2 = v; } return m2 * radioPerfil(t) / 100 * S.D / 2 * sc; }
@@ -593,7 +648,7 @@
 
   /* ---------- panel, alertas, ficha ---------- */
   var TRANS = { lineal: 'Lineal', suave: 'Suave', tarde: 'Tardía', pronto: 'Temprana' };
-  var TEXS = { lisa: 'Lisa', estrias: 'Estrías verticales', ondas: 'Ondas horizontales', espiral: 'Espiral', rombos: 'Rombos', rugosa: 'Rugosa', capas: 'Capas visibles', coral: 'Coral', manchas: 'Manchas', laberinto: 'Laberinto', cuentas: 'Cuentas', escamas: 'Escamas', picos: 'Picos', patron: 'Patrón propio' };
+  var TEXS = { lisa: 'Lisa', estrias: 'Estrías verticales', ondas: 'Ondas horizontales', espiral: 'Espiral', rombos: 'Rombos', rugosa: 'Rugosa', capas: 'Capas visibles', coral: 'Coral', manchas: 'Manchas', laberinto: 'Laberinto', cuentas: 'Cuentas', escamas: 'Escamas', picos: 'Picos', patron: 'Patrón propio', celdas: 'Celdas (burbujas)', grietas: 'Barro agrietado', panal: 'Panal', malla: 'Malla de cuerdas', cesta: 'Cestería', dunas: 'Dunas', corteza: 'Corteza', lagrimas: 'Lágrimas', plisado: 'Plisado', espinas: 'Espinas', diamantes: 'Diamantes' };
   function f1(x) { return (Math.round(x * 10) / 10).toString(); }
   function datos() {
     var W = M.bbox[1][0] - M.bbox[0][0], Dp = M.bbox[1][1] - M.bbox[0][1], g = S.dens ? M.volcm3 * S.dens : 0, tx = TEXS[S.tex];
@@ -605,7 +660,7 @@
       ['Silueta', PRESETS[S.pre].n + ' · A–' + String.fromCharCode(64 + S.prof.length) + ': ' + S.prof.join(' / ') + ' %' + (S.suave ? ' (B-spline)' : '')],
       ['Escala X / Y', S.sx + ' % / ' + S.sy + ' %' + (S.tw ? ' · torsión ' + S.tw + '°' : '')],
       ['Pared y base', S.hueco ? f1(S.pared) + ' mm de pared · ' + f1(S.base) + ' mm de base' : 'Pieza maciza'],
-      ['Textura', tx + (S.tex === 'lisa' ? '' : ' · relieve ' + f1(S.amp) + ' mm · frecuencia ' + S.frec)]
+      ['Textura', tx + (S.gotas.length ? ' + ' + S.gotas.length + (S.gotas.length === 1 ? ' gota' : ' gotas') + ' (exp.)' : '') + (S.tex === 'lisa' ? '' : ' · relieve ' + f1(S.amp) + ' mm · frecuencia ' + S.frec)]
     ];
     if (S.ondA) L.push(['Capas onduladas', f1(S.ondA) + ' mm × ' + S.ondN + ' ondas' + (S.ondG ? ' · giro ' + S.ondG : '') + ' (impresión no plana)']);
     L.push(['Capas', M.capasN + ' capas de ' + f1(S.capa) + ' mm'], ['Volumen de material', f1(M.volcm3) + ' cm³' + (g ? ' · ≈ ' + f1(g) + ' g de pasta' : '')], ['Voladizo máximo', isNaN(M.voladizo) ? 'n/d (pieza girada 90°; revísalo en tu laminador)' : f1(M.voladizo) + '° desde la vertical']);
@@ -636,7 +691,7 @@
     var an2 = theyAnalisis(); $('they-an').innerHTML = '<div class="aviso ok"><b>' + an2.t + '.</b> ' + an2.txt + '</div>'; $('they-aplicar').disabled = String(an2.o) === String(+S.orient || 0);
     $('maq-info').innerHTML = S.maq === 'moore1' ? 'Moore 1 (manual): volumen 180×180×180 mm, boquilla 1.5 mm, material 3.0 mm, Marlin, origen en la esquina. Extrusión automática: <b>' + factorE().toFixed(4) + '</b> mm de E por mm (cordón × capa ÷ (π·1.5²) × flujo). El manual usa cordón 1.5 y capa 0.5' + (Math.abs(S.pared - 1.5) > 0.3 || Math.abs(S.capa - 0.5) > 0.05 ? '; tu pieza usa cordón ' + f1(S.pared) + ' y capa ' + f1(S.capa) + '.' : '.') : 'Perfil genérico: tú pones el factor de extrusión (E relativo).';
     $('g-gen').hidden = S.maq === 'moore1'; $('g-adapt').hidden = !(S.ondA > 0); $('g-flujo').hidden = S.maq !== 'moore1';
-    $('tx-coral').hidden = ['coral', 'manchas', 'laberinto'].indexOf(S.tex) < 0; $('tx-picos').hidden = S.tex !== 'picos'; $('tx-patron').hidden = S.tex !== 'patron';
+    $('tx-coral').hidden = ['coral', 'manchas', 'laberinto'].indexOf(S.tex) < 0; $('tx-sem').hidden = ['celdas', 'grietas', 'corteza', 'dunas'].indexOf(S.tex) < 0; $('tx-picos').hidden = S.tex !== 'picos'; $('tx-patron').hidden = S.tex !== 'patron';
   }
   function envolver(ctx, txt, x, y, maxW, lh) {
     var pal = String(txt).split(/\s+/), linea = '', yy = y;
@@ -675,17 +730,109 @@
     cuentas: function () { return { D: 80, H: 100, pre: 'cilindro', prof: [100, 100, 100, 100, 100], sb: forma('circ'), st: forma('circ'), tex: 'cuentas', amp: 1.8, frec: 18, pared: 3, tw: 0, ondA: 0 }; },
     ola: function () { return { D: 80, H: 90, pre: 'cilindro', prof: [100, 100, 100, 100, 100], sb: forma('circ'), st: forma('circ'), tex: 'picos', picos: '1-1-0-0', picosSuave: true, amp: 1.6, frec: 16, desf: 0.25, pared: 3, ondA: 6, ondN: 3, ondG: 0, tw: 0 }; },
     flor: function () { return { D: 90, H: 110, pre: 'copa', prof: [100, 85, 55, 45, 75], sb: forma('cuad'), st: forma('flor'), trans: 'suave', tex: 'estrias', amp: 0.8, frec: 16, tw: 90, pared: 3, ondA: 0 }; },
+    panal: function () { return { D: 80, H: 100, pre: 'jarron', prof: [60, 80, 100, 88, 70], sb: forma('hex'), st: forma('circ'), trans: 'suave', tex: 'panal', amp: 1.6, frec: 10, pared: 3, tw: 0, ondA: 0 }; },
+    chorreado: function () { var g = []; for (var i = 0; i < 7; i++) g.push({ u: i / 7 + 0.04 * (i % 2), z: 78 - 12 * (i % 3), a: 5, b: 16 + 6 * (i % 2), h: 4, g: true }); return { D: 80, H: 100, pre: 'cilindro', prof: [100, 100, 100, 100, 100], sb: forma('circ'), st: forma('circ'), tex: 'lisa', pared: 3, tw: 0, ondA: 0, gotas: g }; },
     escamas: function () { return { D: 80, H: 100, pre: 'cono', prof: [100, 85, 70, 55, 40], sb: forma('circ'), st: forma('circ'), tex: 'escamas', amp: 2, frec: 14, pared: 3, tw: 0, ondA: 0 }; }
   };
   function aplicar(o) { var d = porDefecto(); for (var k in o) d[k] = o[k]; var nom = S.nombre, th = S.they, mk2 = S.mask; fusionar(d); S.nombre = nom; S.they = th; if (!S.mask) S.mask = mk2; PW = null; todo(true); }
   function aleatorio() {
-    var r = Math.random, pick = function (a) { return a[Math.floor(r() * a.length)]; }, fk = Object.keys(FORMAS), tx = ['estrias', 'ondas', 'espiral', 'rombos', 'rugosa', 'coral', 'manchas', 'laberinto', 'cuentas', 'escamas', 'picos'];
-    var tex = pick(tx), organica = ['coral', 'manchas', 'laberinto'].indexOf(tex) >= 0;
+    var r = Math.random, pick = function (a) { return a[Math.floor(r() * a.length)]; }, fk = Object.keys(FORMAS), tx = ['estrias', 'ondas', 'espiral', 'rombos', 'rugosa', 'coral', 'manchas', 'laberinto', 'cuentas', 'escamas', 'picos', 'celdas', 'grietas', 'panal', 'malla', 'cesta', 'dunas', 'corteza', 'lagrimas', 'plisado', 'espinas', 'diamantes'];
+    var tex = pick(tx), organica = ['coral', 'manchas', 'laberinto', 'celdas', 'grietas', 'corteza', 'dunas'].indexOf(tex) >= 0;
     aplicar({ D: 60 + Math.round(r() * 60), H: 70 + Math.round(r() * 80), pre: 'custom', prof: [0, 1, 2, 3, 4].map(function () { return 40 + Math.round(r() * 90); }), sb: forma(pick(fk)), st: forma(pick(fk)), trans: pick(['lineal', 'suave', 'tarde', 'pronto']),
       tex: tex, amp: Math.round((0.6 + r() * 1.6) * 10) / 10, frec: organica ? 2 + Math.round(r() * 3) : 8 + Math.round(r() * 12), semilla: 1 + Math.floor(r() * 90), tw: pick([0, 0, 45, 90, -90]), pared: 3.5, ondA: r() < 0.3 ? 3 + Math.round(r() * 5) : 0, ondN: 2 + Math.floor(r() * 5), picos: pick(['1-0', '1-1-0', '1-1-1-0', '1-1-0-0']), desf: pick([0, 0.25, 0.5]) });
   }
   function exportarDiseno() { bajar(new Blob([JSON.stringify(S, function (k, v) { return k === 'R' ? undefined : v; }, 1)], { type: 'application/json' }), slug() + '-diseno.json'); }
   function importarDiseno(file) { var rd = new FileReader(); rd.onload = function () { try { fusionar(JSON.parse(rd.result)); PW = null; todo(true); } catch (e) { alert('No pude leer ese archivo de diseño.'); } }; rd.readAsText(file); }
+
+  /* ---------- botones visuales de textura ---------- */
+  var TEXGRUPOS = [['Básicas', ['lisa', 'estrias', 'ondas', 'espiral', 'rombos', 'rugosa', 'capas', 'plisado', 'diamantes']], ['Orgánicas', ['coral', 'laberinto', 'manchas', 'celdas', 'grietas', 'corteza', 'dunas']], ['Cordón y patrones', ['cuentas', 'escamas', 'espinas', 'lagrimas', 'panal', 'malla', 'cesta', 'picos', 'patron']]];
+  var TEXDEF = { lisa: [0, 8], estrias: [0.8, 16], ondas: [1.2, 10], espiral: [1, 10], rombos: [1, 10], rugosa: [1, 10], capas: [1, 10], plisado: [1.2, 14], diamantes: [1.6, 10], coral: [1.8, 3], laberinto: [1.6, 3], manchas: [1.6, 3], celdas: [1.6, 6], grietas: [1.2, 6], corteza: [1.8, 5], dunas: [1.4, 6], cuentas: [1.8, 14], escamas: [2, 12], espinas: [2.2, 12], lagrimas: [2, 8], panal: [1.5, 10], malla: [1.2, 8], cesta: [1.4, 10], picos: [1.6, 12], patron: [1.6, 8] };
+  function dibujaMiniTex(id, cv) {
+    var N = 72, c = cv.getContext('2d'), im = c.createImageData(N, N), d = im.data, h = new Float32Array(N * N), x, y;
+    if (id === 'patron') { c.fillStyle = '#efeaf8'; c.fillRect(0, 0, N, N); c.fillStyle = '#6d49b8'; c.font = '34px system-ui'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('✏️', N / 2, N / 2 + 2); return; }
+    var sv = { tex: S.tex, amp: S.amp, frec: S.frec, D: S.D, H: S.H, capa: S.capa, desf: S.desf, picos: S.picos, picosSuave: S.picosSuave, gotas: S.gotas, ondA: S.ondA }, pwSave = PW, pwk = PWkey;
+    S.tex = id; S.amp = 1; S.frec = Math.min(TEXDEF[id][1], 7); S.D = 80; S.H = 251; S.capa = 25; S.gotas = []; S.ondA = 0; if (id === 'picos') { S.picos = '1-1-0-0'; S.picosSuave = true; PW = null; PWkey = ''; }
+    for (y = 0; y < N; y++) for (x = 0; x < N; x++) { var z = (1 - y / N) * 251; h[y * N + x] = id === 'lisa' ? 0 : textura(x / N, z / 251, z); }
+    for (var k in sv) S[k] = sv[k]; PW = pwSave; PWkey = pwk;
+    for (y = 0; y < N; y++) for (x = 0; x < N; x++) {
+      var i = y * N + x, dx = h[y * N + (x + 1) % N] - h[y * N + (x + N - 1) % N], dy = h[Math.min(N - 1, y + 1) * N + x] - h[Math.max(0, y - 1) * N + x];
+      var sh = Math.max(0.25, Math.min(1.25, 0.66 + 0.2 * h[i] - 0.42 * dx - 0.42 * dy));
+      d[i * 4] = Math.min(255, 201 * sh); d[i * 4 + 1] = Math.min(255, 143 * sh); d[i * 4 + 2] = Math.min(255, 106 * sh); d[i * 4 + 3] = 255;
+    }
+    c.putImageData(im, 0, 0);
+  }
+  function elegirTex(id) { S.tex = id; if (id !== 'lisa') { S.amp = TEXDEF[id][0]; S.frec = TEXDEF[id][1]; } PW = null; maskSucia = true; sync.forEach(function (f) { f(); }); pedir(); }
+  function montarTexGrid() {
+    var cont = $('texgrid'), q = [], btns = {}; cont.innerHTML = '';
+    TEXGRUPOS.forEach(function (g) {
+      var t = document.createElement('div'); t.className = 'tgrp'; t.textContent = g[0]; cont.appendChild(t);
+      g[1].forEach(function (id) {
+        var b = document.createElement('button'), cv = document.createElement('canvas'), sp = document.createElement('span');
+        b.type = 'button'; b.className = 'tbtn'; b.title = TEXS[id]; cv.width = 72; cv.height = 72; sp.textContent = TEXS[id]; b.appendChild(cv); b.appendChild(sp);
+        b.onclick = function () { elegirTex(id); }; cont.appendChild(b); btns[id] = b; q.push([id, cv]);
+      });
+    });
+    function sig() { var e = q.shift(); if (!e) return; try { dibujaMiniTex(e[0], e[1]); } catch (x) {} setTimeout(sig, 0); }
+    setTimeout(sig, 30);
+    sync.push(function () { Object.keys(btns).forEach(function (id) { var on = id === S.tex; btns[id].classList.toggle('on', on); btns[id].setAttribute('aria-pressed', on ? 'true' : 'false'); }); });
+    sync[sync.length - 1]();
+    Array.prototype.forEach.call(document.querySelectorAll('[data-pico]'), function (b) { b.onclick = function () { S.picos = b.getAttribute('data-pico'); PW = null; $('picos').value = S.picos; pedir(); }; });
+  }
+
+  /* ---------- gotas: semielipsoides alargados (experimental) ---------- */
+  var gSel = -1, gDrag = false;
+  function montarGotas() {
+    var c = $('gm'), W = 320;
+    function asp() { return Math.max(0.45, Math.min(1.7, S.H / (Math.PI * S.D))); }
+    function sel() { return gSel >= 0 && S.gotas[gSel] ? S.gotas[gSel] : null; }
+    function dibuja() {
+      var Hc = Math.round(W * asp()); if (c.height !== Hc) c.height = Hc; c.width = W; var x = c.getContext('2d');
+      x.fillStyle = '#fff'; x.fillRect(0, 0, W, Hc); x.strokeStyle = 'rgba(36,31,24,.1)'; x.lineWidth = 1;
+      for (var i = 1; i < 10; i++) { x.beginPath(); x.moveTo(i * W / 10, 0); x.lineTo(i * W / 10, Hc); x.stroke(); x.beginPath(); x.moveTo(0, i * Hc / 10); x.lineTo(W, i * Hc / 10); x.stroke(); }
+      var per = Math.PI * S.D;
+      S.gotas.forEach(function (g, gi) {
+        var cx0 = g.u * W, cy = (1 - g.z / S.H) * Hc, rx = g.a / per * W, ry = g.b / S.H * Hc;
+        [-W, 0, W].forEach(function (o) {
+          var cx = cx0 + o; if (cx + rx < 0 || cx - rx > W) return;
+          x.beginPath();
+          if (g.g) { x.moveTo(cx, cy - ry); x.lineTo(cx + rx, cy); x.ellipse(cx, cy, rx, ry, 0, 0, Math.PI, false); x.lineTo(cx - rx, cy); x.closePath(); } else x.ellipse(cx, cy, rx, ry, 0, 0, TAU);
+          x.fillStyle = gi === gSel ? 'rgba(109,73,184,.45)' : 'rgba(109,73,184,.22)'; x.fill(); x.strokeStyle = gi === gSel ? '#241f18' : '#6d49b8'; x.lineWidth = gi === gSel ? 2.2 : 1.2; x.stroke();
+        });
+      });
+      x.fillStyle = 'rgba(36,31,24,.55)'; x.font = '11px system-ui'; x.fillText('boca ↑', 6, 14); x.fillText('base ↓', 6, Hc - 6); x.fillText('vuelta completa →', W - 100, Hc - 6);
+    }
+    function refrescaUI() {
+      var g = sel(); $('g-ctl').hidden = !g; $('g-n').textContent = S.gotas.length + (S.gotas.length === 1 ? ' gota' : ' gotas');
+      if (g) { $('g-a').value = g.a; $('g-b').value = g.b; $('g-h').value = g.h; $('g-g').checked = g.g; $('g-av').textContent = g.a.toFixed(1) + ' mm'; $('g-bv').textContent = g.b.toFixed(1) + ' mm'; $('g-hv').textContent = g.h.toFixed(1) + ' mm'; }
+      dibuja();
+    }
+    function cambio() { refrescaUI(); pedir(); }
+    function pos(e) { var r = c.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; }
+    function golpe(p) {
+      var per = Math.PI * S.D;
+      for (var i = S.gotas.length - 1; i >= 0; i--) { var g = S.gotas[i], du = p[0] - g.u; du -= Math.round(du); var ex = du * per / g.a, ey = ((1 - p[1]) * S.H - g.z) / g.b; if (ex * ex + ey * ey <= 1.15) return i; }
+      return -1;
+    }
+    c.addEventListener('pointerdown', function (e) {
+      c.setPointerCapture(e.pointerId); var p = pos(e), i = golpe(p);
+      if (i < 0) { if (S.gotas.length >= 80) return; var g0 = sel(); S.gotas.push({ u: p[0], z: Math.max(0, Math.min(S.H, (1 - p[1]) * S.H)), a: g0 ? g0.a : 5, b: g0 ? g0.b : 14, h: g0 ? g0.h : 4, g: g0 ? g0.g : true }); i = S.gotas.length - 1; }
+      gSel = i; gDrag = true; cambio();
+    });
+    c.addEventListener('pointermove', function (e) { if (!gDrag || !sel()) return; var p = pos(e), g = sel(); g.u = ((p[0] % 1) + 1) % 1; g.z = Math.max(0, Math.min(S.H, (1 - p[1]) * S.H)); cambio(); });
+    c.addEventListener('pointerup', function () { gDrag = false; });
+    [['g-a', 'a'], ['g-b', 'b'], ['g-h', 'h']].forEach(function (q) { $(q[0]).addEventListener('input', function () { var g = sel(); if (!g) return; g[q[1]] = parseFloat($(q[0]).value); cambio(); }); });
+    $('g-g').addEventListener('change', function () { var g = sel(); if (!g) return; g.g = $('g-g').checked; cambio(); });
+    $('g-del').onclick = function () { if (sel()) { S.gotas.splice(gSel, 1); gSel = -1; cambio(); } };
+    $('g-clear').onclick = function () { S.gotas = []; gSel = -1; cambio(); };
+    $('g-anillo').onclick = function () {
+      var n = Math.max(2, Math.min(24, parseInt($('g-nn').value, 10) || 6)), g0 = sel() || { u: 0, z: S.H * 0.7, a: 5, b: 14, h: 4, g: true }, k;
+      if (S.gotas.length + n > 80) return;
+      for (k = 0; k < n; k++) S.gotas.push({ u: ((g0.u + k / n) % 1 + 1) % 1, z: g0.z, a: g0.a, b: g0.b, h: g0.h, g: g0.g });
+      if (sel()) S.gotas.splice(gSel, 1); gSel = S.gotas.length - 1; cambio();
+    };
+    sync.push(function () { if (gSel >= S.gotas.length) gSel = -1; refrescaUI(); });
+    refrescaUI();
+  }
 
   /* ---------- ciclo ---------- */
   function actualizar() { pend = false; construir(); if (gl) { subir(); dibujar(); } panel(); guardar(); }
@@ -714,7 +861,8 @@
     pre.onchange = function () { S.pre = pre.value; if (PRESETS[S.pre].v) { S.prof = remuestrea(PRESETS[S.pre].v, S.prof.length); sync.forEach(function (fn) { fn(); }); } pedir(); };
     enlazar('suave', 'suave', 'chk'); enlazar('trans', 'trans', 'sel'); enlazar('hueco', 'hueco', 'chk');
     slider($('c-pared'), 'pared', 'Grosor de pared', 0.8, 12, 0.1, ' mm'); slider($('c-pared'), 'base', 'Grosor de base', 1, 20, 0.5, ' mm');
-    enlazar('tex', 'tex', 'sel'); slider($('c-tex'), 'amp', 'Relieve (profundidad)', 0, 5, 0.1, ' mm'); slider($('c-tex'), 'frec', 'Frecuencia / repeticiones', 1, 40, 1, '');
+    montarTexGrid(); montarGotas(); slider($('c-sem'), 'semilla', 'Semilla (cambia el dibujo)', 1, 99, 1, '');
+    slider($('c-tex'), 'amp', 'Relieve (profundidad)', 0, 5, 0.1, ' mm'); slider($('c-tex'), 'frec', 'Frecuencia / repeticiones', 1, 40, 1, '');
     slider($('c-coral'), 'semilla', 'Semilla (cambia el dibujo)', 1, 99, 1, '');
     enlazar('picos', 'picos', 'txt'); enlazar('picosSuave', 'picosSuave', 'chk'); slider($('c-picos'), 'desf', 'Desfase por capa', -1, 1, 0.05, '');
     enlazar('pstyle', 'pstyle', 'sel'); enlazar('pinv', 'pinv', 'chk'); slider($('c-patron'), 'prx', 'Repeticiones alrededor', 1, 8, 1, ''); slider($('c-patron'), 'pry', 'Repeticiones en altura', 1, 8, 1, '');
