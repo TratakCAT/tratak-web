@@ -26,7 +26,15 @@
   .app p{ margin:0 0 8px; font-size:15.5px; line-height:1.5; } .app .suave{ opacity:.72; font-size:14px; }
   .app .tag{ display:inline-block; font-size:11.5px; letter-spacing:.14em; text-transform:uppercase; font-weight:700; background:var(--tk-ink); color:#fff; border-radius:999px; padding:6px 12px; margin-bottom:10px; }
   .grid{ display:grid; gap:14px; grid-template-columns:1fr; }
-  @media (min-width:900px){ .grid{ grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); align-items:start; } .visor{ position:sticky; top:8px; } }
+  .col-v{ display:contents; }
+  @media (min-width:900px){ .grid{ grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); align-items:start; } .col-v{ display:block; position:sticky; top:8px; } }
+  /* móvil: el visor se queda fijo debajo del menú mientras bajas a editar */
+  @media (max-width:899px){
+    .visor{ position:sticky; top:calc(var(--nav-h,77px) + 4px); z-index:40; box-shadow:0 10px 30px rgba(60,40,110,.28) !important; background:rgba(255,255,255,.97) !important; margin-bottom:10px !important; }
+    #cv{ aspect-ratio:auto; height:var(--cv-h,34vh); min-height:170px; max-height:340px; }
+    .visor .vbar{ margin-top:6px; flex-wrap:nowrap; overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none; } .visor .vbar::-webkit-scrollbar{ display:none; } .visor .vbar .b{ flex:0 0 auto; padding:6px 10px; font-size:12.5px; }
+    .visor.mini{ --cv-h:15vh; }
+  }
   .visor{ padding:10px !important; }
   #cv{ width:100%; aspect-ratio:1/1; border-radius:18px; background:radial-gradient(circle at 50% 35%,#ffffff,#e9e4f5); touch-action:none; display:block; cursor:grab; }
   .vbar{ display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
@@ -77,18 +85,23 @@
     <p class="suave">Las medidas están en milímetros. Arrastra para girar, rueda o pellizca para acercar.</p>
   </div>
   <div class="grid">
-    <div class="card visor">
+    <div class="col-v">
+    <div class="card visor" id="visor">
       <canvas id="cv" aria-label="Vista 3D de la pieza"></canvas>
       <div class="vbar">
         <button class="b" data-v="f">Frente</button><button class="b" data-v="a">Arriba</button><button class="b" data-v="i">Isométrica</button>
         <button class="b" id="auto" aria-pressed="false">↻ Girar solo</button>
+        <button class="b" id="vmini" aria-pressed="false" title="Achicar o agrandar el visor">⤡ Visor</button>
       </div>
-      <div class="stats" id="stats"></div>
+    </div>
+    <div class="card datos">
+      <div class="stats" id="stats" style="margin-top:0"></div>
       <div id="alertas"></div>
       <div class="vbar" style="margin-top:12px">
         <button class="b p" id="x-stl">Exportar STL</button><button class="b p" id="x-obj">Exportar OBJ</button>
         <button class="b" id="x-png">Captura</button><button class="b g" id="x-ficha">Guardar ficha</button>
       </div>
+    </div>
     </div>
     <div>
       <details class="pn" open><summary>1 · Medidas</summary>
@@ -244,13 +257,13 @@
 </div>
 <script src="assets/site.js?v=45"></script>
 <script src="assets/shishi.js?v=38"></script>
-<script src="assets/forma3d.js?v=11"></script>
+<script src="assets/forma3d.js?v=12"></script>
 <script>
 (function () {
   fetch('content.json?_=' + Date.now()).then(function (r) { return r.json(); }).then(function (content) {
     var R = window.TratakRender; var $ = function (i) { return document.getElementById(i); };
     R.applyTheme(content.theme, document.documentElement.style);
-    $('site-top').innerHTML = R.renderNav(content.theme); $('site-floating').innerHTML = R.renderFloatingButtons(content.contacto);
+    $('site-top').innerHTML = R.renderNav(content.theme); (function () { var nv = document.querySelector('#site-top nav'); function nh() { if (nv) document.documentElement.style.setProperty('--nav-h', nv.getBoundingClientRect().height + 'px'); } nh(); window.addEventListener('resize', nh); setTimeout(nh, 600); })(); $('site-floating').innerHTML = R.renderFloatingButtons(content.contacto);
     document.body.classList.add('con-nav'); R.bindGlobalInteractions(content.theme); if (window.Shishi) Shishi.montar(content);
   }).catch(function () {});
 })();

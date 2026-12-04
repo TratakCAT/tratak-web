@@ -911,6 +911,7 @@
     Array.prototype.forEach.call(document.querySelectorAll('[data-dis]'), function (b) { b.onclick = function () { aplicar(DISENOS[b.getAttribute('data-dis')]()); }; });
     $('auto').onclick = function () { auto = !auto; this.classList.toggle('on', auto); this.setAttribute('aria-pressed', auto); };
     montarLead();
+    $('vmini').onclick = function () { var m = $('visor').classList.toggle('mini'); this.setAttribute('aria-pressed', m ? 'true' : 'false'); setTimeout(pedir, 30); };
     $('x-stl').onclick = function () { conLead(function () { bajar(stlBlob(), slug() + '.stl'); }, 'STL'); }; $('x-obj').onclick = function () { conLead(function () { bajar(objBlob(), slug() + '.obj'); }, 'OBJ'); };
     $('x-png').onclick = function () { dibujar(); cv.toBlob(function (b) { bajar(b, slug() + '-captura.png'); }); };
     $('x-ficha').onclick = function () { ficha().toBlob(function (b) { bajar(b, slug() + '-ficha.png'); }); };
