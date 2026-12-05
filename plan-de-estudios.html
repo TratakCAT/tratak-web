@@ -42,6 +42,11 @@
   .pasos li{ counter-increment:p; position:relative; padding:10px 0 10px 46px; font-size:16px; line-height:1.45; }
   .pasos li::before{ content:counter(p); position:absolute; left:0; top:8px; width:32px; height:32px; border-radius:50%; background:var(--tk-mor); color:#fff; display:grid; place-items:center; font-weight:700; }
   .rutas{ display:grid; gap:10px; } .ruta{ background:#f6f2fc; border-radius:18px; padding:14px 16px; } .ruta b{ font-family:Georgia,serif; font-weight:400; font-size:19px; display:block; margin-bottom:4px; } .ruta p{ margin:0; font-size:15px; }
+  figure{ margin:0; } figcaption{ font-size:12.5px; opacity:.65; padding:4px 2px 0; line-height:1.25; }
+  .hero-img img{ width:100%; max-height:340px; object-fit:cover; border-radius:18px; display:block; margin:10px 0; }
+  .figs{ display:grid; gap:8px; margin:12px 0 14px; grid-template-columns:repeat(3,1fr); } .figs.n2{ grid-template-columns:repeat(2,1fr); }
+  .figs img{ width:100%; aspect-ratio:1/1; object-fit:cover; border-radius:14px; display:block; }
+  @media(max-width:560px){ .figs figcaption{ display:none; } }
   .top{ border-top:6px solid var(--ac); }
   .exp{ border:1.5px solid var(--tk-ink); background:transparent; border-radius:999px; font:inherit; font-size:13.5px; font-weight:700; padding:7px 14px; cursor:pointer; color:var(--tk-ink); margin:6px 0 10px; }
   details.cl{ background:#fff; border:1.5px solid rgba(36,31,24,.12); border-radius:18px; margin-bottom:8px; overflow:hidden; }
@@ -73,6 +78,7 @@
     <p class="lema">Aprendizaje que te lleva a la experiencia directa: tocar la materia, habitar el espacio virtual y poner atención a lo que haces.</p>
     <p>Tres tópicos de seis clases cada uno, nueve mentorías personalizadas y una exposición final. Aquí encuentras, clase por clase, qué se ve, qué se practica y qué te llevas.</p>
     <div class="badges"><span><b>3</b>tópicos</span><span><b>18</b>clases</span><span><b>9</b>mentorías</span><span><b>1</b>exposición final</span></div>
+    <figure class="hero-img"><img src="images/plan/captura-de-pantalla-2026-09-10.jpg" alt="Vasija en impresión 3D con arcilla"></figure>
     <div class="btns"><a class="btn" href="https://wa.me/523332480698?text=Hola%2C%20quiero%20aplicar%20al%20plan%20de%20estudios%20de%20CAT" target="_blank" rel="noopener">Aplicar por WhatsApp →</a><a class="btn ghost" href="#ldm">Ver los tópicos</a></div>
   </header>
   <nav class="anclas" aria-label="Secciones"><a href="#estructura">Estructura</a><a href="#ldm">🏺 LDM</a><a href="#vr">🥽 VR</a><a href="#bio">🍄 Bio</a><a href="#mentorias">Mentorías</a><a href="#modalidades">Modalidades</a><a href="#quien">Quién imparte</a><a href="#faq">Preguntas</a><a href="#aplicar">Aplicar</a></nav>
@@ -81,6 +87,7 @@
     <h2>La idea detrás del plan</h2>
     <p>CAT es el Centro de Aprendizaje Tecno-ontológico de TRATAK. Aprendemos tecnología, materia y diseño sin separarlos de la atención: cómo miras, cómo respiras y cómo decides mientras haces.</p>
     <p>Por eso mezclamos fabricación digital, realidad virtual y biomateriales con prácticas contemplativas como Trataka. No buscamos que memorices un programa; buscamos que desarrolles un flujo creativo propio, con conocimiento técnico y con bienestar.</p>
+    <figure class="hero-img"><img src="images/plan/018dc75f-adec-4061-9c12-99f4dd.jpg" alt="Clase en el taller" loading="lazy"><figcaption>Una clase en el taller</figcaption></figure>
     <p class="suave">El plan nace de las investigaciones de TRATAK en impresión 3D y biomateriales, desarrolladas en la Plataforma Activa de Diseño de la Secretaría de Cultura de Jalisco, y de colaboraciones como la Materioteca del ITESO y Biopolimérica en Chile y Colombia. Su enfoque: la materia como proceso, transformación y vínculo.</p>
   </section>
 
@@ -110,6 +117,7 @@
 <p class="lema">Modelado por Deposición Líquida: crear objetos con arcilla, pastas y biomateriales.</p>
 <p>Aprendes a preparar, imprimir e intervenir la materia en procesos de fabricación digital, y a integrar atención y contemplación durante la manufactura a través de Trataka. Es el tópico donde la pasta deja de ser una idea y se vuelve un cordón continuo que sube capa por capa.</p>
 <p class="suave"><b>Para quién:</b> Ceramistas que quieren entrar a lo digital, diseñadores y arquitectos que quieren fabricar sin molde, y cualquier persona curiosa de ver cómo una máquina trabaja con tierra.</p>
+<div class="figs n3"><figure><img src="images/plan/captura-de-pantalla-2026-09-10.jpg" alt="Impresión LDM de una vasija" loading="lazy"><figcaption>Impresión LDM de una vasija</figcaption></figure><figure><img src="images/plan/taller-ldm.jpg" alt="El cordón de pasta, capa por capa" loading="lazy"><figcaption>El cordón de pasta, capa por capa</figcaption></figure><figure><img src="images/plan/2819f362-a5e9-43e7-bf6d-e99a8f.jpg" alt="Pieza saliendo de la máquina" loading="lazy"><figcaption>Pieza saliendo de la máquina</figcaption></figure></div>
 <div class="clases"><details class="cl"><summary><span class="num" style="background:#b8603a">1</span><span class="ct"><b>Materia prima</b><small>Arcillas, preparación, reología, color en la materia.</small></span></summary>
 <div class="cb"><h4>Lo que verás</h4><ul><li>Familias de arcillas y pastas (gres, porcelana, loza) y mezclas con chamota o con biomateriales.</li><li>Humedad y plasticidad: cómo saber, con las manos y con una prueba sencilla, si una pasta es imprimible.</li><li>Reología sin fórmulas: viscosidad, tixotropía y por qué una pasta se sostiene o se derrumba.</li><li>Color en la materia: pigmentos, óxidos y engobes, y cómo se transforman con el secado y la quema.</li></ul><div class="dos"><div><h4>Práctica</h4><p>Preparas tres pastas con distinta humedad y las pruebas con extrusión manual.</p></div><div><h4>Te llevas</h4><p>Una pasta base con su ficha: proporciones, comportamiento y notas de cambio.</p></div></div></div></details><details class="cl"><summary><span class="num" style="background:#b8603a">2</span><span class="ct"><b>Máquinas LDM</b><small>Extrusión de pastas, componentes, marcas.</small></span></summary>
 <div class="cb"><h4>Lo que verás</h4><ul><li>Cómo funciona una impresora LDM: cartucho o depósito, presión neumática, pistón o tornillo, boquilla y cama.</li><li>Qué falla en cada componente y cómo se diagnostica antes de culpar al modelo.</li><li>Panorama de marcas y modelos (por ejemplo WASP o Tronxy Moore) y cómo elegir según escala, presupuesto y material.</li><li>Carga del cartucho sin burbujas, purgado, limpieza y mantenimiento básico.</li></ul><div class="dos"><div><h4>Práctica</h4><p>Cargas y calibras una máquina; imprimes tus primeras líneas y un cilindro de prueba.</p></div><div><h4>Te llevas</h4><p>Una lista de arranque y mantenimiento, y criterio para elegir o cotizar un equipo.</p></div></div></div></details><details class="cl"><summary><span class="num" style="background:#b8603a">3</span><span class="ct"><b>Modelado 3D</b><small>NURBS, sólidos, lógica de diseño para LDM.</small></span></summary>
@@ -123,6 +131,7 @@
 <p class="lema">Diseño tridimensional en realidad virtual como espacio de creación libre.</p>
 <p>Modelas, dibujas y generas objetos en 360° para arte, diseño e impresión 3D, y exploras la percepción y la conciencia dentro de entornos digitales. Aquí el cuerpo es la herramienta de modelado y el espacio es el lienzo.</p>
 <p class="suave"><b>Para quién:</b> Artistas, diseñadores, estudiantes de arquitectura y de nuevos medios, y personas que quieren pensar con las manos en tres dimensiones sin aprender un programa complejo primero.</p>
+<div class="figs n2"><figure><img src="images/plan/6eb880a5-fda0-49de-a9d2-eb1768.jpg" alt="Sesión con visor de realidad virtual" loading="lazy"><figcaption>Sesión con visor de realidad virtual</figcaption></figure><figure><img src="images/plan/image-fbcf6858-7deb-425d-8619-.jpg" alt="Meditación en espacios virtuales" loading="lazy"><figcaption>Meditación en espacios virtuales</figcaption></figure></div>
 <div class="clases"><details class="cl"><summary><span class="num" style="background:#6d49b8">1</span><span class="ct"><b>Introducción al espacio virtual</b><small>Metaverso, interfaces, salud tecno-ontológica.</small></span></summary>
 <div class="cb"><h4>Lo que verás</h4><ul><li>Qué es la realidad virtual y qué distingue a un entorno inmersivo: visores, controles y seguimiento del cuerpo.</li><li>Interfaces espaciales: cómo se selecciona, se agarra y se escala en tres dimensiones.</li><li>Comodidad y cuidado: mareo, tiempos de uso, higiene del equipo y de la mirada.</li><li>Salud tecno-ontológica: cómo la tecnología cambia lo que percibimos y cómo atendemos.</li></ul><div class="dos"><div><h4>Práctica</h4><p>Un primer recorrido guiado y la organización segura de tu espacio de uso.</p></div><div><h4>Te llevas</h4><p>Tu configuración personal y acuerdos de uso consciente.</p></div></div></div></details><details class="cl"><summary><span class="num" style="background:#6d49b8">2</span><span class="ct"><b>Herramientas VR</b><small>Gravity Sketch, Tilt Brush, Sculpt.</small></span></summary>
 <div class="cb"><h4>Lo que verás</h4><ul><li>Panorama de herramientas: modelado por curvas y superficies, pintura 3D y escultura digital.</li><li>Gravity Sketch para diseño de producto, Tilt Brush para dibujo en el aire y herramientas de escultura para formas orgánicas.</li><li>Gestos, capas, simetría y control de escala.</li><li>Formatos y flujos para sacar tu trabajo de la herramienta.</li></ul><div class="dos"><div><h4>Práctica</h4><p>Haces el mismo objeto en dos herramientas distintas y comparas lo que cada una favorece.</p></div><div><h4>Te llevas</h4><p>Una comparativa propia y tu herramienta base.</p></div></div></div></details><details class="cl"><summary><span class="num" style="background:#6d49b8">3</span><span class="ct"><b>Exploración creativa</b><small>Dibujo, volumen, intuición espacial.</small></span></summary>
@@ -136,6 +145,7 @@
 <p class="lema">Diseño y experimentación con materiales biobasados.</p>
 <p>Aprendes a formular biomateriales y a trabajar con procesos inspirados en la naturaleza, y cuestionas la relación entre materia, cultura y sostenibilidad desde el biodiseño. Empieza en la cocina y termina en una pieza.</p>
 <p class="suave"><b>Para quién:</b> Diseñadores, artistas, cocineros, estudiantes de ciencias y quienes quieren dar una segunda vida a los residuos que ya tienen alrededor.</p>
+<div class="figs n3"><figure><img src="images/plan/whatsapp-image-2026-09-07-at-7.jpg" alt="Materias primas de residuos" loading="lazy"><figcaption>Materias primas de residuos</figcaption></figure><figure><img src="images/plan/img-1772.jpg" alt="Biomasas y pruebas" loading="lazy"><figcaption>Biomasas y pruebas</figcaption></figure><figure><img src="images/plan/captura-de-pantalla-2026-09-07.jpg" alt="Disco de biomaterial" loading="lazy"><figcaption>Disco de biomaterial</figcaption></figure></div>
 <div class="clases"><details class="cl"><summary><span class="num" style="background:#3f8f57">1</span><span class="ct"><b>Lenguaje bio</b><small>Conceptos base, bioarte, biocompuestos.</small></span></summary>
 <div class="cb"><h4>Lo que verás</h4><ul><li>Qué es un biomaterial, un biocompuesto y un bioplástico, y en qué se distinguen.</li><li>Bioarte y biodiseño: referencias que abren la mirada.</li><li>Anatomía de una receta: matriz, carga y plastificante.</li><li>Circularidad y ciclo de vida: de dónde viene y a dónde va un material.</li></ul><div class="dos"><div><h4>Práctica</h4><p>Lectura de casos y un primer mini experimento con una película o gel sencillo.</p></div><div><h4>Te llevas</h4><p>Vocabulario propio y un mapa de referencias.</p></div></div></div></details><details class="cl"><summary><span class="num" style="background:#3f8f57">2</span><span class="ct"><b>Recolección y sistemas</b><small>Residuos orgánicos, contexto, hábitos.</small></span></summary>
 <div class="cb"><h4>Lo que verás</h4><ul><li>Qué residuos hay a tu alrededor y cuáles sirven (cáscaras, café, bagazo, fibras).</li><li>Cómo recolectar, limpiar, secar, moler y almacenar sin que aparezca moho.</li><li>Hábitos de aprovechamiento: convertir la recolección en rutina.</li><li>Higiene, seguridad y trazabilidad del material.</li></ul><div class="dos"><div><h4>Práctica</h4><p>Armas tu sistema de recolección y procesas una muestra hasta convertirla en polvo o fibra.</p></div><div><h4>Te llevas</h4><p>Un inventario de tus residuos y su pre-procesado.</p></div></div></div></details><details class="cl"><summary><span class="num" style="background:#3f8f57">3</span><span class="ct"><b>Biomasas</b><small>Formulación, pruebas, comportamiento.</small></span></summary>
@@ -182,14 +192,22 @@
     <p class="maullido">Te leemos a un maullido. 🐾</p>
   </section>
 </div>
-<script src="assets/site.js?v=47"></script>
+<script src="assets/site.js?v=46"></script>
 <script src="assets/shishi.js?v=38"></script>
 <script>
 (function(){
   var b=document.getElementById('exp'),abierto=false;
   b.addEventListener('click',function(){abierto=!abierto;document.querySelectorAll('.clases details.cl').forEach(function(d){d.open=abierto;});b.textContent=abierto?'Cerrar todas las clases':'Abrir todas las clases';});
-  if(location.hash){var t=document.querySelector(location.hash+' ');}
 })();
+fetch('content.json?_='+Date.now()).then(function(r){return r.json();}).then(function(c){
+  var R=window.TratakRender;
+  R.applyTheme(c.theme,document.documentElement.style);
+  document.getElementById('site-top').innerHTML=R.renderNav(c.theme);
+  document.getElementById('site-floating').innerHTML=R.renderFloatingButtons(c.contacto);
+  document.body.classList.add('con-nav');
+  R.bindGlobalInteractions(c.theme);
+  if(window.Shishi)Shishi.montar(c);
+}).catch(function(){});
 </script>
 </body>
 </html>
