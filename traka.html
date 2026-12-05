@@ -28,7 +28,7 @@
   .grid{ display:grid; gap:14px; grid-template-columns:1fr; }
   .modos{ display:grid; grid-template-columns:1fr 1fr; gap:8px; } .modo{ text-align:left; font:inherit; border:2px solid rgba(36,31,24,.18); background:#fff; border-radius:18px; padding:10px 11px; cursor:pointer; color:var(--tk-ink); display:flex; flex-direction:column; gap:4px; } .modo b{ font-size:16px; } .modo span{ font-size:12.5px; line-height:1.35; opacity:.78; } .modo.on{ border-color:var(--tk-mor); background:#f4f0fb; box-shadow:0 0 0 2px rgba(109,73,184,.2); }
   .col-v{ display:contents; }
-  @media (min-width:900px){ .grid{ grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); align-items:start; } .col-v{ display:block; position:sticky; top:8px; } }
+  @media (min-width:900px){ #vmini{ display:none; } .grid{ grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); align-items:start; } .col-v{ display:block; position:sticky; top:8px; } }
   /* móvil: el visor se queda fijo debajo del menú mientras bajas a editar */
   @media (max-width:899px){
     .visor{ position:sticky; top:calc(var(--nav-h,77px) + 4px); z-index:40; box-shadow:0 10px 30px rgba(60,40,110,.28) !important; background:rgba(255,255,255,.97) !important; margin-bottom:10px !important; }
