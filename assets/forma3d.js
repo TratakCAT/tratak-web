@@ -545,7 +545,7 @@
     gl.bindBuffer(gl.ARRAY_BUFFER, bufP); gl.enableVertexAttribArray(pa); gl.vertexAttribPointer(pa, 3, gl.FLOAT, false, 0, 0);
     gl.bindBuffer(gl.ARRAY_BUFFER, bufN); gl.enableVertexAttribArray(na); gl.vertexAttribPointer(na, 3, gl.FLOAT, false, 0, 0);
     var bp = BLD.on && M.path && M.path.pts.length > 1 ? M.path : null, bk = 0, bz = 1e9;
-    if (bp) { bk = Math.min(bp.pts.length - 1, Math.round(BLD.t * (bp.pts.length - 1))); bz = bp.pts[bk][2] + 0.002; }
+    if (bp) { bk = Math.min(bp.pts.length - 1, Math.round(BLD.t * (bp.pts.length - 1))); bz = zSuave(bp)[bk] + 0.002; }
     var uZ = gl.getUniformLocation(prog, 'zc'), uG = gl.getUniformLocation(prog, 'g'), uL = gl.getUniformLocation(prog, 'ly');
     gl.uniform1f(uZ, bz); gl.uniform1f(uG, 0); gl.uniform1f(uL, bp ? Math.max(0.1, S.capa) : 0);
     gl.drawArrays(gl.TRIANGLES, 0, M.n * 3);
@@ -575,13 +575,21 @@
     }
     lastT = ts; if (dirty) dibujar(); requestAnimationFrame(bucle);
   }
+  /* altura de corte suave: promedia la z sobre una vuelta (la onda non-planar no hace saltar el corte) y nunca baja */
+  function zSuave(bp) {
+    if (bp.zs && bp.zs.length === bp.pts.length) return bp.zs;
+    var q = bp.pts, n = q.length, w = Math.max(3, Math.round(n / Math.max(1, bp.rev || 1))), pre = new Float64Array(n + 1), i, out = new Float32Array(n), mx = -1e9;
+    for (i = 0; i < n; i++) pre[i + 1] = pre[i] + q[i][2];
+    for (i = 0; i < n; i++) { var a = Math.max(0, i - (w >> 1)), b = Math.min(n, i + (w >> 1) + 1), v = (pre[b] - pre[a]) / (b - a); if (v > mx) mx = v; out[i] = mx; }
+    bp.zs = out; return out;
+  }
   function bldUI() {
     var row = $('bld'); if (!row) return; row.hidden = !BLD.on; $('bld-btn').classList.toggle('on', BLD.on); $('bld-btn').setAttribute('aria-pressed', BLD.on ? 'true' : 'false');
     if (!BLD.on) return;
     var ok = !!(M && M.path), nl = Math.max(1, (M && M.capasN) || 1);
-    $('bld-play').textContent = BLD.play ? '⏸' : (BLD.t >= 1 ? '↺' : '▶');
-    $('bld-t').value = Math.round(BLD.t * 1000);
-    $('bld-msg').textContent = ok ? 'Capa ' + Math.max(1, Math.ceil(BLD.t * nl - 1e-9)) + ' de ' + nl : (+S.orient ? 'La construcción solo se muestra con la orientación «como se modeló».' : (S.modo === 'linea' ? 'No hay trazo que construir.' : 'Necesita pieza hueca para trazar la espiral.'));
+    var ic = BLD.play ? '⏸' : (BLD.t >= 1 ? '↺' : '▶'); if ($('bld-play').textContent !== ic) $('bld-play').textContent = ic;
+    var tv = Math.round(BLD.t * 1000); if (+$('bld-t').value !== tv) $('bld-t').value = tv;
+    var msg = ok ? 'Capa ' + Math.max(1, Math.ceil(BLD.t * nl - 1e-9)) + ' de ' + nl : (+S.orient ? 'La construcción solo se muestra con la orientación «como se modeló».' : (S.modo === 'linea' ? 'No hay trazo que construir.' : 'Necesita pieza hueca para trazar la espiral.')); if ($('bld-msg').textContent !== msg) $('bld-msg').textContent = msg;
     Array.prototype.forEach.call(document.querySelectorAll('[data-bsp]'), function (b) { b.classList.toggle('on', +b.getAttribute('data-bsp') === BLD.sp); });
   }
   function montarBld() {
