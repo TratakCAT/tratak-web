@@ -515,9 +515,20 @@
     window.addEventListener('resize', dibujar);
     return true;
   }
+  /* para la vista de construcción: triángulos ordenados por z, así lo ya construido y el fantasma se dibujan por rangos */
+  function ordenaZ() {
+    var n = M.n, zm = new Float32Array(n), hm = 0, i, q, idx = new Uint32Array(n), P = M.pos;
+    for (i = 0; i < n; i++) { var a = P[i * 9 + 2], b = P[i * 9 + 5], c = P[i * 9 + 8], lo = Math.min(a, b, c), hi = Math.max(a, b, c); zm[i] = lo; if (hi - lo > hm) hm = hi - lo; idx[i] = i; }
+    idx.sort(function (x, y) { return zm[x] - zm[y]; });
+    var ps = new Float32Array(n * 9), ns = new Float32Array(n * 9), zs = new Float32Array(n);
+    for (i = 0; i < n; i++) { var o = idx[i] * 9; for (q = 0; q < 9; q++) { ps[i * 9 + q] = P[o + q]; ns[i * 9 + q] = M.nor[o + q]; } zs[i] = zm[idx[i]]; }
+    return { pos: ps, nor: ns, zmin: zs, hmax: hm };
+  }
+  function cota(A, v) { var lo = 0, hi = A.length; while (lo < hi) { var m = (lo + hi) >> 1; if (A[m] <= v) lo = m + 1; else hi = m; } return lo; }
   function subir() {
-    gl.bindBuffer(gl.ARRAY_BUFFER, bufP); gl.bufferData(gl.ARRAY_BUFFER, M.pos, gl.STATIC_DRAW);
-    gl.bindBuffer(gl.ARRAY_BUFFER, bufN); gl.bufferData(gl.ARRAY_BUFFER, M.nor, gl.STATIC_DRAW);
+    var srt = (BLD.on && M.path) ? ordenaZ() : null; BLD.srt = srt;
+    gl.bindBuffer(gl.ARRAY_BUFFER, bufP); gl.bufferData(gl.ARRAY_BUFFER, srt ? srt.pos : M.pos, gl.STATIC_DRAW);
+    gl.bindBuffer(gl.ARRAY_BUFFER, bufN); gl.bufferData(gl.ARRAY_BUFFER, srt ? srt.nor : M.nor, gl.STATIC_DRAW);
     var half = Math.max(M.bbox[1][0] - M.bbox[0][0], M.bbox[1][1] - M.bbox[0][1], 80) * 0.9, g = [], i, st = half / 5;
     for (i = -5; i <= 5; i++) g.push(i * st, -half, 0, i * st, half, 0, -half, i * st, 0, half, i * st, 0);
     nGrid = g.length / 3; gl.bindBuffer(gl.ARRAY_BUFFER, bufG); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(g), gl.STATIC_DRAW);
@@ -529,7 +540,7 @@
   }
   function dibujar() {
     if (!gl || !M) return;
-    var dpr = Math.min(2, window.devicePixelRatio || 1), w = Math.round(cv.clientWidth * dpr), h = Math.round(cv.clientHeight * dpr);
+    var dpr = Math.min(BLD.on ? 1.5 : 2, window.devicePixelRatio || 1), w = Math.round(cv.clientWidth * dpr), h = Math.round(cv.clientHeight * dpr);
     if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
     gl.viewport(0, 0, w, h); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     var ext = Math.max(M.bbox[1][0] - M.bbox[0][0], M.bbox[1][1] - M.bbox[0][1], M.bbox[1][2]), d = ext * 2.3 / cam.zoom, tgt = [0, 0, M.bbox[1][2] / 2];
@@ -547,11 +558,14 @@
     var bp = BLD.on && M.path && M.path.pts.length > 1 ? M.path : null, bk = 0, bz = 1e9;
     if (bp) { bk = Math.min(bp.pts.length - 1, Math.round(BLD.t * (bp.pts.length - 1))); bz = zSuave(bp)[bk] + 0.002; }
     var uZ = gl.getUniformLocation(prog, 'zc'), uG = gl.getUniformLocation(prog, 'g'), uL = gl.getUniformLocation(prog, 'ly');
-    gl.uniform1f(uZ, bz); gl.uniform1f(uG, 0); gl.uniform1f(uL, bp ? Math.max(0.1, S.capa) : 0);
-    gl.drawArrays(gl.TRIANGLES, 0, M.n * 3);
+    var sr = bp && BLD.srt, rA = 0, rB = M.n;
+    if (sr) { rA = cota(sr.zmin, bz - sr.hmax - 0.01); rB = cota(sr.zmin, bz); }
+    gl.uniform1f(uG, 0); gl.uniform1f(uL, bp ? Math.max(0.1, S.capa) : 0);
+    if (sr) { gl.uniform1f(uZ, 1e9); gl.drawArrays(gl.TRIANGLES, 0, rA * 3); gl.uniform1f(uZ, bz); gl.drawArrays(gl.TRIANGLES, rA * 3, (rB - rA) * 3); }
+    else { gl.uniform1f(uZ, bz); gl.drawArrays(gl.TRIANGLES, 0, M.n * 3); }
     if (bp) {
-      gl.uniform1f(uG, 1); gl.colorMask(false, false, false, false); gl.drawArrays(gl.TRIANGLES, 0, M.n * 3); gl.colorMask(true, true, true, true);
-      gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthFunc(gl.LEQUAL); gl.depthMask(false); gl.drawArrays(gl.TRIANGLES, 0, M.n * 3); gl.depthMask(true); gl.depthFunc(gl.LESS); gl.disable(gl.BLEND); gl.uniform1f(uG, 0);
+      gl.uniform1f(uZ, bz); gl.uniform1f(uG, 1); gl.enable(gl.CULL_FACE); gl.cullFace(gl.BACK);
+      gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthFunc(gl.LEQUAL); gl.depthMask(false); gl.drawArrays(gl.TRIANGLES, rA * 3, (M.n - rA) * 3); gl.depthMask(true); gl.depthFunc(gl.LESS); gl.disable(gl.BLEND); gl.disable(gl.CULL_FACE); gl.uniform1f(uG, 0);
       var win = bp.len / Math.max(1, bp.rev || 1), acc = 0, j0 = bk, q = bp.pts, nn = bk;
       while (j0 > 0 && acc < win) { acc += Math.hypot(q[j0][0] - q[j0 - 1][0], q[j0][1] - q[j0 - 1][1], q[j0][2] - q[j0 - 1][2]); j0--; }
       gl.useProgram(lprog); a = gl.getAttribLocation(lprog, 'p'); gl.uniformMatrix4fv(gl.getUniformLocation(lprog, 'm'), false, mat);
@@ -571,7 +585,7 @@
     if (BLD.on && BLD.play && M && M.path) {
       var dt = Math.min(0.1, Math.max(0, (ts - lastT) / 1000)); BLD.t = Math.min(1, BLD.t + dt * BLD.sp / 14);
       if (BLD.t >= 1) BLD.play = false;
-      bldUI(); dirty = true;
+      bldTick(); dirty = true;
     }
     lastT = ts; if (dirty) dibujar(); requestAnimationFrame(bucle);
   }
@@ -582,6 +596,12 @@
     for (i = 0; i < n; i++) pre[i + 1] = pre[i] + q[i][2];
     for (i = 0; i < n; i++) { var a = Math.max(0, i - (w >> 1)), b = Math.min(n, i + (w >> 1) + 1), v = (pre[b] - pre[a]) / (b - a); if (v > mx) mx = v; out[i] = mx; }
     bp.zs = out; return out;
+  }
+  function bldTick() {
+    var nl = Math.max(1, (M && M.capasN) || 1), tv = Math.round(BLD.t * 1000), ms = 'Capa ' + Math.max(1, Math.ceil(BLD.t * nl - 1e-9)) + ' de ' + nl;
+    if (+$('bld-t').value !== tv) $('bld-t').value = tv;
+    if ($('bld-msg').textContent !== ms) $('bld-msg').textContent = ms;
+    if (BLD.t >= 1) bldUI();
   }
   function bldUI() {
     var row = $('bld'); if (!row) return; row.hidden = !BLD.on; $('bld-btn').classList.toggle('on', BLD.on); $('bld-btn').setAttribute('aria-pressed', BLD.on ? 'true' : 'false');
