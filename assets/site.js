@@ -156,6 +156,7 @@
       '<p class="menu-titulo">Ir a</p><ul class="menu-lista">' +
       '<li><a class="menu-item" href="' + esc(homeHref) + '">' + mi('casa') + 'Inicio</a></li>' +
       '<li><a class="menu-item" href="landing.html">' + mi('calendario') + 'Próximos eventos</a></li>' +
+      '<li><a class="menu-item" href="plan-de-estudios.html">' + mi('libro') + 'Plan de estudios</a></li>' +
       '<li><a class="menu-item" href="actividades.html">' + mi('chispa') + 'Actividades</a></li>' +
       '<li><a class="menu-item" href="recursos.html">' + mi('libro') + 'Recursos</a></li>' +
       '<li><a class="menu-item" href="recetas.html">' + mi('estrella3') + 'Recetas</a></li>' +
@@ -267,6 +268,7 @@
     });
     // páginas del sitio que no son secciones de esta página
     var PAGINAS = [
+      { titulo: 'Plan de estudios', snip: '3 tópicos · 18 clases · 9 mentorías, clase por clase', href: 'plan-de-estudios.html', claves: 'plan estudios programa clases curso topicos tópicos mentorias mentorías ldm vr biomateriales pes curriculum temario' },
       { titulo: 'Heyokat · Oráculo', snip: 'Piloto en construcción · baraja y lee tus tres cartas', href: 'heyocat.html', claves: 'heyocat heyokat heyoka heyocard oraculo oráculo tarot cartas lectura baraja' },
       { titulo: 'Próximos eventos', snip: 'Talleres y experiencias', href: 'landing.html', claves: 'eventos evento taller talleres retiro esquivias mansion mansión' }
     ];
