@@ -47,6 +47,7 @@
   .figs{ display:grid; gap:8px; margin:12px 0 14px; grid-template-columns:repeat(3,1fr); } .figs.n2{ grid-template-columns:repeat(2,1fr); }
   .figs img{ width:100%; aspect-ratio:1/1; object-fit:cover; border-radius:14px; display:block; }
   @media(max-width:560px){ .figs figcaption{ display:none; } }
+  .gk-ir{ display:inline-block; margin-top:8px; font-size:14px; font-weight:700; color:inherit; } .app .gk-wrap{ margin:14px 0 6px; }
   .top{ border-top:6px solid var(--ac); }
   .exp{ border:1.5px solid var(--tk-ink); background:transparent; border-radius:999px; font:inherit; font-size:13.5px; font-weight:700; padding:7px 14px; cursor:pointer; color:var(--tk-ink); margin:6px 0 10px; }
   details.cl{ background:#fff; border:1.5px solid rgba(36,31,24,.12); border-radius:18px; margin-bottom:8px; overflow:hidden; }
@@ -77,6 +78,7 @@
     <h1>Plan de estudios <em>P.E.S.</em></h1>
     <p class="lema">Aprendizaje que te lleva a la experiencia directa: tocar la materia, habitar el espacio virtual y poner atención a lo que haces.</p>
     <p>Tres tópicos de seis clases cada uno, nueve mentorías personalizadas y una exposición final. Aquí encuentras, clase por clase, qué se ve, qué se practica y qué te llevas.</p>
+    <div id="gk-hero"></div>
     <div class="badges"><span><b>3</b>tópicos</span><span><b>18</b>clases</span><span><b>9</b>mentorías</span><span><b>1</b>exposición final</span></div>
     <figure class="hero-img"><img src="images/plan/captura-de-pantalla-2026-09-10.jpg" alt="Vasija en impresión 3D con arcilla"></figure>
     <div class="btns"><a class="btn" href="https://wa.me/523332480698?text=Hola%2C%20quiero%20aplicar%20al%20plan%20de%20estudios%20de%20CAT" target="_blank" rel="noopener">Aplicar por WhatsApp →</a><a class="btn ghost" href="#ldm">Ver los tópicos</a></div>
@@ -105,6 +107,7 @@
       <div class="ruta"><b>Un solo tópico</b><p>Seis clases para entrar por donde más te llama: material, virtual o biomaterial.</p></div>
       <div class="ruta"><b>Individual o grupal</b><p>Atención personalizada, o en grupos de 2 a 4 personas. El cupo es limitado.</p></div>
     </div>
+    <div id="gk-ruta"></div>
     <h3 style="margin-top:16px">Qué aprenderás</h3>
     <div class="dos2"><ul><li>Hábitos de aprovechamiento material</li><li>Impresión 3D (LDM, FDM, SLA)</li><li>Formulación de biomateriales</li><li>Diseño transpersonal</li><li>Metodologías vivas</li><li>Modelado 3D y VR</li></ul>
     <div><b>Al finalizar tendrás</b><ul><li>Recetas replicables</li><li>Flujo creativo propio</li><li>Conocimiento técnico</li><li>Proceso documentado</li><li>Piezas físicas y digitales</li><li>Bienestar y salud tecnológica</li></ul></div></div>
@@ -192,7 +195,7 @@
     <p class="maullido">Te leemos a un maullido. 🐾</p>
   </section>
 </div>
-<script src="assets/site.js?v=46"></script>
+<script src="assets/site.js?v=48"></script>
 <script src="assets/shishi.js?v=38"></script>
 <script>
 (function(){
@@ -205,6 +208,11 @@ fetch('content.json?_='+Date.now()).then(function(r){return r.json();}).then(fun
   document.getElementById('site-top').innerHTML=R.renderNav(c.theme);
   document.getElementById('site-floating').innerHTML=R.renderFloatingButtons(c.contacto);
   document.body.classList.add('con-nav');
+  var MAP={contemplacion:'vr',tecnologia:'ldm',materialidad:'bio'};
+  var leg=R.GK_BRAZOS.map(function(b){return '<li class="gk-item" data-brazo="'+b.id+'" tabindex="0"><i style="background:'+b.color+'"></i><span><strong>'+b.nombre+'</strong><small>'+b.pilar+' · '+b.desc+'</small>'+R.gkPuntosFilas(b.color)+'<a class="gk-ir" href="#'+MAP[b.id]+'">Ver las 6 clases ↓</a></span></li>';}).join('');
+  document.getElementById('gk-hero').innerHTML='<div class="gk-wrap"><div class="gk-svg">'+R.gankyilSVG({interactivo:true})+'</div><div class="gk-info"><p class="gk-lead">Cada espiral es un tópico del plan; juntas forman un recorrido que gira sin un centro fijo. Toca una para ir a sus clases.</p><ul class="gk-leyenda">'+leg+'</ul></div></div>';
+  document.getElementById('gk-ruta').innerHTML=R.gkRuta();
+  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.gk-wrap [data-brazo]');if(!b)return;var id=MAP[b.getAttribute('data-brazo')];var t=id&&document.getElementById(id);if(t){t.scrollIntoView({behavior:'smooth',block:'start'});if(history.replaceState)history.replaceState(null,'','#'+id);}});
   R.bindGlobalInteractions(c.theme);
   if(window.Shishi)Shishi.montar(c);
 }).catch(function(){});
