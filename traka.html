@@ -117,13 +117,26 @@
       <details class="pn" data-m="l" open><summary>1 · Trazo (unilínea)</summary>
         <p>Dibuja una línea sin levantar la mano. Si vuelves a tocar, el trazo continúa desde donde terminaste. Se extruye con el grosor de cordón que elijas.</p>
         <canvas id="ln" width="360" height="360" style="width:100%;max-width:440px;display:block;margin:6px auto;border-radius:16px;border:1.5px solid rgba(36,31,24,.25);touch-action:none;cursor:crosshair;background:#fff"></canvas>
-        <p class="suave" style="margin:0 0 6px">Verde = inicio · rojo = final. La franja violeta muestra el grosor real del cordón.</p>
+        <p class="suave" style="margin:0 0 6px">Verde = inicio · rojo = final. La franja violeta muestra el grosor real del cordón. La cruz punteada marca el centro de las simetrías.</p>
+        <div class="vbar"><button type="button" class="b on" id="ed-dib" aria-pressed="true">✏️ Dibujar</button><button type="button" class="b" id="ed-nod" aria-pressed="false">🔘 Editar nodos</button></div>
+        <div id="ed-nodtools" hidden><p class="suave" style="margin:6px 0">Arrastra un punto para moverlo. Toca sobre la línea para agregar un nodo y toca dos veces un nodo para borrarlo. Más nodos = curvas más finas; menos nodos = esquinas y rectas.</p><div class="vbar" style="flex-wrap:wrap"><button type="button" class="b" id="ed-del">Borrar nodo</button><button type="button" class="b" id="ed-sub">Más nodos</button><button type="button" class="b" id="ed-simp">Menos nodos</button></div><label class="check"><input type="checkbox" id="ln-snap"> Imán a la cuadrícula (puntos exactos)</label></div>
         <div class="vbar"><button type="button" class="b" id="ln-undo">↶ Deshacer tramo</button><button type="button" class="b" id="ln-clear">Borrar todo</button></div>
         <label class="check"><input type="checkbox" id="lcerr"> Cerrar el trazo (unir el final con el inicio)</label>
         <div class="fl">Ideas para empezar</div>
-        <div class="vbar" style="flex-wrap:wrap"><button type="button" class="b" data-gen="logo">🌸 Logo Tratak</button><button type="button" class="b" data-gen="gankyil">☸ Gankyil</button><button type="button" class="b" data-gen="buda">🧘 Cara de Buda</button><button type="button" class="b" data-gen="hongo">🍄 Hongo</button><button type="button" class="b" data-gen="loto">🪷 Flor de loto</button><button type="button" class="b" data-gen="enso">⭕ Ensō</button><button type="button" class="b" data-gen="espiral">Espiral</button><button type="button" class="b" data-gen="spiro">Spirógrafo</button><button type="button" class="b" data-gen="serpentina">Serpentina</button><button type="button" class="b" data-gen="garabato">Garabato</button><button type="button" class="b" data-gen="contorno">Contorno ondulado</button></div>
+        <div class="vbar" style="flex-wrap:wrap"><button type="button" class="b" data-gen="logo">🌸 Logo Tratak</button><button type="button" class="b" data-gen="gankyil">☸ Gankyil</button><button type="button" class="b" data-gen="buda">🧘 Cara de Buda</button><button type="button" class="b" data-gen="shishi">🦁 Shishi</button><button type="button" class="b" data-gen="hongo">🍄 Hongo</button><button type="button" class="b" data-gen="loto">🪷 Flor de loto</button><button type="button" class="b" data-gen="enso">⭕ Ensō</button><button type="button" class="b" data-gen="espiral">Espiral</button><button type="button" class="b" data-gen="spiro">Spirógrafo</button><button type="button" class="b" data-gen="serpentina">Serpentina</button><button type="button" class="b" data-gen="garabato">Garabato</button><button type="button" class="b" data-gen="contorno">Contorno ondulado</button></div>
         <div id="c-lin"></div>
-        <p class="suave">Cerrado: se imprime en espiral continua. Abierto: las capas van y vienen sin cortar la extrusión. El fondo ondulado sube y baja la pieza a lo largo del trazo (impresión no plana).</p>
+        <p class="suave">Cerrado: se imprime en espiral continua. Abierto: las capas van y vienen sin cortar la extrusión. El fondo ondulado deja la base plana sobre la cama y va ondulando cada capa hacia arriba, de modo que solo el borde superior queda ondulado (impresión no plana).</p>
+      </details>
+      <details class="pn" data-m="l"><summary>2 · Matemáticas y simetría</summary>
+        <p class="suave">Genera curvas de un solo trazo a partir de una fórmula, o repite lo que dibujaste en espejo y en giros para armar mandalas.</p>
+        <label class="fl" for="mt-tipo" style="margin-top:0">Curva matemática</label><select id="mt-tipo"></select>
+        <div id="mt-ps"></div>
+        <div class="vbar"><button type="button" class="b p" id="mt-go">Generar curva</button></div>
+        <p class="suave" style="margin:4px 0">Después de generar, mueve los controles y la curva se actualiza. Reemplaza el trazo actual.</p>
+        <div class="fl">Simetría sobre lo dibujado (centro = cruz punteada)</div>
+        <div class="ctl"><label>Repeticiones (N)<output id="sy-no">6</output></label><input type="range" id="sy-n" min="2" max="16" step="1" value="6"></div>
+        <div class="vbar" style="flex-wrap:wrap"><button type="button" class="b" id="sy-vx">Espejo ↔</button><button type="button" class="b" id="sy-vy">Espejo ↕</button><button type="button" class="b" id="sy-rot">Girar ×N</button><button type="button" class="b" id="sy-pet">Pétalos: espejo + girar ×N</button><button type="button" class="b" id="sy-undo">↶ Revertir</button></div>
+        <p class="suave">Pétalos: dibuja medio pétalo que salga del centro y vuelva cerca del eje vertical; se refleja y se repite alrededor del centro en un solo trazo continuo.</p>
       </details>
       <details class="pn" data-m="v" open><summary>1 · Medidas</summary>
         <div id="c-forma"></div>
@@ -237,7 +250,8 @@
         <textarea id="they" maxlength="600" placeholder="Anota la orientación que elegiste y por qué"></textarea>
       </details>
       <div class="card"><h2>Diseños</h2>
-        <div class="vbar"><button type="button" class="b" data-dis="coral">Coral</button><button type="button" class="b" data-dis="cuentas">Cuentas</button><button type="button" class="b" data-dis="ola">Ola no plana</button><button type="button" class="b" data-dis="flor">Cuadrado → flor</button><button type="button" class="b" data-dis="panal">Panal</button><button type="button" class="b" data-dis="chorreado">Chorreado</button><button type="button" class="b" data-dis="escamas">Escamas</button></div>
+        <div class="vbar" data-m="l" style="flex-wrap:wrap"><button type="button" class="b" data-gen="logo">🌸 Logo Tratak</button><button type="button" class="b" data-gen="gankyil">☸ Gankyil</button><button type="button" class="b" data-gen="buda">🧘 Cara de Buda</button><button type="button" class="b" data-gen="shishi">🦁 Shishi</button><button type="button" class="b" data-gen="hongo">🍄 Hongo</button><button type="button" class="b" data-gen="loto">🪷 Flor de loto</button><button type="button" class="b" data-gen="enso">⭕ Ensō</button><button type="button" class="b" data-gen="espiral">Espiral</button><button type="button" class="b" data-gen="spiro">Spirógrafo</button><button type="button" class="b" data-gen="serpentina">Serpentina</button><button type="button" class="b" data-gen="garabato">Garabato</button><button type="button" class="b" data-gen="contorno">Contorno ondulado</button></div>
+        <div class="vbar" data-m="v"><button type="button" class="b" data-dis="coral">Coral</button><button type="button" class="b" data-dis="cuentas">Cuentas</button><button type="button" class="b" data-dis="ola">Ola no plana</button><button type="button" class="b" data-dis="flor">Cuadrado → flor</button><button type="button" class="b" data-dis="panal">Panal</button><button type="button" class="b" data-dis="chorreado">Chorreado</button><button type="button" class="b" data-dis="escamas">Escamas</button></div>
         <div class="vbar"><button type="button" class="b p" id="x-azar">🎲 Sorpréndeme</button><button type="button" class="b" id="x-json">Guardar diseño</button><label class="b" style="cursor:pointer">Abrir diseño<input type="file" id="x-load" accept=".json,application/json" hidden></label><button type="button" class="b" id="x-reset">Reiniciar</button></div>
       </div>
       <div class="card"><h2>Ficha de la pieza</h2>
@@ -278,7 +292,7 @@
 </div>
 <script src="assets/site.js?v=45"></script>
 <script src="assets/shishi.js?v=38"></script>
-<script src="assets/forma3d.js?v=14"></script>
+<script src="assets/forma3d.js?v=15"></script>
 <script>
 (function () {
   fetch('content.json?_=' + Date.now()).then(function (r) { return r.json(); }).then(function (content) {
