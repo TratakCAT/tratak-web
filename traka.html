@@ -95,7 +95,7 @@
         <button class="b" id="vmini" aria-pressed="false" title="Achicar o agrandar el visor">⤡ Visor</button>
         <button class="b" id="bld-btn" aria-pressed="false" title="Ver cómo se va construyendo capa por capa">🧱 Construcción</button>
       </div>
-      <div class="vbar bld" id="bld" hidden><button class="b" id="bld-play" aria-label="Reproducir o pausar">▶</button><input type="range" id="bld-t" min="0" max="1000" value="0" aria-label="Avance de la construcción"><button class="b" data-bsp="1">1×</button><button class="b" data-bsp="3">3×</button><button class="b" data-bsp="8">8×</button><span class="suave" id="bld-msg" aria-live="polite"></span></div>
+      <div class="vbar bld" id="bld" hidden><button class="b" id="bld-play" aria-label="Reproducir o pausar">▶</button><input type="range" id="bld-t" min="0" max="1000" value="0" aria-label="Avance de la construcción"><button class="b" data-bsp="0.25">¼×</button><button class="b" data-bsp="0.5">½×</button><button class="b" data-bsp="1">1×</button><button class="b" data-bsp="3">3×</button><button class="b" data-bsp="8">8×</button><span class="suave" id="bld-msg" aria-live="polite"></span></div>
     </div>
     <div class="card datos">
       <div class="stats" id="stats" style="margin-top:0"></div>
@@ -292,7 +292,7 @@
 </div>
 <script src="assets/site.js?v=45"></script>
 <script src="assets/shishi.js?v=38"></script>
-<script src="assets/forma3d.js?v=15"></script>
+<script src="assets/forma3d.js?v=16"></script>
 <script>
 (function () {
   fetch('content.json?_=' + Date.now()).then(function (r) { return r.json(); }).then(function (content) {
