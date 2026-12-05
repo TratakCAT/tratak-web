@@ -417,7 +417,7 @@
     for (j = 0; j < (lin ? 0 : N); j++) { var ta = ori === 180 ? 1 - (j + 1) / N : (j + 1) / N, tb2 = ori === 180 ? 1 - j / N : j / N, dr = rmaxT(ta) - rmaxT(tb2), ang = Math.atan2(S.hueco ? Math.abs(dr) : Math.max(0, dr), H / N) * 180 / Math.PI; if (ang > maxo) maxo = ang; }
     if (ori === 90) maxo = NaN;
     M = { pos: pos, nor: nor, n: n, bbox: [mn, mx], volcm3: lin ? Math.max(LIN.len * S.lg * S.lh / 1000, 0.001) : vol / 1000, voladizo: maxo, capasN: Math.round((lin ? S.lh : H) / S.capa), path: null, ms: performance.now() - t0 };
-    if (lin) { if (!ori0 && S.verPath) M.path = trayectoriaLinea(); } else if (!ori0 && (S.verPath || S.ondA)) M.path = trayectoria();
+    if (lin) { if (!ori0 && (S.verPath || BLD.on)) M.path = trayectoriaLinea(); } else if (!ori0 && (S.verPath || S.ondA || BLD.on)) M.path = trayectoria();
   }
 
   /* ---------- exportadores ---------- */
@@ -481,7 +481,7 @@
   }
 
   /* ---------- visor WebGL ---------- */
-  var cv, gl, prog, lprog, bufP, bufN, bufG, bufL, nGrid = 0, nPath = 0, cam = { yaw: -50 * Math.PI / 180, pitch: 28 * Math.PI / 180, zoom: 1 }, auto = false, pend = false;
+  var cv, gl, prog, lprog, bufP, bufN, bufG, bufL, nGrid = 0, nPath = 0, cam = { yaw: -50 * Math.PI / 180, pitch: 28 * Math.PI / 180, zoom: 1 }, auto = false, pend = false, bufX, BLD = { on: false, t: 0, play: false, sp: 1 }, lastT = 0;
   function sh(t, s) { var o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; }
   function mk(vs, fs) { var p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(p); return p; }
   function hex(c) { return [parseInt(c.slice(1, 3), 16) / 255, parseInt(c.slice(3, 5), 16) / 255, parseInt(c.slice(5, 7), 16) / 255]; }
@@ -496,10 +496,10 @@
   function iniciarGL() {
     cv = $('cv'); gl = cv.getContext('webgl', { antialias: true, preserveDrawingBuffer: true }) || cv.getContext('experimental-webgl', { preserveDrawingBuffer: true });
     if (!gl) { cv.insertAdjacentHTML('afterend', '<div class="aviso">Tu navegador no pudo iniciar WebGL. Prueba con Chrome o Safari actualizado.</div>'); return false; }
-    prog = mk('attribute vec3 p;attribute vec3 n;uniform mat4 m;varying vec3 vn;void main(){vn=n;gl_Position=m*vec4(p,1.);}',
-      'precision mediump float;varying vec3 vn;uniform vec3 c;uniform vec3 L;void main(){float d=abs(dot(normalize(vn),normalize(L)));float h=.5+.5*normalize(vn).z;vec3 col=c*(.28+.55*d+.17*h);gl_FragColor=vec4(col,1.);}');
+    prog = mk('attribute vec3 p;attribute vec3 n;uniform mat4 m;varying vec3 vn;varying float vz;void main(){vn=n;vz=p.z;gl_Position=m*vec4(p,1.);}',
+      '#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\nvarying vec3 vn;varying float vz;uniform vec3 c;uniform vec3 L;uniform float zc;uniform float g;uniform float ly;void main(){if(g<.5&&vz>zc)discard;if(g>.5&&vz<=zc)discard;if(g>.5){gl_FragColor=vec4(.52,.46,.68,.30);return;}float d=abs(dot(normalize(vn),normalize(L)));float h=.5+.5*normalize(vn).z;vec3 col=c*(.28+.55*d+.17*h);if(ly>0.){col*=.84+.16*smoothstep(0.,.45,abs(fract(vz/ly)-.5)*2.);}gl_FragColor=vec4(col,1.);}');
     lprog = mk('attribute vec3 p;uniform mat4 m;void main(){gl_Position=m*vec4(p,1.);}', 'precision mediump float;uniform vec3 c;void main(){gl_FragColor=vec4(c,1.);}');
-    bufP = gl.createBuffer(); bufN = gl.createBuffer(); bufG = gl.createBuffer(); bufL = gl.createBuffer();
+    bufP = gl.createBuffer(); bufN = gl.createBuffer(); bufG = gl.createBuffer(); bufL = gl.createBuffer(); bufX = gl.createBuffer();
     gl.enable(gl.DEPTH_TEST); gl.clearColor(0, 0, 0, 0);
     var ptrs = {};
     cv.addEventListener('pointerdown', function (e) { cv.setPointerCapture(e.pointerId); ptrs[e.pointerId] = { x: e.clientX, y: e.clientY }; cv.style.cursor = 'grabbing'; });
@@ -522,7 +522,7 @@
     for (i = -5; i <= 5; i++) g.push(i * st, -half, 0, i * st, half, 0, -half, i * st, 0, half, i * st, 0);
     nGrid = g.length / 3; gl.bindBuffer(gl.ARRAY_BUFFER, bufG); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(g), gl.STATIC_DRAW);
     nPath = 0;
-    if (S.verPath && M.path) {
+    if ((S.verPath || BLD.on) && M.path) {
       var a = new Float32Array(M.path.pts.length * 3); M.path.pts.forEach(function (p, i2) { a[i2 * 3] = p[0]; a[i2 * 3 + 1] = p[1]; a[i2 * 3 + 2] = p[2]; });
       gl.bindBuffer(gl.ARRAY_BUFFER, bufL); gl.bufferData(gl.ARRAY_BUFFER, a, gl.STATIC_DRAW); nPath = M.path.pts.length;
     }
@@ -544,13 +544,52 @@
     gl.uniform3f(gl.getUniformLocation(prog, 'L'), eye[0] - tgt[0], eye[1] - tgt[1], eye[2] - tgt[2] + d * 0.6);
     gl.bindBuffer(gl.ARRAY_BUFFER, bufP); gl.enableVertexAttribArray(pa); gl.vertexAttribPointer(pa, 3, gl.FLOAT, false, 0, 0);
     gl.bindBuffer(gl.ARRAY_BUFFER, bufN); gl.enableVertexAttribArray(na); gl.vertexAttribPointer(na, 3, gl.FLOAT, false, 0, 0);
+    var bp = BLD.on && M.path && M.path.pts.length > 1 ? M.path : null, bk = 0, bz = 1e9;
+    if (bp) { bk = Math.min(bp.pts.length - 1, Math.round(BLD.t * (bp.pts.length - 1))); bz = bp.pts[bk][2] + 0.002; }
+    var uZ = gl.getUniformLocation(prog, 'zc'), uG = gl.getUniformLocation(prog, 'g'), uL = gl.getUniformLocation(prog, 'ly');
+    gl.uniform1f(uZ, bz); gl.uniform1f(uG, 0); gl.uniform1f(uL, bp ? Math.max(0.1, S.capa) : 0);
     gl.drawArrays(gl.TRIANGLES, 0, M.n * 3);
-    if (nPath) {
+    if (bp) {
+      gl.uniform1f(uG, 1); gl.colorMask(false, false, false, false); gl.drawArrays(gl.TRIANGLES, 0, M.n * 3); gl.colorMask(true, true, true, true);
+      gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthFunc(gl.LEQUAL); gl.depthMask(false); gl.drawArrays(gl.TRIANGLES, 0, M.n * 3); gl.depthMask(true); gl.depthFunc(gl.LESS); gl.disable(gl.BLEND); gl.uniform1f(uG, 0);
+      var win = bp.len / Math.max(1, bp.rev || 1), acc = 0, j0 = bk, q = bp.pts, nn = bk;
+      while (j0 > 0 && acc < win) { acc += Math.hypot(q[j0][0] - q[j0 - 1][0], q[j0][1] - q[j0 - 1][1], q[j0][2] - q[j0 - 1][2]); j0--; }
+      gl.useProgram(lprog); a = gl.getAttribLocation(lprog, 'p'); gl.uniformMatrix4fv(gl.getUniformLocation(lprog, 'm'), false, mat);
+      gl.disable(gl.DEPTH_TEST);
+      gl.uniform3f(gl.getUniformLocation(lprog, 'c'), 1, 0.2, 0.3); gl.bindBuffer(gl.ARRAY_BUFFER, bufL); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 3, gl.FLOAT, false, 0, 0); gl.drawArrays(gl.LINE_STRIP, j0, Math.max(2, nn - j0 + 1));
+      var tip = q[bk], nz = new Float32Array([tip[0], tip[1], tip[2], tip[0], tip[1], tip[2] + Math.max(6, ext * 0.08)]);
+      gl.uniform3f(gl.getUniformLocation(lprog, 'c'), 1, 0.85, 0.2); gl.bindBuffer(gl.ARRAY_BUFFER, bufX); gl.bufferData(gl.ARRAY_BUFFER, nz, gl.DYNAMIC_DRAW); gl.vertexAttribPointer(a, 3, gl.FLOAT, false, 0, 0); gl.drawArrays(gl.LINES, 0, 2);
+      gl.enable(gl.DEPTH_TEST);
+    } else if (nPath) {
       gl.useProgram(lprog); a = gl.getAttribLocation(lprog, 'p'); gl.uniformMatrix4fv(gl.getUniformLocation(lprog, 'm'), false, mat); gl.uniform3f(gl.getUniformLocation(lprog, 'c'), 1, 0.2, 0.42);
       gl.bindBuffer(gl.ARRAY_BUFFER, bufL); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 3, gl.FLOAT, false, 0, 0); gl.disable(gl.DEPTH_TEST); gl.drawArrays(gl.LINE_STRIP, 0, nPath); gl.enable(gl.DEPTH_TEST);
     }
   }
-  function bucle() { if (auto) { cam.yaw += 0.01; dibujar(); } requestAnimationFrame(bucle); }
+  function bucle(ts) {
+    var dirty = false; ts = ts || 0;
+    if (auto) { cam.yaw += 0.01; dirty = true; }
+    if (BLD.on && BLD.play && M && M.path) {
+      var dt = Math.min(0.1, Math.max(0, (ts - lastT) / 1000)); BLD.t = Math.min(1, BLD.t + dt * BLD.sp / 14);
+      if (BLD.t >= 1) BLD.play = false;
+      bldUI(); dirty = true;
+    }
+    lastT = ts; if (dirty) dibujar(); requestAnimationFrame(bucle);
+  }
+  function bldUI() {
+    var row = $('bld'); if (!row) return; row.hidden = !BLD.on; $('bld-btn').classList.toggle('on', BLD.on); $('bld-btn').setAttribute('aria-pressed', BLD.on ? 'true' : 'false');
+    if (!BLD.on) return;
+    var ok = !!(M && M.path), nl = Math.max(1, (M && M.capasN) || 1);
+    $('bld-play').textContent = BLD.play ? '⏸' : (BLD.t >= 1 ? '↺' : '▶');
+    $('bld-t').value = Math.round(BLD.t * 1000);
+    $('bld-msg').textContent = ok ? 'Capa ' + Math.max(1, Math.ceil(BLD.t * nl - 1e-9)) + ' de ' + nl : (+S.orient ? 'La construcción solo se muestra con la orientación «como se modeló».' : (S.modo === 'linea' ? 'No hay trazo que construir.' : 'Necesita pieza hueca para trazar la espiral.'));
+    Array.prototype.forEach.call(document.querySelectorAll('[data-bsp]'), function (b) { b.classList.toggle('on', +b.getAttribute('data-bsp') === BLD.sp); });
+  }
+  function montarBld() {
+    $('bld-btn').onclick = function () { BLD.on = !BLD.on; BLD.play = BLD.on; BLD.t = 0; if (BLD.on) { auto = false; $('auto').classList.remove('on'); $('auto').setAttribute('aria-pressed', 'false'); } pedir(); bldUI(); setTimeout(function () { bldUI(); dibujar(); }, 60); };
+    $('bld-play').onclick = function () { if (BLD.t >= 1) BLD.t = 0; BLD.play = !BLD.play; bldUI(); };
+    $('bld-t').oninput = function () { BLD.play = false; BLD.t = (+this.value) / 1000; bldUI(); dibujar(); };
+    Array.prototype.forEach.call(document.querySelectorAll('[data-bsp]'), function (b) { b.onclick = function () { BLD.sp = +b.getAttribute('data-bsp'); bldUI(); }; });
+  }
 
   /* ---------- registro amable antes de descargar el modelo ---------- */
   var LEAD = { wa: '523332480698', correo: 'tratakceramics@gmail.com', ls: 'tk-traka-lead', origen: 'traka-3d' };
@@ -747,7 +786,7 @@
     [['lsize', 'Tamaño: largo máximo (mm)', 20, 170, 1, ' mm'], ['lh', 'Alto de la pieza (mm)', 1, 150, 1, ' mm'], ['lg', 'Grosor del cordón (mm)', 1, 12, 0.5, ' mm'], ['lsuav', 'Suavizado del trazo', 0, 12, 1, ''], ['lz', 'Fondo ondulado: altura de la onda (0 = plano)', 0, 15, 0.5, ' mm'], ['lzp', 'Fondo ondulado: largo de cada onda', 10, 150, 1, ' mm']].forEach(function (q) { slider($('c-lin'), q[0], q[1], q[2], q[3], q[4], q[5]); });
     enlazar('lcerr', 'lcerr', 'chk');
     $('modo-v').onclick = function () { S.modo = 'vasija'; sync.forEach(function (f) { f(); }); pedir(); };
-    $('modo-l').onclick = function () { S.modo = 'linea'; if (S.linP.length < 2) { var g = GEN.rosa[1](Math.random); S.linP = ajusta01(g.p); S.linS = [0]; S.lcerr = g.c; } sync.forEach(function (f) { f(); }); pedir(); };
+    $('modo-l').onclick = function () { S.modo = 'linea'; if (S.linP.length < 2) { var g = GEN.logo[1](Math.random); S.linP = ajusta01(g.p); S.linS = [0]; S.lcerr = g.c; S.lsuav = g.s || 5; } sync.forEach(function (f) { f(); }); pedir(); };
     sync.push(dibuja); sync.push(function () { dibuja(); }); dibuja();
     window.__dibujaLn = dibuja;
   }
@@ -901,26 +940,64 @@
     var m = Math.max(mxx - mnx, mxy - mny, 1e-6), k = 0.8 / m, cx = (mnx + mxx) / 2, cy = (mny + mxy) / 2;
     return P.map(function (a) { return [+(0.5 + (a[0] - cx) * k).toFixed(4), +(0.5 + (a[1] - cy) * k).toFixed(4)]; });
   }
+  /* curvas auxiliares: Catmull-Rom por puntos de control y espejo en X */
+  function cr(C, closed, per) {
+    var n = C.length, P = [], i, j, segs = closed ? n : n - 1; per = per || 10;
+    function g(k) { return closed ? C[((k % n) + n) % n] : C[Math.max(0, Math.min(n - 1, k))]; }
+    for (i = 0; i < segs; i++) {
+      var p0 = g(i - 1), p1 = g(i), p2 = g(i + 1), p3 = g(i + 2);
+      for (j = 0; j < per; j++) {
+        var t = j / per, t2 = t * t, t3 = t2 * t;
+        P.push([0, 1].map(function (d) { return 0.5 * ((2 * p1[d]) + (-p0[d] + p2[d]) * t + (2 * p0[d] - 5 * p1[d] + 4 * p2[d] - p3[d]) * t2 + (-p0[d] + 3 * p1[d] - 3 * p2[d] + p3[d]) * t3); }));
+      }
+    }
+    if (!closed) P.push(C[n - 1].slice()); return P;
+  }
+  function mir(A) { return A.map(function (p) { return [-p[0], p[1]]; }); }
+  /* el trazo de la T-flor del logo de TRATAK (vectorizado de logo-tratak.png, 0..1000) */
+  var LOGO_T = [[15,291],[9,253],[11,210],[21,175],[42,143],[60,127],[87,115],[112,113],[155,121],[174,116],[184,77],[207,37],[239,9],[268,0],[300,1],[325,15],[344,33],[368,69],[385,70],[396,66],[424,37],[441,25],[463,16],[503,12],[540,23],[562,42],[574,60],[581,79],[587,111],[585,171],[598,179],[651,176],[681,183],[696,191],[712,207],[726,231],[734,270],[730,321],[714,360],[684,400],[639,438],[566,488],[501,524],[431,556],[396,562],[384,555],[380,537],[372,522],[358,504],[321,469],[271,439],[209,419],[142,411],[85,414],[60,420],[36,429],[10,454],[0,484],[9,524],[20,540],[38,556],[85,580],[144,594],[208,600],[274,597],[373,580],[385,587],[381,637],[362,721],[346,732],[338,806],[311,886],[267,1000]];
   var GEN = {
-    rosa: ['Rosa', function (r) { var k = 2 + Math.floor(r() * 6), d = r() < 0.7 ? 1 : 2, P = [], N = 700, t; for (t = 0; t < N; t++) { var a = TAU * d * t / N, q = Math.cos(k / d * a) + 0.12; P.push([q * Math.cos(a), q * Math.sin(a)]); } return { p: P, c: true }; }],
-    lissajous: ['Lissajous', function (r) { var a = 1 + Math.floor(r() * 5), b = a + 1 + Math.floor(r() * 3), dl = r() * 3, P = [], N = 800, t; for (t = 0; t < N; t++) { var u = TAU * t / N; P.push([Math.sin(a * u + dl), Math.sin(b * u)]); } return { p: P, c: true }; }],
+    logo: ['Logo Tratak', function () { return { p: LOGO_T.map(function (a) { return [a[0] / 1000, a[1] / 1000]; }), c: false, s: 6 }; }],
+    gankyil: ['Gankyil', function(r){var P=[],k,t,N=90,sw=(25+r()*35)*Math.PI/180,hr=0.14+r()*0.12;
+ for(k=0;k<3;k++){var th=-Math.PI/2+k*TAU/3;for(t=0;t<=N;t++){var u=t/N,rr=1-(1-hr)*Math.pow(Math.sin(Math.PI*u),0.85),ph=th+TAU/3*u+sw*Math.sin(Math.PI*u);P.push([rr*Math.cos(ph),rr*Math.sin(ph)])}}
+ var a0=-Math.PI/2;for(t=0;t<=3*80;t++){var ph=a0+TAU*t/240;P.push([Math.cos(ph),Math.sin(ph)])}
+ return {p:P,c:false}}],
+    buda: ['Cara de Buda', function(r){
+ var top=cr([[-.66,-.18],[-.675,-.46],[-.58,-.72],[-.4,-.88],[-.29,-.98],[-.25,-1.1],[-.13,-1.2],[0,-1.23],[.13,-1.2],[.25,-1.1],[.29,-.98],[.4,-.88],[.58,-.72],[.675,-.46],[.66,-.18]],false,8);
+ var rEar=[[.66,-.18],[.67,-.02],[.75,-.05],[.83,.12],[.85,.42],[.83,.78],[.78,.93],[.72,.78],[.7,.46],[.67,.3],[.63,.5],[.52,.78],[.3,.96],[0,1.04]];
+ var bot=cr(rEar.concat(mir(rEar).reverse().slice(1)),false,8);
+ var br=cr([[-.66,-.18],[-.52,-.34],[-.32,-.42],[-.12,-.36],[0,-.24]],false,8),eye=cr([[-.32,-.42],[-.44,-.31],[-.32,-.25],[-.2,-.31]],true,6);eye.push(eye[0].slice());
+ var half=br.slice(0,16).concat(eye,br.slice(17));
+ var noseL=cr([[0,-.24],[-.06,.06],[-.13,.33],[-.15,.45],[-.08,.5],[0,.51]],false,8),mouth=cr([[0,.51],[-.19,.6],[0,.68],[.19,.6]],true,6);mouth.push(mouth[0].slice());
+ var nose=noseL.concat(mouth,mir(noseL).reverse());
+ return {p:top.concat(bot,half,nose,mir(half).reverse()),c:false}}],
+    hongo: ['Hongo', function(r){var h=0.62+r()*0.25,s=0.2+r()*0.12,sh=1.0+r()*0.35,fl=1.25+r()*0.35,P=[],i;
+ var cap=[];for(i=0;i<=24;i++){var a=Math.PI-Math.PI*i/24;cap.push([Math.cos(a)*1.0,-Math.sin(a)*h*(1+0.04*Math.cos(a*3))])}
+ var rim=cap[cap.length-1];
+ var under=[[1,0],[0.72,0.14],[s*1.6,0.1],[s*1.05,0.16]];
+ var right=[[s*1.05,0.16],[s,0.5*sh],[s*1.08,0.9*sh],[s*fl,1.18*sh]];
+ var base=[[s*fl,1.18*sh],[s*fl*0.55,1.24*sh],[0,1.25*sh],[-s*fl*0.55,1.24*sh],[-s*fl,1.18*sh]];
+ var left=mir(right).reverse(),und2=mir(under).reverse();
+ P=cap.slice(0,-1).concat(cr(under,false,8).slice(0,-1),cr(right,false,8).slice(0,-1),cr(base,false,8).slice(0,-1),cr(left,false,8).slice(0,-1),cr(und2,false,8));
+ return {p:P,c:true}}],
+    loto: ['Flor de loto', function(r){var k=Math.round(5+r()*4),a=0.42+r()*0.14,P=[],N=900,t,p=0.85+r()*0.5;for(t=0;t<N;t++){var th=TAU*t/N,q=a+(1-a)*Math.pow(Math.abs(Math.cos(k*th/2)),p);P.push([q*Math.cos(th),q*Math.sin(th)])}return {p:P,c:true}}],
+    enso: ['Ensō', function(r){var P=[],N=360,t,a0=r()*TAU,sw=TAU*(0.9+r()*0.08),w=0.02+r()*0.03,ph=r()*TAU;for(t=0;t<=N;t++){var u=t/N,a=a0+sw*u,rr=1.0-0.2*u*u+w*Math.sin(u*TAU*3+ph);P.push([rr*Math.cos(a),rr*Math.sin(a)])}return {p:P,c:false}}],
     espiral: ['Espiral', function (r) { var tu = 2 + r() * 3.5, P = [], N = 600, t; for (t = 0; t <= N; t++) { var u = t / N, a = TAU * tu * u + r() * 0; P.push([(0.08 + u) * Math.cos(a), (0.08 + u) * Math.sin(a)]); } return { p: P, c: false }; }],
     spiro: ['Spirógrafo', function (r) { var R = 5, rr0 = pickN([2, 3, 4], r), d = 1 + r() * 3.5, P = [], N = 1000, t, ff = (R - rr0) / rr0; for (t = 0; t < N; t++) { var u = TAU * rr0 * t / N; P.push([(R - rr0) * Math.cos(u) + d * Math.cos(ff * u), (R - rr0) * Math.sin(u) - d * Math.sin(ff * u)]); } return { p: P, c: true }; }],
     serpentina: ['Serpentina', function (r) { var n = 3 + Math.floor(r() * 5), P = [], i, a, w = 1, gap = 1 / (n - 1), wob = 0.02 + r() * 0.05, ph = r() * 6; for (i = 0; i < n; i++) { var y = i * gap, dir = i % 2 ? -1 : 1, x; for (x = 0; x <= 1; x += 0.02) P.push([(dir > 0 ? x : 1 - x) * w, y + wob * Math.sin(x * TAU * 2 + ph + i)]); if (i < n - 1) for (a = 0; a <= 1; a += 0.1) P.push([(dir > 0 ? 1 : 0) + dir * 0.5 * gap * Math.sin(a * Math.PI), y + gap * (0.5 - 0.5 * Math.cos(a * Math.PI))]); } return { p: P, c: false }; }],
-    corazon: ['Corazón', function () { var P = [], t; for (t = 0; t < 360; t++) { var u = TAU * t / 360; P.push([16 * Math.pow(Math.sin(u), 3), -(13 * Math.cos(u) - 5 * Math.cos(2 * u) - 2 * Math.cos(3 * u) - Math.cos(4 * u))]); } return { p: P, c: true }; }],
     garabato: ['Garabato', function (r) { var H = 3 + Math.floor(r() * 2), fx = [], fy = [], P = [], N = 900, h, t; for (h = 0; h < H; h++) { fx.push([1 + Math.floor(r() * 5), r() * TAU, 0.3 + r() * 0.7]); fy.push([1 + Math.floor(r() * 5), r() * TAU, 0.3 + r() * 0.7]); } for (t = 0; t < N; t++) { var u = TAU * t / N, x = 0, y = 0; for (h = 0; h < H; h++) { x += fx[h][2] * Math.sin(fx[h][0] * u + fx[h][1]); y += fy[h][2] * Math.sin(fy[h][0] * u + fy[h][1]); } P.push([x, y]); } return { p: P, c: true }; }],
     contorno: ['Contorno ondulado', function (r) { var P = [], N = 500, t, a = [], ph = [], k; for (k = 2; k <= 7; k++) { a.push(r() < 0.6 ? (0.05 + r() * 0.22) / (k * 0.55) : 0); ph.push(r() * TAU); } for (t = 0; t < N; t++) { var u = TAU * t / N, q = 1; for (k = 0; k < a.length; k++) q += a[k] * Math.cos((k + 2) * u + ph[k]); P.push([q * Math.cos(u), q * Math.sin(u)]); } return { p: P, c: true }; }]
   };
   function pickN(a, r) { return a[Math.floor(r() * a.length)]; }
   function cargarGen(k, extra) {
-    var g = GEN[k][1](Math.random), o = { modo: 'linea', linP: ajusta01(g.p), linS: [0], lcerr: g.c, lsize: 100, lh: 24, lg: 3, lsuav: g.p.length > 500 ? 3 : 5 };
+    var g = GEN[k][1](Math.random), o = { modo: 'linea', linP: ajusta01(g.p), linS: [0], lcerr: g.c, lsize: 100, lh: 24, lg: 3, lsuav: g.s || (g.p.length > 500 ? 3 : 5) };
     for (var q in (extra || {})) o[q] = extra[q];
     aplicar(o); return o;
   }
   function aleatorio() {
     var r = Math.random, pick = function (a) { return a[Math.floor(r() * a.length)]; }, rn = function (a, b, d) { var v = a + r() * (b - a); return d == null ? v : Math.round(v * d) / d; }, cols = ['#c98f6a', '#e8dcc8', '#9a7b5a', '#7fb77e', '#8fb3d9', '#b78fd6', '#d98f8f'];
     if (S.modo === 'linea') {
-      var k = pick(Object.keys(GEN)), ex = { lsize: rn(60, 150, 1), lh: pick([6, 10, 16, 24, 36, 50, 70]), lg: rn(2, 7, 2), lsuav: Math.round(rn(2, 8)), lz: r() < 0.4 ? rn(2, 9, 2) : 0, lzp: rn(20, 80, 1), color: pick(cols) };
+      var TK = ['logo', 'gankyil', 'buda', 'hongo', 'loto', 'enso'], k = r() < 0.65 ? pick(TK) : pick(Object.keys(GEN)), ex = { lsize: rn(60, 150, 1), lh: pick([6, 10, 16, 24, 36, 50, 70]), lg: rn(2, 7, 2), lsuav: Math.round(rn(2, 8)), lz: r() < 0.4 ? rn(2, 9, 2) : 0, lzp: rn(20, 80, 1), color: pick(cols) };
       cargarGen(k, ex); return;
     }
     var fk = Object.keys(FORMAS);
@@ -1037,7 +1114,7 @@
   }
 
   /* ---------- ciclo ---------- */
-  function actualizar() { pend = false; construir(); if (gl) { subir(); dibujar(); } panel(); guardar(); }
+  function actualizar() { pend = false; construir(); if (gl) { subir(); dibujar(); } panel(); guardar(); bldUI(); }
   function pedir() { if (!pend) { pend = true; requestAnimationFrame(actualizar); } }
   var rehacerPerfil = null;
   function todo(sincro) { if (sincro && rehacerPerfil && $('c-perfil').children.length !== S.prof.length) rehacerPerfil(); if (sincro) sync.forEach(function (f) { f(); }); Object.keys(EDS).forEach(function (k) { dibujaEd(EDS[k]); }); pedir(); }
@@ -1077,7 +1154,7 @@
     Array.prototype.forEach.call(document.querySelectorAll('[data-v]'), function (b) { b.onclick = function () { vista(b.getAttribute('data-v')); }; });
     Array.prototype.forEach.call(document.querySelectorAll('[data-dis]'), function (b) { b.onclick = function () { aplicar(DISENOS[b.getAttribute('data-dis')]()); }; });
     $('auto').onclick = function () { auto = !auto; this.classList.toggle('on', auto); this.setAttribute('aria-pressed', auto); };
-    montarLead(); montarLinea();
+    montarLead(); montarLinea(); montarBld();
     $('vmini').onclick = function () { var m = $('visor').classList.toggle('mini'); this.setAttribute('aria-pressed', m ? 'true' : 'false'); setTimeout(pedir, 30); };
     $('x-stl').onclick = function () { conLead(function () { bajar(stlBlob(), slug() + '.stl'); }, 'STL'); }; $('x-obj').onclick = function () { conLead(function () { bajar(objBlob(), slug() + '.obj'); }, 'OBJ'); };
     $('x-png').onclick = function () { dibujar(); cv.toBlob(function (b) { bajar(b, slug() + '-captura.png'); }); };
