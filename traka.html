@@ -25,7 +25,7 @@
   .app h1{ font-size:clamp(30px,7.6vw,42px); } .app h1 em{ color:var(--tk-mor); } .app h2{ font-size:22px; }
   .app p{ margin:0 0 8px; font-size:15.5px; line-height:1.5; } .app .suave{ opacity:.72; font-size:14px; }
   .app .tag{ display:inline-block; font-size:11.5px; letter-spacing:.14em; text-transform:uppercase; font-weight:700; background:var(--tk-ink); color:#fff; border-radius:999px; padding:6px 12px; margin-bottom:10px; }
-  .grid{ display:grid; gap:14px; grid-template-columns:1fr; }
+  .grid{ display:grid; gap:14px; grid-template-columns:minmax(0,1fr); }
   .modos{ display:grid; grid-template-columns:1fr 1fr; gap:8px; } .modo{ text-align:left; font:inherit; border:2px solid rgba(36,31,24,.18); background:#fff; border-radius:18px; padding:10px 11px; cursor:pointer; color:var(--tk-ink); display:flex; flex-direction:column; gap:4px; } .modo b{ font-size:16px; } .modo span{ font-size:12.5px; line-height:1.35; opacity:.78; } .modo.on{ border-color:var(--tk-mor); background:#f4f0fb; box-shadow:0 0 0 2px rgba(109,73,184,.2); }
   .col-v{ display:contents; }
   @media (min-width:900px){ #vmini{ display:none; } .grid{ grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); align-items:start; } .col-v{ display:block; position:sticky; top:8px; } }
@@ -290,7 +290,7 @@
     </div>
   </div>
 </div>
-<script src="assets/site.js?v=46"></script>
+<script src="assets/site.js?v=47"></script>
 <script src="assets/shishi.js?v=38"></script>
 <script src="assets/forma3d.js?v=18"></script>
 <script>
