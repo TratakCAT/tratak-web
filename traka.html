@@ -26,6 +26,7 @@
   .app p{ margin:0 0 8px; font-size:15.5px; line-height:1.5; } .app .suave{ opacity:.72; font-size:14px; }
   .app .tag{ display:inline-block; font-size:11.5px; letter-spacing:.14em; text-transform:uppercase; font-weight:700; background:var(--tk-ink); color:#fff; border-radius:999px; padding:6px 12px; margin-bottom:10px; }
   .grid{ display:grid; gap:14px; grid-template-columns:1fr; }
+  .modos{ display:grid; grid-template-columns:1fr 1fr; gap:8px; } .modo{ text-align:left; font:inherit; border:2px solid rgba(36,31,24,.18); background:#fff; border-radius:18px; padding:10px 11px; cursor:pointer; color:var(--tk-ink); display:flex; flex-direction:column; gap:4px; } .modo b{ font-size:16px; } .modo span{ font-size:12.5px; line-height:1.35; opacity:.78; } .modo.on{ border-color:var(--tk-mor); background:#f4f0fb; box-shadow:0 0 0 2px rgba(109,73,184,.2); }
   .col-v{ display:contents; }
   @media (min-width:900px){ .grid{ grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); align-items:start; } .col-v{ display:block; position:sticky; top:8px; } }
   /* móvil: el visor se queda fijo debajo del menú mientras bajas a editar */
@@ -104,16 +105,34 @@
     </div>
     </div>
     <div>
-      <details class="pn" open><summary>1 · Medidas</summary>
+      <details class="pn" open><summary>0 · Tipo de modelo</summary>
+        <p>Primero elige qué vas a hacer. Puedes cambiar cuando quieras y se conserva cada dibujo.</p>
+        <div class="modos">
+          <button type="button" class="modo" id="modo-v" aria-pressed="true"><b>🏺 Vasija</b><span>Un cuerpo con pared que va de la base a la boca: jarrones, vasos, macetas. En LDM se imprime en espiral continua («modo vasija»).</span></button>
+          <button type="button" class="modo" id="modo-l" aria-pressed="false"><b>〰️ Unilínea</b><span>Un solo trazo continuo dibujado a mano que se apila en altura: retratos de una línea, siluetas, contornos y muros ondulados.</span></button>
+        </div>
+      </details>
+      <details class="pn" data-m="l" open><summary>1 · Trazo (unilínea)</summary>
+        <p>Dibuja una línea sin levantar la mano. Si vuelves a tocar, el trazo continúa desde donde terminaste. Se extruye con el grosor de cordón que elijas.</p>
+        <canvas id="ln" width="360" height="360" style="width:100%;max-width:440px;display:block;margin:6px auto;border-radius:16px;border:1.5px solid rgba(36,31,24,.25);touch-action:none;cursor:crosshair;background:#fff"></canvas>
+        <p class="suave" style="margin:0 0 6px">Verde = inicio · rojo = final. La franja violeta muestra el grosor real del cordón.</p>
+        <div class="vbar"><button type="button" class="b" id="ln-undo">↶ Deshacer tramo</button><button type="button" class="b" id="ln-clear">Borrar todo</button></div>
+        <label class="check"><input type="checkbox" id="lcerr"> Cerrar el trazo (unir el final con el inicio)</label>
+        <div class="fl">Ideas para empezar</div>
+        <div class="vbar"><button type="button" class="b" data-gen="rosa">Rosa</button><button type="button" class="b" data-gen="lissajous">Lissajous</button><button type="button" class="b" data-gen="espiral">Espiral</button><button type="button" class="b" data-gen="spiro">Spirógrafo</button><button type="button" class="b" data-gen="serpentina">Serpentina</button><button type="button" class="b" data-gen="corazon">Corazón</button><button type="button" class="b" data-gen="garabato">Garabato</button><button type="button" class="b" data-gen="contorno">Contorno ondulado</button></div>
+        <div id="c-lin"></div>
+        <p class="suave">Cerrado: se imprime en espiral continua. Abierto: las capas van y vienen sin cortar la extrusión. El fondo ondulado sube y baja la pieza a lo largo del trazo (impresión no plana).</p>
+      </details>
+      <details class="pn" data-m="v" open><summary>1 · Medidas</summary>
         <div id="c-forma"></div>
       </details>
-      <details class="pn" open><summary>2 · Base y boca (transición)</summary>
+      <details class="pn" data-m="v" open><summary>2 · Base y boca (transición)</summary>
         <p class="suave">Mueve los puntos o dibuja a mano con el dedo. La pieza se transforma de la base a la boca.</p>
         <div id="ed-base"></div><div id="ed-boca"></div>
         <label class="fl">Cómo ocurre la transición</label>
         <select id="trans"><option value="suave">Suave</option><option value="lineal">Lineal</option><option value="tarde">Tardía (cambia arriba)</option><option value="pronto">Temprana (cambia abajo)</option></select>
       </details>
-      <details class="pn"><summary>3 · Silueta (perfil)</summary>
+      <details class="pn" data-m="v"><summary>3 · Silueta (perfil)</summary>
         <label class="fl">Silueta de partida</label>
         <select id="pre"></select>
         <p class="suave" style="margin-top:6px">A es la boca (arriba) y la última letra es la base. Cada control es el ancho en ese punto, en % del diámetro. Puedes tener de 2 hasta 26 controles (A–Z) para siluetas más detalladas.</p>
@@ -122,11 +141,11 @@
         <label class="check"><input type="checkbox" id="suave"> Suavizar con B-spline</label>
         <svg id="svgp" viewBox="0 0 200 120" style="width:100%;max-height:120px;margin-top:6px"></svg>
       </details>
-      <details class="pn"><summary>4 · Pared y base</summary>
+      <details class="pn" data-m="v"><summary>4 · Pared y base</summary>
         <label class="check"><input type="checkbox" id="hueco" checked> Pieza hueca (con pared)</label>
         <div id="c-pared"></div>
       </details>
-      <details class="pn"><summary>5 · Textura</summary>
+      <details class="pn" data-m="v"><summary>5 · Textura</summary>
         <label class="fl">Elige una textura</label>
         <div class="texgrid" id="texgrid"></div>
         <div id="c-tex"></div>
@@ -159,7 +178,7 @@
         </div>
         <p class="suave" style="margin-top:6px">La textura es relieve real: se exporta en el modelo.</p>
       </details>
-      <details class="pn"><summary>5b · Gotas o chorreados (experimental)</summary>
+      <details class="pn" data-m="v"><summary>5b · Gotas o chorreados (experimental)</summary>
         <p>Suma semielipsoides alargados pegados a la pared, como una gota de material que cae. En el slicer se leen como un chorreado interesante. Toca el mapa para añadir una gota; arrástrala para moverla.</p>
         <canvas id="gm" width="320" height="200" style="width:100%;border-radius:12px;border:1.5px solid rgba(36,31,24,.25);touch-action:none;background:#fff;cursor:crosshair"></canvas>
         <p class="suave" style="margin-top:6px"><span id="g-n">0 gotas</span> · el mapa es la pared desenrollada (izquierda y derecha se unen).</p>
@@ -174,8 +193,8 @@
         <p class="suave">Experimental: Traka calcula la trayectoria siguiendo el relieve, pero la forma de la caída se aprecia mejor exportando el STL y laminándolo en Cura. Un saliente grande queda en voladizo (revisa el aviso de ángulo).</p>
       </details>
       <details class="pn"><summary>6 · Impresión no plana</summary>
-        <p>Ondula las capas en Z para diseñar piezas de impresión no plana: el borde y cada capa siguen la onda.</p>
-        <div id="c-nop"></div>
+        <div data-m="v"><p>Ondula las capas en Z para diseñar piezas de impresión no plana: el borde y cada capa siguen la onda.</p>
+        <div id="c-nop"></div></div>
         <label class="check"><input type="checkbox" id="verPath"> Ver trayectoria de impresión (espiral)</label>
         <p class="suave">La trayectoria es una espiral de una sola pared (modo vaso) con base concéntrica. El ancho del cordón es el grosor de pared.</p>
         <label class="fl">Perfil de máquina para el G-code</label>
@@ -198,7 +217,7 @@
         <label class="fl">Densidad de tu pasta (g/cm³), si la conoces</label><input type="number" id="dens" placeholder="Pesa 100 ml de tu pasta y divide" min="0" step="0.05">
         <p class="suave">Con la densidad calculamos los gramos de pasta que necesitas.</p>
       </details>
-      <details class="pn"><summary>8 · Método THEY</summary>
+      <details class="pn" data-m="v"><summary>8 · Método THEY</summary>
         <p>La regla <b>THEY</b> es de <b>Diego García Cuevas y Gianluca Pugliese</b>, <i>Advanced 3D Printing with Grasshopper: Clay and FDM</i> (2020), p. 23. Es un conjunto de reglas básicas para orientar la pieza según su geometría, y solo se gira en el plano XZ.</p>
         <div class="theyg">
           <div><b>T</b><span>Necesita soportes. Se resuelve girándola 180°.</span></div>
@@ -257,7 +276,7 @@
 </div>
 <script src="assets/site.js?v=45"></script>
 <script src="assets/shishi.js?v=38"></script>
-<script src="assets/forma3d.js?v=12"></script>
+<script src="assets/forma3d.js?v=13"></script>
 <script>
 (function () {
   fetch('content.json?_=' + Date.now()).then(function (r) { return r.json(); }).then(function (content) {

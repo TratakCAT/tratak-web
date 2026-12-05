@@ -82,7 +82,7 @@
       pre: 'jarron', prof: PRESETS.jarron.v.slice(), suave: true,
       sb: refrescar(forma('circ')), st: refrescar(forma('flor')), trans: 'suave',
       hueco: true, pared: 3, base: 3,
-      gotas: [], tex: 'coral', amp: 1.6, frec: 3, semilla: 7, picos: '1-1-0-0', picosSuave: true, desf: 0.25,
+      modo: 'vasija', linP: [], linS: [], lsize: 100, lh: 24, lg: 3, lcerr: false, lsuav: 4, lz: 0, lzp: 40, gotas: [], tex: 'coral', amp: 1.6, frec: 3, semilla: 7, picos: '1-1-0-0', picosSuave: true, desf: 0.25,
       pstyle: 'liso', pinv: false, prx: 1, pry: 1, mask: null, img: null, pesc: 100, pasp: 100, pdx: 50, pdy: 50, prot: 0, pskew: 0, pcon: 0, pmir: false,
       ondA: 0, ondN: 3, ondG: 0,
       color: '#c98f6a', capa: 1, dens: 0, nombre: '', they: '',
@@ -96,6 +96,9 @@
     for (var k in obj) if (k in S && k !== 'sb' && k !== 'st') S[k] = obj[k];
     ['sb', 'st'].forEach(function (k) { if (validaForma(obj[k])) S[k] = refrescar({ v: obj[k].v, s: !!obj[k].s, n: obj[k].n || 'Personalizada' }); });
     S.gotas = (Array.isArray(S.gotas) ? S.gotas : []).filter(function (g) { return g && isFinite(g.u) && isFinite(g.z) && g.a > 0 && g.b > 0 && isFinite(g.h); }).slice(0, 80).map(function (g) { return { u: +g.u, z: +g.z, a: +g.a, b: +g.b, h: +g.h, g: !!g.g }; });
+    S.modo = S.modo === 'linea' ? 'linea' : 'vasija';
+    S.linP = (Array.isArray(S.linP) ? S.linP : []).filter(function (q) { return Array.isArray(q) && isFinite(q[0]) && isFinite(q[1]); }).slice(0, 5000).map(function (q) { return [+q[0], +q[1]]; });
+    S.linS = (Array.isArray(S.linS) ? S.linS : []).filter(function (q) { return isFinite(q) && q >= 0 && q < S.linP.length; }).map(Number);
     if (typeof S.img !== 'string' || S.img.indexOf('data:image/') !== 0) S.img = null;
     if (!Array.isArray(S.prof) || S.prof.length < PMIN || S.prof.length > PMAX || S.prof.some(function (x) { return !isFinite(x); })) S.prof = PRESETS.jarron.v.slice();
     if (!PRESETS[S.pre]) S.pre = 'custom';
@@ -322,10 +325,55 @@
     return { pts: P, len: len, tilt: tilt, nb: nb, rev: rev, esc: esc, emin: emin, emax: emax };
   }
 
+  /* ---------- modo unilínea: un trazo continuo extruido ---------- */
+  var LIN = { len: 0 };
+  function lineaMM() {
+    var P = S.linP.length >= 2 ? S.linP : [[0.2, 0.5], [0.8, 0.5]], mnx = 1e9, mxx = -1e9, mny = 1e9, mxy = -1e9, i, q;
+    P.forEach(function (a) { if (a[0] < mnx) mnx = a[0]; if (a[0] > mxx) mxx = a[0]; if (a[1] < mny) mny = a[1]; if (a[1] > mxy) mxy = a[1]; });
+    var m = Math.max(mxx - mnx, mxy - mny, 1e-4), sc = S.lsize / m, cx = (mnx + mxx) / 2, cy = (mny + mxy) / 2, closed = !!S.lcerr, pts = P.map(function (a) { return [(a[0] - cx) * sc, -(a[1] - cy) * sc]; });
+    if (closed) pts.push(pts[0].slice());
+    var cum = [0]; for (i = 1; i < pts.length; i++) cum.push(cum[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+    var tot = cum[cum.length - 1], step = Math.max(0.6, Math.min(2, S.lg / 3)), N = Math.max(8, Math.min(1400, Math.round(tot / step))), out = [], seg = 1, nn = closed ? N : N + 1;
+    for (i = 0; i < nn; i++) { var d = tot * i / N; while (seg < cum.length - 1 && cum[seg] < d) seg++; var l = cum[seg] - cum[seg - 1] || 1, f = Math.max(0, Math.min(1, (d - cum[seg - 1]) / l)); out.push([pts[seg - 1][0] * (1 - f) + pts[seg][0] * f, pts[seg - 1][1] * (1 - f) + pts[seg][1] * f]); }
+    var pas = S.lsuav * 2, n = out.length;
+    for (var ps = 0; ps < pas; ps++) { var o2 = []; for (i = 0; i < n; i++) { if (!closed && (i === 0 || i === n - 1)) { o2.push(out[i]); continue; } var a = out[(i + n - 1) % n], b = out[i], c = out[(i + 1) % n]; o2.push([(a[0] + 2 * b[0] + c[0]) / 4, (a[1] + 2 * b[1] + c[1]) / 4]); } out = o2; }
+    var len = 0, sacc = [0]; for (i = 1; i < n + (closed ? 1 : 0); i++) { var u = out[i % n], v = out[i - 1]; len += Math.hypot(u[0] - v[0], u[1] - v[1]); sacc.push(len); }
+    LIN.len = len; return { pts: out, closed: closed, sc: sc, cx: cx, cy: cy, len: len, s: sacc };
+  }
+  function lzOff(s) { return S.lz ? S.lz * (1 + Math.sin(TAU * s / Math.max(5, S.lzp))) : 0; }
+  function lineaMalla() {
+    var L = lineaMM(), P = L.pts, r = S.lg / 2, ns = 14, T = [], i, k, H = S.lh, cs = [], sn = [];
+    for (k = 0; k <= ns; k++) { cs.push(Math.cos(TAU * k / ns)); sn.push(Math.sin(TAU * k / ns)); }
+    for (i = 0; i < P.length; i++) {
+      var x = P[i][0], y = P[i][1], z0 = lzOff(L.s[i]), z1 = z0 + H;
+      for (k = 0; k < ns; k++) {
+        var ax = x + r * cs[k], ay = y + r * sn[k], bx = x + r * cs[k + 1], by = y + r * sn[k + 1];
+        T.push(ax, ay, z0, bx, by, z0, bx, by, z1, ax, ay, z0, bx, by, z1, ax, ay, z1);
+        T.push(x, y, z1, ax, ay, z1, bx, by, z1);
+        T.push(x, y, z0, bx, by, z0, ax, ay, z0);
+      }
+    }
+    return T;
+  }
+  function trayectoriaLinea() {
+    var L = lineaMM(), P = L.pts, n = P.length, c = S.capa, nl = Math.max(1, Math.round(S.lh / c)), out = [], j, i, len = 0, tilt = 0;
+    if (L.closed) {
+      for (j = 0; j < nl - 1; j++) for (i = 0; i < n; i++) out.push([P[i][0], P[i][1], lzOff(L.s[i]) + c * (1 + j + i / n)]);
+      for (i = 0; i <= n; i++) out.push([P[i % n][0], P[i % n][1], lzOff(L.s[Math.min(i, n)] || 0) + c * nl]);
+    } else {
+      for (j = 0; j < nl; j++) for (i = 0; i < n; i++) { var ii = j % 2 ? n - 1 - i : i; out.push([P[ii][0], P[ii][1], lzOff(L.s[ii]) + c * (j + 1)]); }
+    }
+    for (i = 1; i < out.length; i++) { var dx = out[i][0] - out[i - 1][0], dy = out[i][1] - out[i - 1][1], dz = out[i][2] - out[i - 1][2], ds = Math.hypot(dx, dy); len += Math.hypot(dx, dy, dz); if (ds > 0.3 && ds < 6 * 2) tilt = Math.max(tilt, Math.atan2(Math.abs(dz), ds) * 180 / Math.PI); }
+    var e = out.map(function () { return 1; });
+    return { pts: out, len: len, tilt: tilt, nb: 0, rev: nl, esc: e, emin: 1, emax: 1, lin: true };
+  }
+
   function construir() {
     if (S.tex === 'patron') maskSucia = true;
-    var t0 = performance.now(), rows = filas(), H = S.H, T = [], j, k, i, O = [];
+    var lin = S.modo === 'linea';
+    var t0 = performance.now(), rows = lin ? 0 : filas(), H = lin ? S.lh + 2 * S.lz : S.H, T = [], j, k, i, O = [];
     function tri(a, b, c) { T.push(a[0], a[1], a[2], b[0], b[1], b[2], c[0], c[1], c[2]); }
+    if (lin) T = lineaMalla(); else {
     for (j = 0; j <= rows; j++) O.push(anillo(j / rows, 0));
     for (j = 0; j < rows; j++) for (k = 0; k < K; k++) { var k2 = (k + 1) % K; tri(O[j][k], O[j][k2], O[j + 1][k2]); tri(O[j][k], O[j + 1][k2], O[j + 1][k]); }
     var c0 = [0, 0, zmedia(O[0])];
@@ -340,6 +388,7 @@
       for (k = 0; k < K; k++) { var w = (k + 1) % K; tri(O[rows][k], O[rows][w], I[nI][w]); tri(O[rows][k], I[nI][w], I[nI][k]); }
       var fl = [0, 0, zmedia(I[0])];
       for (k = 0; k < K; k++) tri(fl, I[0][k], I[0][(k + 1) % K]);
+    }
     }
     var ori0 = +S.orient || 0;
     if (ori0) {
@@ -365,10 +414,10 @@
       }
     }
     var maxo = 0, N = 100, ori = +S.orient || 0;
-    for (j = 0; j < N; j++) { var ta = ori === 180 ? 1 - (j + 1) / N : (j + 1) / N, tb2 = ori === 180 ? 1 - j / N : j / N, dr = rmaxT(ta) - rmaxT(tb2), ang = Math.atan2(S.hueco ? Math.abs(dr) : Math.max(0, dr), H / N) * 180 / Math.PI; if (ang > maxo) maxo = ang; }
+    for (j = 0; j < (lin ? 0 : N); j++) { var ta = ori === 180 ? 1 - (j + 1) / N : (j + 1) / N, tb2 = ori === 180 ? 1 - j / N : j / N, dr = rmaxT(ta) - rmaxT(tb2), ang = Math.atan2(S.hueco ? Math.abs(dr) : Math.max(0, dr), H / N) * 180 / Math.PI; if (ang > maxo) maxo = ang; }
     if (ori === 90) maxo = NaN;
-    M = { pos: pos, nor: nor, n: n, bbox: [mn, mx], volcm3: vol / 1000, voladizo: maxo, capasN: Math.round(H / S.capa), path: null, ms: performance.now() - t0 };
-    if (!ori0 && (S.verPath || S.ondA)) M.path = trayectoria();
+    M = { pos: pos, nor: nor, n: n, bbox: [mn, mx], volcm3: lin ? Math.max(LIN.len * S.lg * S.lh / 1000, 0.001) : vol / 1000, voladizo: maxo, capasN: Math.round((lin ? S.lh : H) / S.capa), path: null, ms: performance.now() - t0 };
+    if (lin) { if (!ori0 && S.verPath) M.path = trayectoriaLinea(); } else if (!ori0 && (S.verPath || S.ondA)) M.path = trayectoria();
   }
 
   /* ---------- exportadores ---------- */
@@ -397,15 +446,16 @@
     }
     return new Blob(['# Traka · TRATAK CAT (mm, Z arriba)\no ' + slug() + '\n' + vs.join('\n') + '\n' + fs.join('\n') + '\n'], { type: 'text/plain' });
   }
-  function rutaOk() { if (+S.orient) { alert('La trayectoria se genera con la pieza orientada como se modeló. Pon la orientación en «Como se modeló» o exporta el STL y lamínalo en Cura.'); return null; } var p = trayectoria(); if (!p) { alert('La trayectoria en espiral solo aplica a piezas huecas. Activa «Pieza hueca» en Pared y base.'); return null; } return p; }
+  function rutaOk() { if (+S.orient) { alert('La trayectoria se genera con la pieza orientada como se modeló. Pon la orientación en «Como se modeló» o exporta el STL y lamínalo en Cura.'); return null; } var p = S.modo === 'linea' ? trayectoriaLinea() : trayectoria(); if (!p) { alert('La trayectoria en espiral solo aplica a piezas huecas. Activa «Pieza hueca» en Pared y base.'); return null; } return p; }
   function csvBlob() { var p = rutaOk(); if (!p) return null; return new Blob(['x,y,z\n' + p.pts.map(function (q) { return q[0].toFixed(3) + ',' + q[1].toFixed(3) + ',' + q[2].toFixed(3); }).join('\n') + '\n'], { type: 'text/csv' }); }
   var MOORE = { vol: 180, boq: 1.5, mat: 3.0, pared: 20, viaje: 40 };
-  function factorE() { return S.maq === 'moore1' ? (S.pared * S.capa) / (Math.PI * Math.pow(MOORE.mat / 2, 2)) * (S.flujo / 100) : S.epm; }
+  function cordonW() { return S.modo === 'linea' ? S.lg : S.pared; }
+  function factorE() { return S.maq === 'moore1' ? (cordonW() * S.capa) / (Math.PI * Math.pow(MOORE.mat / 2, 2)) * (S.flujo / 100) : S.epm; }
   function gcodeBlob() {
     var p = rutaOk(); if (!p) return null;
     var mo = S.maq === 'moore1', k = factorE(), f = function (v) { return v.toFixed(3); }, L = [], zmax = 0, out = false;
     p.pts.forEach(function (q) { if (q[2] > zmax) zmax = q[2]; var X = q[0] + S.cx, Y = q[1] + S.cy; if (mo && (X < 0 || X > MOORE.vol || Y < 0 || Y > MOORE.vol || q[2] > MOORE.vol)) out = true; });
-    L.push('; Traka · TRATAK CAT · trayectoria en espiral de una pared (modo vaso)', '; Pieza: ' + (S.nombre || 'sin nombre') + ' · capa ' + S.capa + ' mm · cordón ' + S.pared + ' mm');
+    L.push(S.modo === 'linea' ? '; Traka · TRATAK CAT · unilínea: un solo trazo continuo (' + (p.pts.length > 0 && S.lcerr ? 'cerrado, espiral' : 'abierto, capas de ida y vuelta') + ')' : '; Traka · TRATAK CAT · trayectoria en espiral de una pared (modo vaso)', '; Pieza: ' + (S.nombre || 'sin nombre') + ' · capa ' + S.capa + ' mm · cordón ' + cordonW() + ' mm');
     if (S.adapt && p.emax - p.emin > 0.01) L.push('; Extrusión adaptativa: E por punto × espesor local de capa (' + Math.round(p.emin * 100) + ' % a ' + Math.round(p.emax * 100) + ' % del nominal). Apágala en el panel para flujo constante.');
     if (out) L.push('; ¡ATENCIÓN! Hay puntos fuera del volumen de 180×180×180 mm. No imprimir sin corregir.');
     if (mo) {
@@ -667,6 +717,41 @@
     sync.push(function () { if (S.mask) cargar(S.mask); else { x.fillStyle = '#fff'; x.fillRect(0, 0, MW, MH); maskSucia = true; } });
   }
 
+  /* ---------- modo unilínea: lienzo de dibujo ---------- */
+  function montarLinea() {
+    var c = $('ln'), W = 360, dib = false;
+    c.width = W; c.height = W;
+    function dibuja() {
+      var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, W, W); x.strokeStyle = 'rgba(36,31,24,.08)'; x.lineWidth = 1;
+      for (var i = 1; i < 10; i++) { x.beginPath(); x.moveTo(i * W / 10, 0); x.lineTo(i * W / 10, W); x.stroke(); x.beginPath(); x.moveTo(0, i * W / 10); x.lineTo(W, i * W / 10); x.stroke(); }
+      if (S.linP.length < 2) { x.fillStyle = 'rgba(36,31,24,.45)'; x.font = '16px system-ui'; x.textAlign = 'center'; x.fillText('Dibuja aquí con el dedo o el mouse', W / 2, W / 2); x.textAlign = 'left'; }
+      x.lineCap = 'round'; x.lineJoin = 'round';
+      if (S.linP.length > 1) {
+        x.strokeStyle = 'rgba(36,31,24,.25)'; x.lineWidth = 1.2; x.beginPath(); S.linP.forEach(function (q, k) { if (k) x.lineTo(q[0] * W, q[1] * W); else x.moveTo(q[0] * W, q[1] * W); }); x.stroke();
+        var L = lineaMM(), pw = Math.max(2, S.lg / L.sc * W);
+        function px(q) { return [(q[0] / L.sc + L.cx) * W, (-q[1] / L.sc + L.cy) * W]; }
+        x.strokeStyle = 'rgba(109,73,184,.55)'; x.lineWidth = pw; x.beginPath(); L.pts.forEach(function (q, k) { var a = px(q); if (k) x.lineTo(a[0], a[1]); else x.moveTo(a[0], a[1]); }); if (L.closed) x.closePath(); x.stroke();
+        x.strokeStyle = '#6d49b8'; x.lineWidth = 1.5; x.beginPath(); L.pts.forEach(function (q, k) { var a = px(q); if (k) x.lineTo(a[0], a[1]); else x.moveTo(a[0], a[1]); }); if (L.closed) x.closePath(); x.stroke();
+        var a0 = px(L.pts[0]), a1 = px(L.pts[L.pts.length - 1]);
+        x.fillStyle = '#1fa855'; x.beginPath(); x.arc(a0[0], a0[1], 5, 0, TAU); x.fill(); if (!L.closed) { x.fillStyle = '#d33'; x.beginPath(); x.arc(a1[0], a1[1], 5, 0, TAU); x.fill(); }
+      }
+    }
+    function pos(e) { var r = c.getBoundingClientRect(); return [Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)), Math.max(0, Math.min(1, (e.clientY - r.top) / r.height))]; }
+    c.addEventListener('pointerdown', function (e) { c.setPointerCapture(e.pointerId); dib = true; S.linS.push(S.linP.length); S.linP.push(pos(e)); dibuja(); });
+    c.addEventListener('pointermove', function (e) { if (!dib || S.linP.length > 4900) return; var p = pos(e), l = S.linP[S.linP.length - 1]; if (Math.hypot(p[0] - l[0], p[1] - l[1]) < 0.005) return; S.linP.push(p); dibuja(); pedir(); });
+    function fin() { if (!dib) return; dib = false; S.linP = S.linP.map(function (q) { return [+q[0].toFixed(4), +q[1].toFixed(4)]; }); dibuja(); pedir(); }
+    c.addEventListener('pointerup', fin); c.addEventListener('pointercancel', fin);
+    $('ln-undo').onclick = function () { if (!S.linS.length) return; var st = S.linS.pop(); S.linP.length = st; dibuja(); pedir(); };
+    $('ln-clear').onclick = function () { S.linP = []; S.linS = []; dibuja(); pedir(); };
+    Array.prototype.forEach.call(document.querySelectorAll('[data-gen]'), function (b) { b.onclick = function () { cargarGen(b.getAttribute('data-gen'), { nombre: undefined }); }; });
+    [['lsize', 'Tamaño: largo máximo (mm)', 20, 170, 1, ' mm'], ['lh', 'Alto de la pieza (mm)', 1, 150, 1, ' mm'], ['lg', 'Grosor del cordón (mm)', 1, 12, 0.5, ' mm'], ['lsuav', 'Suavizado del trazo', 0, 12, 1, ''], ['lz', 'Fondo ondulado: altura de la onda (0 = plano)', 0, 15, 0.5, ' mm'], ['lzp', 'Fondo ondulado: largo de cada onda', 10, 150, 1, ' mm']].forEach(function (q) { slider($('c-lin'), q[0], q[1], q[2], q[3], q[4], q[5]); });
+    enlazar('lcerr', 'lcerr', 'chk');
+    $('modo-v').onclick = function () { S.modo = 'vasija'; sync.forEach(function (f) { f(); }); pedir(); };
+    $('modo-l').onclick = function () { S.modo = 'linea'; if (S.linP.length < 2) { var g = GEN.rosa[1](Math.random); S.linP = ajusta01(g.p); S.linS = [0]; S.lcerr = g.c; } sync.forEach(function (f) { f(); }); pedir(); };
+    sync.push(dibuja); sync.push(function () { dibuja(); }); dibuja();
+    window.__dibujaLn = dibuja;
+  }
+
   /* ---------- método THEY (Cuevas y Pugliese, 2020, p. 23) ---------- */
   function theyAnalisis() {
     var N = 40, w = [], i, H = S.H;
@@ -685,7 +770,21 @@
   var TRANS = { lineal: 'Lineal', suave: 'Suave', tarde: 'Tardía', pronto: 'Temprana' };
   var TEXS = { lisa: 'Lisa', estrias: 'Estrías verticales', ondas: 'Ondas horizontales', espiral: 'Espiral', rombos: 'Rombos', rugosa: 'Rugosa', capas: 'Capas visibles', coral: 'Coral', manchas: 'Manchas', laberinto: 'Laberinto', cuentas: 'Cuentas', escamas: 'Escamas', picos: 'Picos', patron: 'Patrón propio', celdas: 'Celdas (burbujas)', grietas: 'Barro agrietado', panal: 'Panal', malla: 'Malla de cuerdas', cesta: 'Cestería', dunas: 'Dunas', corteza: 'Corteza', lagrimas: 'Lágrimas', plisado: 'Plisado', espinas: 'Espinas', diamantes: 'Diamantes' };
   function f1(x) { return (Math.round(x * 10) / 10).toString(); }
+  function datosLinea() {
+    var W = M.bbox[1][0] - M.bbox[0][0], Dp = M.bbox[1][1] - M.bbox[0][1], g = S.dens ? M.volcm3 * S.dens : 0, Lm = lineaMM();
+    var L = [
+      ['Tipo de modelo', 'Unilínea: un solo trazo continuo (no es vasija)'],
+      ['Medidas', f1(W) + ' × ' + f1(Dp) + ' × ' + f1(M.bbox[1][2]) + ' mm (ancho × fondo × alto)'],
+      ['Trazo', (Lm.closed ? 'cerrado' : 'abierto') + ' · largo ' + f1(Lm.len / 10) + ' cm · suavizado ' + S.lsuav + ' de 12'],
+      ['Cordón y alto', 'cordón de ' + f1(S.lg) + ' mm · ' + f1(S.lh) + ' mm de alto' + (S.lz ? ' · fondo ondulado ' + f1(S.lz) + ' mm cada ' + f1(S.lzp) + ' mm (no plana)' : '')],
+      ['Capas', M.capasN + ' capas de ' + f1(S.capa) + ' mm' + (Lm.closed ? ' (espiral continua)' : ' (ida y vuelta, sin cortes)')],
+      ['Volumen de material', '≈ ' + f1(M.volcm3) + ' cm³' + (g ? ' · ≈ ' + f1(g) + ' g de pasta' : '')]
+    ];
+    if (M.path) L.push(['Trayectoria', f1(M.path.len / 1000) + ' m de recorrido']);
+    return L;
+  }
   function datos() {
+    if (S.modo === 'linea') return datosLinea();
     var W = M.bbox[1][0] - M.bbox[0][0], Dp = M.bbox[1][1] - M.bbox[0][1], g = S.dens ? M.volcm3 * S.dens : 0, tx = TEXS[S.tex];
     if (S.tex === 'picos') tx += ' ' + S.picos + (S.picosSuave ? ' (curvos)' : ' (rectos)') + ', desfase ' + S.desf;
     if (S.tex === 'patron') tx += ' (' + (S.pstyle === 'cuentas' ? 'con cuentas' : 'liso') + ')';
@@ -705,10 +804,21 @@
     return L;
   }
   function panel() {
+    var lin = S.modo === 'linea';
+    Array.prototype.forEach.call(document.querySelectorAll('[data-m]'), function (el) { el.hidden = el.getAttribute('data-m') !== (lin ? 'l' : 'v'); });
+    $('modo-v').classList.toggle('on', !lin); $('modo-l').classList.toggle('on', lin); $('modo-v').setAttribute('aria-pressed', lin ? 'false' : 'true'); $('modo-l').setAttribute('aria-pressed', lin ? 'true' : 'false');
+    if (lin && window.__dibujaLn) window.__dibujaLn();
     var L = datos();
     $('fichab').innerHTML = L.map(function (r) { return '<div><b>' + r[0] + ':</b> ' + r[1] + '</div>'; }).join('');
     $('stats').innerHTML = '<b>' + f1(M.bbox[1][0] - M.bbox[0][0]) + ' × ' + f1(M.bbox[1][1] - M.bbox[0][1]) + ' × ' + f1(M.bbox[1][2]) + ' mm</b> · ' + f1(M.volcm3) + ' cm³ · ' + M.n.toLocaleString('es-MX') + ' triángulos';
     var al = [];
+    if (lin) {
+      var bw0 = M.bbox[1][0] - M.bbox[0][0], bd0 = M.bbox[1][1] - M.bbox[0][1], bh0 = M.bbox[1][2], rel = S.lh / S.lg;
+      al.push('Unilínea: ' + (S.lcerr ? 'trazo cerrado, se imprime en espiral continua.' : 'trazo abierto, las capas van y vienen sin cortar la extrusión.') + ' Largo del recorrido: ' + f1(lineaMM().len / 10) + ' cm.');
+      if (rel > 8) al.push('La pared es esbelta: ' + f1(S.lh) + ' mm de alto con un cordón de ' + f1(S.lg) + ' mm (' + f1(rel) + ' veces). Con pasta blanda puede torcerse o caer: prueba un cordón más grueso o menos alto.');
+      if (S.maq === 'moore1' && (bw0 > MOORE.vol || bd0 > MOORE.vol || bh0 > MOORE.vol)) al.push('Tu pieza mide ' + f1(bw0) + ' × ' + f1(bd0) + ' × ' + f1(bh0) + ' mm y la Moore 1 imprime hasta 180 × 180 × 180 mm (manual). Redúcela.');
+      if (+S.orient && S.verPath) al.push('La trayectoria solo se genera con la orientación «como se modeló».');
+    } else {
     if (isNaN(M.voladizo)) al.push('Con la pieza girada 90° no calculo el voladizo: revísalo en tu laminador.');
     else if (M.voladizo > 30) al.push('El perfil tiene un voladizo de ' + f1(M.voladizo) + '°. En LDM se suele limitar a cerca de 30° respecto a la vertical (fuente 3); prueba con tu pasta o reduce la inclinación.');
     else al.push('Voladizo máximo ' + f1(M.voladizo) + '°, dentro del límite orientativo de ~30° (fuente 3).');
@@ -717,6 +827,7 @@
     if (S.maq === 'moore1' && (bw > MOORE.vol || bd > MOORE.vol || bh > MOORE.vol)) al.push('Tu pieza mide ' + f1(bw) + ' × ' + f1(bd) + ' × ' + f1(bh) + ' mm y la Moore 1 imprime hasta 180 × 180 × 180 mm (manual). Redúcela.');
     if (+S.orient && (S.verPath || S.ondA)) al.push('La trayectoria solo se genera con la orientación «como se modeló».');
     if (S.ondA && !+S.orient) al.push('Con ondas de capa de ' + f1(S.ondA) + ' mm necesitas un laminador o trayectoria no plana. La inclinación máxima de la trayectoria es ' + f1(M.path ? M.path.tilt : 0) + '°; compárala con el ángulo libre de tu boquilla.' + (M.path && S.adapt ? ' Extrusión adaptativa: el flujo varía entre ' + Math.round(M.path.emin * 100) + ' % y ' + Math.round(M.path.emax * 100) + ' % del nominal según el espesor local de capa.' : ' Extrusión adaptativa apagada: el flujo es constante.'));
+    }
     $('alertas').innerHTML = al.map(function (t, i) { return '<div class="aviso' + (i === 0 && M.voladizo <= 30 ? ' ok' : '') + '">' + t + '</div>'; }).join('');
     var s = $('svgp'), pts = [], i, ctl = '';
     for (i = 0; i <= 40; i++) { var t = i / 40, hw = radioPerfil(t) / 150 * 80; pts.push([100 + hw, 110 - t * 100]); }
@@ -724,8 +835,8 @@
     var np = S.prof.length; for (i = 0; i < np; i++) { var tt = 1 - i / (np - 1), hx = 100 + S.prof[i] / 150 * 80, hy = 110 - tt * 100; ctl += '<circle cx="' + hx + '" cy="' + hy + '" r="' + (np > 12 ? 2.2 : 3.5) + '" fill="#6d49b8"/>' + (np > 12 && i % 5 && i !== np - 1 ? '' : '<text x="' + (hx + 6) + '" y="' + (hy + 4) + '" font-size="9" fill="#241f18">' + String.fromCharCode(65 + i) + '</text>'); }
     s.innerHTML = '<line x1="100" y1="6" x2="100" y2="112" stroke="#999" stroke-dasharray="3 3"/><polygon points="' + L2.concat(R2).join(' ') + '" fill="rgba(109,73,184,.12)" stroke="#6d49b8" stroke-width="1.6"/>' + ctl;
     var an2 = theyAnalisis(); $('they-an').innerHTML = '<div class="aviso ok"><b>' + an2.t + '.</b> ' + an2.txt + '</div>'; $('they-aplicar').disabled = String(an2.o) === String(+S.orient || 0);
-    $('maq-info').innerHTML = S.maq === 'moore1' ? 'Moore 1 (manual): volumen 180×180×180 mm, boquilla 1.5 mm, material 3.0 mm, Marlin, origen en la esquina. Extrusión automática: <b>' + factorE().toFixed(4) + '</b> mm de E por mm (cordón × capa ÷ (π·1.5²) × flujo). El manual usa cordón 1.5 y capa 0.5' + (Math.abs(S.pared - 1.5) > 0.3 || Math.abs(S.capa - 0.5) > 0.05 ? '; tu pieza usa cordón ' + f1(S.pared) + ' y capa ' + f1(S.capa) + '.' : '.') : 'Perfil genérico: tú pones el factor de extrusión (E relativo).';
-    $('g-gen').hidden = S.maq === 'moore1'; $('g-adapt').hidden = !(S.ondA > 0); $('g-flujo').hidden = S.maq !== 'moore1';
+    $('maq-info').innerHTML = S.maq === 'moore1' ? 'Moore 1 (manual): volumen 180×180×180 mm, boquilla 1.5 mm, material 3.0 mm, Marlin, origen en la esquina. Extrusión automática: <b>' + factorE().toFixed(4) + '</b> mm de E por mm (cordón × capa ÷ (π·1.5²) × flujo). El manual usa cordón 1.5 y capa 0.5' + (Math.abs(cordonW() - 1.5) > 0.3 || Math.abs(S.capa - 0.5) > 0.05 ? '; tu pieza usa cordón ' + f1(cordonW()) + ' y capa ' + f1(S.capa) + '.' : '.') : 'Perfil genérico: tú pones el factor de extrusión (E relativo).';
+    $('g-gen').hidden = S.maq === 'moore1'; $('g-adapt').hidden = lin || !(S.ondA > 0); $('g-flujo').hidden = S.maq !== 'moore1';
     $('tx-coral').hidden = ['coral', 'manchas', 'laberinto'].indexOf(S.tex) < 0; $('tx-sem').hidden = ['celdas', 'grietas', 'corteza', 'dunas'].indexOf(S.tex) < 0; $('tx-picos').hidden = S.tex !== 'picos'; $('tx-patron').hidden = S.tex !== 'patron'; $('pm-img').hidden = !S.img;
   }
   function envolver(ctx, txt, x, y, maxW, lh) {
@@ -743,15 +854,29 @@
     x.fillStyle = '#241f18'; x.font = '700 26px system-ui,sans-serif'; x.fillText('TRAKA · TALLER 3D', 90, 110);
     x.font = '400 64px Georgia,serif'; var y = envolver(x, S.nombre || 'Mi pieza', 90, 190, W - 180, 70);
     var sz = 900, ix = (W - sz) / 2; x.fillStyle = '#efeaf8'; rr(x, ix, y + 10, sz, sz, 30); x.fill(); x.drawImage(cv, ix, y + 10, sz, sz); nPath = np; dibujar(); y += sz + 50;
-    var ms = 200; x.fillStyle = '#efeaf8'; rr(x, 90, y, ms + 40, ms + 70, 24); x.fill(); rr(x, 90 + ms + 70, y, ms + 40, ms + 70, 24); x.fill();
+    var ms = 200, lin = S.modo === 'linea';
+    if (lin) {
+      var Lm = lineaMM(), bx0 = 1e9, bx1 = -1e9, by0 = 1e9, by1 = -1e9, bs = 460, ka;
+      Lm.pts.forEach(function (q) { bx0 = Math.min(bx0, q[0]); bx1 = Math.max(bx1, q[0]); by0 = Math.min(by0, q[1]); by1 = Math.max(by1, q[1]); });
+      ka = (bs - 60) / Math.max(bx1 - bx0, by1 - by0, 1e-3); x.fillStyle = '#efeaf8'; rr(x, 90, y, bs, bs, 24); x.fill();
+      x.strokeStyle = '#6d49b8'; x.lineWidth = Math.max(3, S.lg * ka); x.lineCap = 'round'; x.lineJoin = 'round'; x.beginPath();
+      Lm.pts.forEach(function (q, ii) { var px = 90 + bs / 2 + (q[0] - (bx0 + bx1) / 2) * ka, py = y + bs / 2 - (q[1] - (by0 + by1) / 2) * ka; if (ii) x.lineTo(px, py); else x.moveTo(px, py); }); if (Lm.closed) x.closePath(); x.stroke();
+      x.fillStyle = '#241f18'; x.font = '600 26px system-ui,sans-serif'; x.fillText('Trazo (vista superior)', 90 + bs + 30, y + 50);
+      x.font = '400 26px system-ui,sans-serif'; x.fillStyle = 'rgba(36,31,24,.75)'; envolver(x, 'Una sola línea continua de ' + f1(S.lg) + ' mm de cordón, ' + f1(S.lh) + ' mm de alto.', 90 + bs + 30, y + 90, W - 180 - bs - 30, 34);
+      y += bs + 50;
+    } else {
+    x.fillStyle = '#efeaf8'; rr(x, 90, y, ms + 40, ms + 70, 24); x.fill(); rr(x, 90 + ms + 70, y, ms + 40, ms + 70, 24); x.fill();
     mini(x, S.sb, 90 + 20 + ms / 2, y + 20 + ms / 2, ms / 2 - 10); mini(x, S.st, 90 + ms + 70 + 20 + ms / 2, y + 20 + ms / 2, ms / 2 - 10);
     x.fillStyle = '#241f18'; x.font = '600 26px system-ui,sans-serif'; x.fillText('Base', 90 + 20, y + ms + 55); x.fillText('Boca', 90 + ms + 70 + 20, y + ms + 55);
     x.font = '400 26px system-ui,sans-serif'; x.fillStyle = 'rgba(36,31,24,.75)'; envolver(x, 'Transición ' + TRANS[S.trans].toLowerCase() + ' de abajo hacia arriba.', 90 + 2 * (ms + 70) - 10, y + 50, W - 180 - 2 * (ms + 70) + 10, 34);
     y += ms + 130;
+    }
     L.forEach(function (r) { x.font = '700 30px system-ui,sans-serif'; x.fillStyle = '#6d49b8'; x.fillText(r[0], 90, y); x.font = '400 30px system-ui,sans-serif'; x.fillStyle = '#241f18'; y = envolver(x, r[1], 90, y + 40, W - 180, 38) + 18; });
+    if (!lin) {
     y += 10; x.font = '700 30px system-ui,sans-serif'; x.fillStyle = '#6d49b8'; x.fillText('Método THEY (Cuevas y Pugliese, 2020)', 90, y);
     x.font = '400 28px system-ui,sans-serif'; x.fillStyle = '#241f18';
     y = envolver(x, S.they ? S.they : 'Sin notas: revisa el libro «Advanced 3D Printing with Grasshopper: Clay and FDM» para orientar tu pieza.', 90, y + 40, W - 180, 36) + 30;
+    } else y += 20;
     x.font = '400 24px system-ui,sans-serif'; x.fillStyle = 'rgba(36,31,24,.7)'; x.fillText('Traka · Taller 3D · tratakcat.com/traka', 90, y + 10);
     var H2 = y + 100, o = document.createElement('canvas'); o.width = W; o.height = H2; var oc = o.getContext('2d');
     var g2 = oc.createLinearGradient(0, 0, W, H2); g2.addColorStop(0, '#c9a6ee'); g2.addColorStop(0.55, '#a9d2f0'); g2.addColorStop(1, '#c3f0b9'); oc.fillStyle = g2; oc.fillRect(0, 0, W, H2);
@@ -770,11 +895,53 @@
     escamas: function () { return { D: 80, H: 100, pre: 'cono', prof: [100, 85, 70, 55, 40], sb: forma('circ'), st: forma('circ'), tex: 'escamas', amp: 2, frec: 14, pared: 3, tw: 0, ondA: 0 }; }
   };
   function aplicar(o) { var d = porDefecto(); for (var k in o) d[k] = o[k]; var nom = S.nombre, th = S.they, mk2 = S.mask; fusionar(d); S.nombre = nom; S.they = th; if (!S.mask) S.mask = mk2; PW = null; todo(true); }
+  /* generadores de trazos continuos (coordenadas 0..1, y hacia abajo) */
+  function ajusta01(P) {
+    var mnx = 1e9, mxx = -1e9, mny = 1e9, mxy = -1e9; P.forEach(function (a) { mnx = Math.min(mnx, a[0]); mxx = Math.max(mxx, a[0]); mny = Math.min(mny, a[1]); mxy = Math.max(mxy, a[1]); });
+    var m = Math.max(mxx - mnx, mxy - mny, 1e-6), k = 0.8 / m, cx = (mnx + mxx) / 2, cy = (mny + mxy) / 2;
+    return P.map(function (a) { return [+(0.5 + (a[0] - cx) * k).toFixed(4), +(0.5 + (a[1] - cy) * k).toFixed(4)]; });
+  }
+  var GEN = {
+    rosa: ['Rosa', function (r) { var k = 2 + Math.floor(r() * 6), d = r() < 0.7 ? 1 : 2, P = [], N = 700, t; for (t = 0; t < N; t++) { var a = TAU * d * t / N, q = Math.cos(k / d * a) + 0.12; P.push([q * Math.cos(a), q * Math.sin(a)]); } return { p: P, c: true }; }],
+    lissajous: ['Lissajous', function (r) { var a = 1 + Math.floor(r() * 5), b = a + 1 + Math.floor(r() * 3), dl = r() * 3, P = [], N = 800, t; for (t = 0; t < N; t++) { var u = TAU * t / N; P.push([Math.sin(a * u + dl), Math.sin(b * u)]); } return { p: P, c: true }; }],
+    espiral: ['Espiral', function (r) { var tu = 2 + r() * 3.5, P = [], N = 600, t; for (t = 0; t <= N; t++) { var u = t / N, a = TAU * tu * u + r() * 0; P.push([(0.08 + u) * Math.cos(a), (0.08 + u) * Math.sin(a)]); } return { p: P, c: false }; }],
+    spiro: ['Spirógrafo', function (r) { var R = 5, rr0 = pickN([2, 3, 4], r), d = 1 + r() * 3.5, P = [], N = 1000, t, ff = (R - rr0) / rr0; for (t = 0; t < N; t++) { var u = TAU * rr0 * t / N; P.push([(R - rr0) * Math.cos(u) + d * Math.cos(ff * u), (R - rr0) * Math.sin(u) - d * Math.sin(ff * u)]); } return { p: P, c: true }; }],
+    serpentina: ['Serpentina', function (r) { var n = 3 + Math.floor(r() * 5), P = [], i, a, w = 1, gap = 1 / (n - 1), wob = 0.02 + r() * 0.05, ph = r() * 6; for (i = 0; i < n; i++) { var y = i * gap, dir = i % 2 ? -1 : 1, x; for (x = 0; x <= 1; x += 0.02) P.push([(dir > 0 ? x : 1 - x) * w, y + wob * Math.sin(x * TAU * 2 + ph + i)]); if (i < n - 1) for (a = 0; a <= 1; a += 0.1) P.push([(dir > 0 ? 1 : 0) + dir * 0.5 * gap * Math.sin(a * Math.PI), y + gap * (0.5 - 0.5 * Math.cos(a * Math.PI))]); } return { p: P, c: false }; }],
+    corazon: ['Corazón', function () { var P = [], t; for (t = 0; t < 360; t++) { var u = TAU * t / 360; P.push([16 * Math.pow(Math.sin(u), 3), -(13 * Math.cos(u) - 5 * Math.cos(2 * u) - 2 * Math.cos(3 * u) - Math.cos(4 * u))]); } return { p: P, c: true }; }],
+    garabato: ['Garabato', function (r) { var H = 3 + Math.floor(r() * 2), fx = [], fy = [], P = [], N = 900, h, t; for (h = 0; h < H; h++) { fx.push([1 + Math.floor(r() * 5), r() * TAU, 0.3 + r() * 0.7]); fy.push([1 + Math.floor(r() * 5), r() * TAU, 0.3 + r() * 0.7]); } for (t = 0; t < N; t++) { var u = TAU * t / N, x = 0, y = 0; for (h = 0; h < H; h++) { x += fx[h][2] * Math.sin(fx[h][0] * u + fx[h][1]); y += fy[h][2] * Math.sin(fy[h][0] * u + fy[h][1]); } P.push([x, y]); } return { p: P, c: true }; }],
+    contorno: ['Contorno ondulado', function (r) { var P = [], N = 500, t, a = [], ph = [], k; for (k = 2; k <= 7; k++) { a.push(r() < 0.6 ? (0.05 + r() * 0.22) / (k * 0.55) : 0); ph.push(r() * TAU); } for (t = 0; t < N; t++) { var u = TAU * t / N, q = 1; for (k = 0; k < a.length; k++) q += a[k] * Math.cos((k + 2) * u + ph[k]); P.push([q * Math.cos(u), q * Math.sin(u)]); } return { p: P, c: true }; }]
+  };
+  function pickN(a, r) { return a[Math.floor(r() * a.length)]; }
+  function cargarGen(k, extra) {
+    var g = GEN[k][1](Math.random), o = { modo: 'linea', linP: ajusta01(g.p), linS: [0], lcerr: g.c, lsize: 100, lh: 24, lg: 3, lsuav: g.p.length > 500 ? 3 : 5 };
+    for (var q in (extra || {})) o[q] = extra[q];
+    aplicar(o); return o;
+  }
   function aleatorio() {
-    var r = Math.random, pick = function (a) { return a[Math.floor(r() * a.length)]; }, fk = Object.keys(FORMAS), tx = ['estrias', 'ondas', 'espiral', 'rombos', 'rugosa', 'coral', 'manchas', 'laberinto', 'cuentas', 'escamas', 'picos', 'celdas', 'grietas', 'panal', 'malla', 'cesta', 'dunas', 'corteza', 'lagrimas', 'plisado', 'espinas', 'diamantes'];
-    var tex = pick(tx), organica = ['coral', 'manchas', 'laberinto', 'celdas', 'grietas', 'corteza', 'dunas'].indexOf(tex) >= 0;
-    aplicar({ D: 60 + Math.round(r() * 60), H: 70 + Math.round(r() * 80), pre: 'custom', prof: [0, 1, 2, 3, 4].map(function () { return 40 + Math.round(r() * 90); }), sb: forma(pick(fk)), st: forma(pick(fk)), trans: pick(['lineal', 'suave', 'tarde', 'pronto']),
-      tex: tex, amp: Math.round((0.6 + r() * 1.6) * 10) / 10, frec: organica ? 2 + Math.round(r() * 3) : 8 + Math.round(r() * 12), semilla: 1 + Math.floor(r() * 90), tw: pick([0, 0, 45, 90, -90]), pared: 3.5, ondA: r() < 0.3 ? 3 + Math.round(r() * 5) : 0, ondN: 2 + Math.floor(r() * 5), picos: pick(['1-0', '1-1-0', '1-1-1-0', '1-1-0-0']), desf: pick([0, 0.25, 0.5]) });
+    var r = Math.random, pick = function (a) { return a[Math.floor(r() * a.length)]; }, rn = function (a, b, d) { var v = a + r() * (b - a); return d == null ? v : Math.round(v * d) / d; }, cols = ['#c98f6a', '#e8dcc8', '#9a7b5a', '#7fb77e', '#8fb3d9', '#b78fd6', '#d98f8f'];
+    if (S.modo === 'linea') {
+      var k = pick(Object.keys(GEN)), ex = { lsize: rn(60, 150, 1), lh: pick([6, 10, 16, 24, 36, 50, 70]), lg: rn(2, 7, 2), lsuav: Math.round(rn(2, 8)), lz: r() < 0.4 ? rn(2, 9, 2) : 0, lzp: rn(20, 80, 1), color: pick(cols) };
+      cargarGen(k, ex); return;
+    }
+    var fk = Object.keys(FORMAS);
+    function azForma() {
+      if (r() < 0.45) return refrescar(forma(pick(fk)));
+      var n = 3 + Math.floor(r() * 7), v = [], i, rot = r() * TAU, sm = r() < 0.55, spiky = r() < 0.4;
+      for (i = 0; i < n; i++) { var a = rot + i / n * TAU + (r() - 0.5) * 0.35, q = spiky ? (i % 2 ? 0.35 + r() * 0.3 : 0.8 + r() * 0.2) : 0.55 + r() * 0.45; v.push([Math.cos(a) * q, Math.sin(a) * q]); }
+      var f = { v: v, s: sm, n: 'Azar' }; return refrescar(f);
+    }
+    var np = 3 + Math.floor(r() * 9), A1 = rn(0.1, 0.5), A2 = rn(0.05, 0.35), f1_ = rn(0.5, 2.5), f2_ = rn(1, 4), p1 = r() * TAU, p2 = r() * TAU, base = rn(60, 100), prof = [], ii;
+    for (ii = 0; ii < np; ii++) { var tt = ii / (np - 1); prof.push(Math.round(Math.max(25, Math.min(145, base * (1 + A1 * Math.sin(TAU * f1_ * tt + p1) + A2 * Math.sin(TAU * f2_ * tt + p2) + (r() - 0.5) * 0.12))))); }
+    var tx = Object.keys(TEXDEF).filter(function (q) { return q !== 'patron' && q !== 'lisa'; }); if (r() < 0.08) tx.push('lisa');
+    var tex = pick(tx), df = TEXDEF[tex] || [0, 8], organica = ['coral', 'manchas', 'laberinto', 'celdas', 'grietas', 'corteza', 'dunas'].indexOf(tex) >= 0, pared = rn(2.4, 5, 2);
+    var amp = tex === 'lisa' ? 0 : Math.min(pared * 0.55, Math.max(0.5, df[0] * rn(0.6, 1.6))), frec = Math.max(1, Math.round(df[1] * rn(0.5, 1.7)));
+    var H = Math.round(rn(55, 170)), D = Math.round(rn(50, 130)), gt = [];
+    if (r() < 0.3) { var ng = 1 + Math.floor(r() * 9), gz = rn(0.25, 0.85), garo = r() < 0.5; for (ii = 0; ii < ng; ii++) gt.push({ u: garo ? (ii / ng + (r() - 0.5) * 0.04) % 1 : r(), z: garo ? H * gz + (r() - 0.5) * 8 : rn(0.15, 0.95) * H, a: rn(3, 9, 2), b: rn(8, 26, 2), h: rn(2, 6, 2), g: r() < 0.7 }); }
+    var o = { D: D, H: H, sx: r() < 0.5 ? 100 : Math.round(rn(70, 130)), sy: r() < 0.5 ? 100 : Math.round(rn(70, 130)), tw: pick([0, 0, 0, 30, 60, 90, 120, -60, -90, 180]),
+      pre: 'custom', prof: prof, suave: r() < 0.88, sb: azForma(), st: azForma(), trans: pick(['lineal', 'suave', 'tarde', 'pronto']),
+      pared: pared, base: pick([2, 3, 4]), tex: tex, amp: Math.round(amp * 10) / 10, frec: frec, semilla: 1 + Math.floor(r() * 98), picos: pick(['1-0', '1-1-0', '1-1-1-0', '1-1-0-0', '1-0-1-1-0-0', '1-1-0-1-0-0', '1-0-0']), picosSuave: r() < 0.6, desf: Math.round(r() * 100) / 100,
+      ondA: r() < 0.4 ? rn(2, 9, 2) : 0, ondN: 2 + Math.floor(r() * 6), ondG: r() < 0.5 ? 0 : rn(-1.5, 1.5, 4), gotas: gt, color: pick(cols) };
+    aplicar(o);
   }
   function exportarDiseno() { bajar(new Blob([JSON.stringify(S, function (k, v) { return k === 'R' ? undefined : v; }, 1)], { type: 'application/json' }), slug() + '-diseno.json'); }
   function importarDiseno(file) { var rd = new FileReader(); rd.onload = function () { try { fusionar(JSON.parse(rd.result)); PW = null; todo(true); } catch (e) { alert('No pude leer ese archivo de diseño.'); } }; rd.readAsText(file); }
@@ -910,7 +1077,7 @@
     Array.prototype.forEach.call(document.querySelectorAll('[data-v]'), function (b) { b.onclick = function () { vista(b.getAttribute('data-v')); }; });
     Array.prototype.forEach.call(document.querySelectorAll('[data-dis]'), function (b) { b.onclick = function () { aplicar(DISENOS[b.getAttribute('data-dis')]()); }; });
     $('auto').onclick = function () { auto = !auto; this.classList.toggle('on', auto); this.setAttribute('aria-pressed', auto); };
-    montarLead();
+    montarLead(); montarLinea();
     $('vmini').onclick = function () { var m = $('visor').classList.toggle('mini'); this.setAttribute('aria-pressed', m ? 'true' : 'false'); setTimeout(pedir, 30); };
     $('x-stl').onclick = function () { conLead(function () { bajar(stlBlob(), slug() + '.stl'); }, 'STL'); }; $('x-obj').onclick = function () { conLead(function () { bajar(objBlob(), slug() + '.obj'); }, 'OBJ'); };
     $('x-png').onclick = function () { dibujar(); cv.toBlob(function (b) { bajar(b, slug() + '-captura.png'); }); };
@@ -918,7 +1085,7 @@
     $('x-csv').onclick = function () { var b = csvBlob(); if (b) conLead(function () { bajar(b, slug() + '-trayectoria.csv'); }, 'CSV'); }; $('x-gcode').onclick = function () { var b = gcodeBlob(); if (b) conLead(function () { bajar(b, slug() + '-trayectoria.gcode'); }, 'G-code'); };
     $('x-azar').onclick = aleatorio; $('x-json').onclick = exportarDiseno; $('x-load').onchange = function () { if (this.files[0]) importarDiseno(this.files[0]); this.value = ''; };
     $('they-aplicar').onclick = function () { S.orient = String(theyAnalisis().o); sync.forEach(function (fn) { fn(); }); pedir(); };
-    $('maq-aplicar').onclick = function () { S.maq = 'moore1'; S.capa = 0.5; S.pared = 1.5; S.cx = 90; S.cy = 90; S.avance = MOORE.pared * 60; S.flujo = 100; sync.forEach(function (fn) { fn(); }); pedir(); };
+    $('maq-aplicar').onclick = function () { S.maq = 'moore1'; S.capa = 0.5; S.pared = 1.5; S.lg = 1.5; S.cx = 90; S.cy = 90; S.avance = MOORE.pared * 60; S.flujo = 100; sync.forEach(function (fn) { fn(); }); pedir(); };
     $('x-reset').onclick = function () { aplicar(porDefecto()); };
     Object.keys(EDS).forEach(function (k) { dibujaEd(EDS[k]); });
     construir(); if (gl) subir(); panel(); dibujar(); bucle();
