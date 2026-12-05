@@ -340,12 +340,12 @@
     var len = 0, sacc = [0]; for (i = 1; i < n + (closed ? 1 : 0); i++) { var u = out[i % n], v = out[i - 1]; len += Math.hypot(u[0] - v[0], u[1] - v[1]); sacc.push(len); }
     LIN.len = len; return { pts: out, closed: closed, sc: sc, cx: cx, cy: cy, len: len, s: sacc };
   }
-  function lzOff(s) { return S.lz ? S.lz * (1 + Math.sin(TAU * s / Math.max(5, S.lzp))) : 0; }
+  function lzOff(s, f) { return S.lz ? S.lz * (1 + Math.sin(TAU * s / Math.max(5, S.lzp))) * (f == null ? 1 : f) : 0; }
   function lineaMalla() {
     var L = lineaMM(), P = L.pts, r = S.lg / 2, ns = 14, T = [], i, k, H = S.lh, cs = [], sn = [];
     for (k = 0; k <= ns; k++) { cs.push(Math.cos(TAU * k / ns)); sn.push(Math.sin(TAU * k / ns)); }
     for (i = 0; i < P.length; i++) {
-      var x = P[i][0], y = P[i][1], z0 = lzOff(L.s[i]), z1 = z0 + H;
+      var x = P[i][0], y = P[i][1], z0 = 0, z1 = H + lzOff(L.s[i]);
       for (k = 0; k < ns; k++) {
         var ax = x + r * cs[k], ay = y + r * sn[k], bx = x + r * cs[k + 1], by = y + r * sn[k + 1];
         T.push(ax, ay, z0, bx, by, z0, bx, by, z1, ax, ay, z0, bx, by, z1, ax, ay, z1);
@@ -358,10 +358,10 @@
   function trayectoriaLinea() {
     var L = lineaMM(), P = L.pts, n = P.length, c = S.capa, nl = Math.max(1, Math.round(S.lh / c)), out = [], j, i, len = 0, tilt = 0;
     if (L.closed) {
-      for (j = 0; j < nl - 1; j++) for (i = 0; i < n; i++) out.push([P[i][0], P[i][1], lzOff(L.s[i]) + c * (1 + j + i / n)]);
-      for (i = 0; i <= n; i++) out.push([P[i % n][0], P[i % n][1], lzOff(L.s[Math.min(i, n)] || 0) + c * nl]);
+      for (j = 0; j < nl - 1; j++) for (i = 0; i < n; i++) { var zi = c * (1 + j + i / n); out.push([P[i][0], P[i][1], zi + lzOff(L.s[i], zi / (c * nl))]); }
+      for (i = 0; i <= n; i++) out.push([P[i % n][0], P[i % n][1], c * nl + lzOff(L.s[Math.min(i, n)] || 0, 1)]);
     } else {
-      for (j = 0; j < nl; j++) for (i = 0; i < n; i++) { var ii = j % 2 ? n - 1 - i : i; out.push([P[ii][0], P[ii][1], lzOff(L.s[ii]) + c * (j + 1)]); }
+      for (j = 0; j < nl; j++) for (i = 0; i < n; i++) { var ii = j % 2 ? n - 1 - i : i; var zj = c * (j + 1); out.push([P[ii][0], P[ii][1], zj + lzOff(L.s[ii], zj / (c * nl))]); }
     }
     for (i = 1; i < out.length; i++) { var dx = out[i][0] - out[i - 1][0], dy = out[i][1] - out[i - 1][1], dz = out[i][2] - out[i - 1][2], ds = Math.hypot(dx, dy); len += Math.hypot(dx, dy, dz); if (ds > 0.3 && ds < 6 * 2) tilt = Math.max(tilt, Math.atan2(Math.abs(dz), ds) * 180 / Math.PI); }
     var e = out.map(function () { return 1; });
@@ -757,12 +757,65 @@
   }
 
   /* ---------- modo unilínea: lienzo de dibujo ---------- */
+
+  /* ---------- curvas matemáticas de un solo trazo ---------- */
+  function lsys(ax, rules, it, ang, h0) {
+    var t = ax, i, x = 0, y = 0, h = h0 || 0, P = [[0, 0]];
+    for (i = 0; i < it; i++) t = t.replace(/./g, function (c) { return rules[c] || c; });
+    for (i = 0; i < t.length; i++) { var c = t[i]; if (c === 'F' || c === 'A' || c === 'B') { x += Math.cos(h); y += Math.sin(h); P.push([x, y]); } else if (c === '+') h += ang; else if (c === '-') h -= ang; }
+    return P;
+  }
+  function mcd(a, b) { return b ? mcd(b, a % b) : a; }
+  var MATH = {
+    rosa: ['Rosa polar (mandala de pétalos)', [['Pétalos (n)', 1, 12, 5], ['Divisor (d)', 1, 7, 1]], function (a, b) {
+      var P = [], N = 1400, k = a / b, t; for (t = 0; t <= N; t++) { var th = TAU * b * t / N, r = Math.cos(k * th); P.push([r * Math.cos(th), r * Math.sin(th)]); } return { p: P, c: true };
+    }],
+    lissajous: ['Lissajous (nudos de onda)', [['Frecuencia en X', 1, 9, 3], ['Frecuencia en Y', 1, 9, 2], ['Fase (°)', 0, 90, 30]], function (a, b, c) {
+      var P = [], N = 1400, t, f = c * Math.PI / 180; for (t = 0; t <= N; t++) { var th = TAU * t / N; P.push([Math.sin(a * th + f), Math.sin(b * th)]); } return { p: P, c: true };
+    }],
+    spiro: ['Spirógrafo (hipotrocoide)', [['Dientes del aro (R)', 3, 12, 8], ['Dientes de la rueda (r)', 1, 11, 3], ['Brazo del lápiz (%)', 10, 150, 80]], function (a, b, c) {
+      var R = a, r = Math.min(b, R - 1), d = r * c / 100, P = [], N = 2400, g = mcd(R, r), T = TAU * r / g, t;
+      for (t = 0; t <= N; t++) { var th = T * t / N; P.push([(R - r) * Math.cos(th) + d * Math.cos((R - r) / r * th), (R - r) * Math.sin(th) - d * Math.sin((R - r) / r * th)]); } return { p: P, c: true };
+    }],
+    espiral: ['Espiral (de Arquímedes a logarítmica)', [['Vueltas', 1, 10, 4], ['Crecimiento (0 = pareja)', 0, 40, 0]], function (a, b) {
+      var P = [], N = 160 * a, g = b / 8, t; for (t = 0; t <= N; t++) { var u = t / N, r = g < 0.05 ? u : (Math.exp(g * u * 4) - 1) / (Math.exp(g * 4) - 1); P.push([r * Math.cos(TAU * a * u), r * Math.sin(TAU * a * u)]); } return { p: P, c: false };
+    }],
+    aurea: ['Espiral áurea (Fibonacci)', [['Cuartos de vuelta', 3, 12, 9]], function (a) {
+      var P = [[0, 0]], f = [1, 1], i, h = 0, x = 0, y = 0, k; for (i = 2; i < a; i++) f.push(f[i - 1] + f[i - 2]);
+      for (i = 0; i < a; i++) { var R = f[i], cx = x + R * Math.cos(h + Math.PI / 2), cy = y + R * Math.sin(h + Math.PI / 2); for (k = 1; k <= 24; k++) { var ph = h - Math.PI / 2 + (Math.PI / 2) * k / 24; P.push([cx + R * Math.cos(ph), cy + R * Math.sin(ph)]); } x = P[P.length - 1][0]; y = P[P.length - 1][1]; h += Math.PI / 2; }
+      return { p: P, c: false };
+    }],
+    estrella: ['Estrella {n/k} (polígono estrellado)', [['Puntas (n)', 3, 16, 7], ['Salto (k)', 1, 7, 3]], function (a, b) {
+      var k = Math.max(1, Math.min(b, Math.floor((a - 1) / 2))), g = mcd(a, k), m = a / g, P = [], j; for (j = 0; j <= m; j++) { var th = -Math.PI / 2 + TAU * j * k / a; P.push([Math.cos(th), Math.sin(th)]); } return { p: P, c: true };
+    }],
+    koch: ['Copo de Koch (fractal)', [['Iteraciones', 0, 4, 3]], function (a) { return { p: lsys('F--F--F', { F: 'F+F--F+F' }, a, Math.PI / 3), c: true }; }],
+    hilbert: ['Curva de Hilbert (rellena el plano)', [['Orden', 1, 5, 3]], function (a) { return { p: lsys('A', { A: '-BF+AFA+FB-', B: '+AF-BFB-FA+' }, a, Math.PI / 2), c: false }; }],
+    dragon: ['Curva del dragón (fractal)', [['Iteraciones', 4, 12, 9]], function (a) { return { p: lsys('FX', { X: 'X+YF+', Y: '-FX-Y' }, a, Math.PI / 2), c: false }; }],
+    sierpinski: ['Triángulo de Sierpinski (flecha)', [['Iteraciones', 1, 7, 5]], function (a) { return { p: lsys('A', { A: 'B-A-B', B: 'A+B+A' }, a, Math.PI / 3), c: false }; }]
+  };
+  function rdpN(P, eps) {
+    if (P.length < 3) return P.slice();
+    function r(a, b, out) {
+      var A = P[a], B = P[b], dx = B[0] - A[0], dy = B[1] - A[1], L = Math.hypot(dx, dy) || 1e-9, mi = -1, md = 0, i;
+      for (i = a + 1; i < b; i++) { var d = Math.abs(dx * (P[i][1] - A[1]) - dy * (P[i][0] - A[0])) / L; if (d > md) { md = d; mi = i; } }
+      if (md > eps && mi > 0) { r(a, mi, out); r(mi, b, out); } else out.push(P[a]);
+    }
+    var out = []; r(0, P.length - 1, out); out.push(P[P.length - 1]); return out;
+  }
+  function trazosLin() {
+    var out = [], st = S.linS.length ? S.linS : [0], i; for (i = 0; i < st.length; i++) { var a = st[i], b = i + 1 < st.length ? st[i + 1] : S.linP.length; if (b > a) out.push(S.linP.slice(a, b)); } return out;
+  }
+  function fijaTrazos(L) {
+    var P = [], St = [], i; L.forEach(function (t) { if (t.length) { St.push(P.length); t.forEach(function (q) { P.push(q); }); } });
+    S.linP = P.map(function (q) { return [+Math.max(0, Math.min(1, q[0])).toFixed(4), +Math.max(0, Math.min(1, q[1])).toFixed(4)]; }); S.linS = St.length ? St : [];
+  }
   function montarLinea() {
-    var c = $('ln'), W = 360, dib = false;
+    var c = $('ln'), W = 360, dib = false, modoLn = 'dib', sel = -1, arr = false, ultTap = 0, ultIdx = -1, mt = { live: false }, ultimo = null;
     c.width = W; c.height = W;
     function dibuja() {
       var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, W, W); x.strokeStyle = 'rgba(36,31,24,.08)'; x.lineWidth = 1;
       for (var i = 1; i < 10; i++) { x.beginPath(); x.moveTo(i * W / 10, 0); x.lineTo(i * W / 10, W); x.stroke(); x.beginPath(); x.moveTo(0, i * W / 10); x.lineTo(W, i * W / 10); x.stroke(); }
+      x.strokeStyle = 'rgba(109,73,184,.22)'; x.setLineDash([4, 4]); x.beginPath(); x.moveTo(W / 2, 0); x.lineTo(W / 2, W); x.moveTo(0, W / 2); x.lineTo(W, W / 2); x.stroke(); x.setLineDash([]);
       if (S.linP.length < 2) { x.fillStyle = 'rgba(36,31,24,.45)'; x.font = '16px system-ui'; x.textAlign = 'center'; x.fillText('Dibuja aquí con el dedo o el mouse', W / 2, W / 2); x.textAlign = 'left'; }
       x.lineCap = 'round'; x.lineJoin = 'round';
       if (S.linP.length > 1) {
@@ -774,16 +827,94 @@
         var a0 = px(L.pts[0]), a1 = px(L.pts[L.pts.length - 1]);
         x.fillStyle = '#1fa855'; x.beginPath(); x.arc(a0[0], a0[1], 5, 0, TAU); x.fill(); if (!L.closed) { x.fillStyle = '#d33'; x.beginPath(); x.arc(a1[0], a1[1], 5, 0, TAU); x.fill(); }
       }
+      if (modoLn === 'nod') {
+        x.strokeStyle = 'rgba(36,31,24,.55)'; x.lineWidth = 1.2; x.beginPath(); S.linP.forEach(function (q, k) { if (k && S.linS.indexOf(k) < 0) x.lineTo(q[0] * W, q[1] * W); else x.moveTo(q[0] * W, q[1] * W); }); x.stroke();
+        S.linP.forEach(function (q, k) { x.fillStyle = k === sel ? '#ff8a00' : '#fff'; x.strokeStyle = k === sel ? '#b35c00' : '#241f18'; x.lineWidth = 1.5; x.beginPath(); x.arc(q[0] * W, q[1] * W, k === sel ? 7 : 4.5, 0, TAU); x.fill(); x.stroke(); });
+      }
     }
     function pos(e) { var r = c.getBoundingClientRect(); return [Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)), Math.max(0, Math.min(1, (e.clientY - r.top) / r.height))]; }
-    c.addEventListener('pointerdown', function (e) { c.setPointerCapture(e.pointerId); dib = true; S.linS.push(S.linP.length); S.linP.push(pos(e)); dibuja(); });
-    c.addEventListener('pointermove', function (e) { if (!dib || S.linP.length > 4900) return; var p = pos(e), l = S.linP[S.linP.length - 1]; if (Math.hypot(p[0] - l[0], p[1] - l[1]) < 0.005) return; S.linP.push(p); dibuja(); pedir(); });
-    function fin() { if (!dib) return; dib = false; S.linP = S.linP.map(function (q) { return [+q[0].toFixed(4), +q[1].toFixed(4)]; }); dibuja(); pedir(); }
+    c.addEventListener('pointerdown', function (e) { mt.live = false; if (modoLn === 'nod') { nodDown(e); return; } c.setPointerCapture(e.pointerId); dib = true; S.linS.push(S.linP.length); S.linP.push(pos(e)); dibuja(); });
+    c.addEventListener('pointermove', function (e) { if (modoLn === 'nod') { nodMove(e); return; } if (!dib || S.linP.length > 4900) return; var p = pos(e), l = S.linP[S.linP.length - 1]; if (Math.hypot(p[0] - l[0], p[1] - l[1]) < 0.005) return; S.linP.push(p); dibuja(); pedir(); });
+    function fin() { if (modoLn === 'nod') { nodUp(); return; } if (!dib) return; dib = false; S.linP = S.linP.map(function (q) { return [+q[0].toFixed(4), +q[1].toFixed(4)]; }); dibuja(); pedir(); }
     c.addEventListener('pointerup', fin); c.addEventListener('pointercancel', fin);
+
+    function snapP(p) { if (!$('ln-snap') || !$('ln-snap').checked) return p; return [Math.round(p[0] * 20) / 20, Math.round(p[1] * 20) / 20]; }
+    function esInicio(k) { return S.linS.indexOf(k) >= 0; }
+    function nodDown(e) {
+      var p = pos(e), th = 16 / c.getBoundingClientRect().width, best = -1, bd = 9, k, now = Date.now();
+      for (k = 0; k < S.linP.length; k++) { var d = Math.hypot(S.linP[k][0] - p[0], S.linP[k][1] - p[1]); if (d < th && d < bd) { bd = d; best = k; } }
+      if (best >= 0) {
+        if (best === ultIdx && now - ultTap < 380) { borraNodo(best); sel = -1; ultIdx = -1; dibuja(); pedir(); return; }
+        ultIdx = best; ultTap = now; sel = best; arr = true; c.setPointerCapture(e.pointerId); dibuja(); return;
+      }
+      var bs = -1, bq = null; bd = 12 / c.getBoundingClientRect().width;
+      for (k = 0; k + 1 < S.linP.length; k++) {
+        if (esInicio(k + 1)) continue;
+        var a = S.linP[k], b = S.linP[k + 1], dx = b[0] - a[0], dy = b[1] - a[1], L2 = dx * dx + dy * dy || 1e-9, t = Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / L2)), q = [a[0] + t * dx, a[1] + t * dy], dd = Math.hypot(p[0] - q[0], p[1] - q[1]);
+        if (dd < bd) { bd = dd; bs = k; bq = q; }
+      }
+      if (bs >= 0) { insertaNodo(bs + 1, snapP(bq)); sel = bs + 1; arr = true; c.setPointerCapture(e.pointerId); dibuja(); pedir(); } else { sel = -1; dibuja(); }
+    }
+    function nodMove(e) { if (!arr || sel < 0) return; S.linP[sel] = snapP(pos(e)); dibuja(); pedir(); }
+    function nodUp() { if (!arr) return; arr = false; if (sel >= 0) S.linP[sel] = [+S.linP[sel][0].toFixed(4), +S.linP[sel][1].toFixed(4)]; dibuja(); pedir(); }
+    function insertaNodo(i, q) { S.linP.splice(i, 0, q); S.linS = S.linS.map(function (v) { return v >= i ? v + 1 : v; }); }
+    function borraNodo(i) { if (S.linP.length <= 2) return; S.linP.splice(i, 1); S.linS = S.linS.map(function (v) { return v > i ? v - 1 : v; }).filter(function (v, k, A) { return v < S.linP.length && A.indexOf(v) === k; }); if (S.linS.length && S.linS[0] !== 0) S.linS.unshift(0); }
+    function entraNodos() { fijaTrazos(trazosLin().map(function (t) { return t.length > 90 ? rdpN(t, 0.004) : t; })); sel = -1; pedir(); }
+    function modoEd(m) {
+      modoLn = m; sel = -1; arr = false; $('ed-dib').classList.toggle('on', m === 'dib'); $('ed-nod').classList.toggle('on', m === 'nod'); $('ed-dib').setAttribute('aria-pressed', m === 'dib'); $('ed-nod').setAttribute('aria-pressed', m === 'nod');
+      $('ed-nodtools').hidden = m !== 'nod'; c.style.cursor = m === 'nod' ? 'default' : 'crosshair';
+      if (m === 'nod') entraNodos(); dibuja();
+    }
+    $('ed-dib').onclick = function () { modoEd('dib'); }; $('ed-nod').onclick = function () { modoEd('nod'); };
+    $('ed-del').onclick = function () { if (sel >= 0) { borraNodo(sel); sel = -1; dibuja(); pedir(); } };
+    $('ed-sub').onclick = function () {
+      var out = trazosLin().map(function (t) { var o = [], k; for (k = 0; k < t.length; k++) { o.push(t[k]); if (k + 1 < t.length) o.push([(t[k][0] + t[k + 1][0]) / 2, (t[k][1] + t[k + 1][1]) / 2]); } return o; });
+      if (out.reduce(function (n, t) { return n + t.length; }, 0) > 4900) return; fijaTrazos(out); sel = -1; dibuja(); pedir();
+    };
+    $('ed-simp').onclick = function () { fijaTrazos(trazosLin().map(function (t) { return rdpN(t, 0.008); })); sel = -1; dibuja(); pedir(); };
     $('ln-undo').onclick = function () { if (!S.linS.length) return; var st = S.linS.pop(); S.linP.length = st; dibuja(); pedir(); };
     $('ln-clear').onclick = function () { S.linP = []; S.linS = []; dibuja(); pedir(); };
-    Array.prototype.forEach.call(document.querySelectorAll('[data-gen]'), function (b) { b.onclick = function () { cargarGen(b.getAttribute('data-gen'), { nombre: undefined }); }; });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-gen]'), function (b) { b.onclick = function () { mt.live = false; sel = -1; cargarGen(b.getAttribute('data-gen'), { nombre: undefined }); }; });
     [['lsize', 'Tamaño: largo máximo (mm)', 20, 170, 1, ' mm'], ['lh', 'Alto de la pieza (mm)', 1, 150, 1, ' mm'], ['lg', 'Grosor del cordón (mm)', 1, 12, 0.5, ' mm'], ['lsuav', 'Suavizado del trazo', 0, 12, 1, ''], ['lz', 'Fondo ondulado: altura de la onda (0 = plano)', 0, 15, 0.5, ' mm'], ['lzp', 'Fondo ondulado: largo de cada onda', 10, 150, 1, ' mm']].forEach(function (q) { slider($('c-lin'), q[0], q[1], q[2], q[3], q[4], q[5]); });
+
+    function respaldo() { ultimo = { P: S.linP.map(function (q) { return q.slice(); }), S: S.linS.slice(), c: S.lcerr }; $('sy-undo').disabled = false; }
+    function baseSim() { var A = []; trazosLin().forEach(function (t) { A = A.concat(t); }); return rdpN(A, 0.0015); }
+    function rotar(P, a) { var ca = Math.cos(a), sa = Math.sin(a); return P.map(function (q) { var x = q[0] - 0.5, y = q[1] - 0.5; return [0.5 + x * ca - y * sa, 0.5 + x * sa + y * ca]; }); }
+    function espX(P) { return P.map(function (q) { return [1 - q[0], q[1]]; }); }
+    function espY(P) { return P.map(function (q) { return [q[0], 1 - q[1]]; }); }
+    function aplicaSim(tipo) {
+      if (S.linP.length < 2) return; respaldo();
+      var B = baseSim(), n = +$('sy-n').value, R = [], k, cerr = S.lcerr;
+      if (tipo === 'vx') R = B.concat(espX(B).reverse());
+      else if (tipo === 'vy') R = B.concat(espY(B).reverse());
+      else if (tipo === 'rot') { for (k = 0; k < n; k++) R = R.concat(rotar(B, TAU * k / n)); cerr = true; }
+      else { for (k = 0; k < n; k++) { R = R.concat(rotar(B, TAU * k / n), rotar(espX(B).reverse(), TAU * k / n)); } cerr = true; }
+      var eps = 0.0015; while (R.length > 4800 && eps < 0.05) { eps *= 1.6; R = rdpN(R, eps); }
+      fijaTrazos([R]); S.lcerr = cerr; mt.live = false; sel = -1; sync.forEach(function (f) { f(); }); pedir();
+    }
+    $('sy-vx').onclick = function () { aplicaSim('vx'); }; $('sy-vy').onclick = function () { aplicaSim('vy'); };
+    $('sy-rot').onclick = function () { aplicaSim('rot'); }; $('sy-pet').onclick = function () { aplicaSim('pet'); };
+    $('sy-n').oninput = function () { $('sy-no').textContent = this.value; };
+    $('sy-undo').disabled = true;
+    $('sy-undo').onclick = function () { if (!ultimo) return; S.linP = ultimo.P; S.linS = ultimo.S; S.lcerr = ultimo.c; ultimo = null; this.disabled = true; sync.forEach(function (f) { f(); }); pedir(); };
+    var mtS = $('mt-tipo'), mtP = $('mt-ps');
+    Object.keys(MATH).forEach(function (k) { var o = document.createElement('option'); o.value = k; o.textContent = MATH[k][0]; mtS.appendChild(o); });
+    function mtPon() {
+      var d = MATH[mtS.value]; mtP.innerHTML = '';
+      d[1].forEach(function (q, i) {
+        var w = document.createElement('div'); w.className = 'ctl'; w.innerHTML = '<label>' + q[0] + '<output>' + q[3] + '</output></label><input type="range" min="' + q[1] + '" max="' + q[2] + '" step="1" value="' + q[3] + '" data-i="' + i + '">';
+        w.querySelector('input').oninput = function () { w.querySelector('output').textContent = this.value; if (mt.live) mtGen(); };
+        mtP.appendChild(w);
+      });
+    }
+    function mtGen() {
+      var d = MATH[mtS.value], v = Array.prototype.map.call(mtP.querySelectorAll('input'), function (i) { return +i.value; }), g = d[2].apply(null, v);
+      if (g.p.length > 4800) g.p = rdpN(g.p, 0.0008 * Math.max(1, g.p.length / 4000));
+      S.linP = ajusta01(g.p); S.linS = [0]; S.lcerr = g.c; if (!S.lsuav || S.lsuav > 3) S.lsuav = 2; sel = -1; mt.live = true; sync.forEach(function (f) { f(); }); pedir();
+    }
+    mtS.onchange = function () { mtPon(); mt.live = false; };
+    $('mt-go').onclick = function () { if (modoLn === 'nod') modoEd('dib'); mtGen(); };
+    mtPon();
     enlazar('lcerr', 'lcerr', 'chk');
     $('modo-v').onclick = function () { S.modo = 'vasija'; sync.forEach(function (f) { f(); }); pedir(); };
     $('modo-l').onclick = function () { S.modo = 'linea'; if (S.linP.length < 2) { var g = GEN.logo[1](Math.random); S.linP = ajusta01(g.p); S.linS = [0]; S.lcerr = g.c; S.lsuav = g.s || 5; } sync.forEach(function (f) { f(); }); pedir(); };
@@ -845,6 +976,7 @@
   function panel() {
     var lin = S.modo === 'linea';
     Array.prototype.forEach.call(document.querySelectorAll('[data-m]'), function (el) { el.hidden = el.getAttribute('data-m') !== (lin ? 'l' : 'v'); });
+    var nPn = 0; Array.prototype.forEach.call(document.querySelectorAll('details.pn'), function (d) { if (d.hidden) return; var sm = d.querySelector('summary'); if (!sm.getAttribute('data-t')) sm.setAttribute('data-t', sm.textContent.replace(/^\s*\d+b?\s*·\s*/, '')); sm.textContent = nPn + ' · ' + sm.getAttribute('data-t'); nPn++; });
     $('modo-v').classList.toggle('on', !lin); $('modo-l').classList.toggle('on', lin); $('modo-v').setAttribute('aria-pressed', lin ? 'false' : 'true'); $('modo-l').setAttribute('aria-pressed', lin ? 'true' : 'false');
     if (lin && window.__dibujaLn) window.__dibujaLn();
     var L = datos();
@@ -955,22 +1087,43 @@
   }
   function mir(A) { return A.map(function (p) { return [-p[0], p[1]]; }); }
   /* el trazo de la T-flor del logo de TRATAK (vectorizado de logo-tratak.png, 0..1000) */
-  var LOGO_T = [[15,291],[9,253],[11,210],[21,175],[42,143],[60,127],[87,115],[112,113],[155,121],[174,116],[184,77],[207,37],[239,9],[268,0],[300,1],[325,15],[344,33],[368,69],[385,70],[396,66],[424,37],[441,25],[463,16],[503,12],[540,23],[562,42],[574,60],[581,79],[587,111],[585,171],[598,179],[651,176],[681,183],[696,191],[712,207],[726,231],[734,270],[730,321],[714,360],[684,400],[639,438],[566,488],[501,524],[431,556],[396,562],[384,555],[380,537],[372,522],[358,504],[321,469],[271,439],[209,419],[142,411],[85,414],[60,420],[36,429],[10,454],[0,484],[9,524],[20,540],[38,556],[85,580],[144,594],[208,600],[274,597],[373,580],[385,587],[381,637],[362,721],[346,732],[338,806],[311,886],[267,1000]];
+  var LOGO_T = [[15,291],[16,287],[13,280],[9,253],[9,226],[11,210],[21,175],[31,157],[42,143],[60,127],[73,120],[87,115],[98,113],[112,113],[155,121],[174,116],[178,97],[184,77],[194,57],[207,37],[227,17],[239,9],[253,3],[268,0],[300,1],[311,6],[325,15],[344,33],[359,54],[368,69],[385,70],[396,66],[402,59],[424,37],[441,25],[463,16],[486,12],[503,12],[522,16],[540,23],[551,31],[562,42],[574,60],[581,79],[587,111],[585,137],[585,171],[598,179],[626,179],[651,176],[671,180],[681,183],[696,191],[712,207],[720,219],[726,231],[730,244],[734,270],[734,291],[730,321],[725,338],[714,360],[702,379],[684,400],[666,417],[639,438],[566,488],[501,524],[431,556],[396,562],[384,555],[380,537],[372,522],[358,504],[321,469],[292,450],[271,439],[232,424],[209,419],[163,412],[142,411],[114,411],[85,414],[60,420],[36,429],[22,439],[10,454],[4,466],[2,481],[0,484],[3,506],[9,524],[20,540],[38,556],[54,566],[85,580],[123,590],[144,594],[208,600],[274,597],[308,592],[346,583],[373,580],[377,580],[385,587],[383,621],[380,642],[364,713],[346,777],[316,872],[286,955],[267,1000]];
+  function scal(x0,y0,y1,n,amp,sg){var P=[],i,k,m=14;for(i=0;i<n;i++){for(k=0;k<=m;k++){var s=k/m,y=y0+(y1-y0)*((i+s)/n);P.push([sg*(x0+amp*Math.pow(Math.sin(Math.PI*s),0.65)),y])}}return P}
+  function rizos(arc,n,amp){var P=[],N=arc.length,i;for(i=0;i<N;i++){var a=arc[Math.max(0,i-1)],b=arc[Math.min(N-1,i+1)],dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1,u=i/(N-1),w=Math.pow(Math.abs(Math.sin(Math.PI*u*n)),0.6)*amp*Math.sin(Math.PI*u)*0.9;P.push([arc[i][0]+dy/L*w*-1,arc[i][1]+dx/L*w])}return P}
+  
   var GEN = {
     logo: ['Logo Tratak', function () { return { p: LOGO_T.map(function (a) { return [a[0] / 1000, a[1] / 1000]; }), c: false, s: 6 }; }],
     gankyil: ['Gankyil', function(r){var P=[],k,t,N=90,sw=(25+r()*35)*Math.PI/180,hr=0.14+r()*0.12;
  for(k=0;k<3;k++){var th=-Math.PI/2+k*TAU/3;for(t=0;t<=N;t++){var u=t/N,rr=1-(1-hr)*Math.pow(Math.sin(Math.PI*u),0.85),ph=th+TAU/3*u+sw*Math.sin(Math.PI*u);P.push([rr*Math.cos(ph),rr*Math.sin(ph)])}}
  var a0=-Math.PI/2;for(t=0;t<=3*80;t++){var ph=a0+TAU*t/240;P.push([Math.cos(ph),Math.sin(ph)])}
- return {p:P,c:false}}],
+ return {p:P,c:false,s:1}}],
     buda: ['Cara de Buda', function(r){
- var top=cr([[-.66,-.18],[-.675,-.46],[-.58,-.72],[-.4,-.88],[-.29,-.98],[-.25,-1.1],[-.13,-1.2],[0,-1.23],[.13,-1.2],[.25,-1.1],[.29,-.98],[.4,-.88],[.58,-.72],[.675,-.46],[.66,-.18]],false,8);
- var rEar=[[.66,-.18],[.67,-.02],[.75,-.05],[.83,.12],[.85,.42],[.83,.78],[.78,.93],[.72,.78],[.7,.46],[.67,.3],[.63,.5],[.52,.78],[.3,.96],[0,1.04]];
+ var dome=cr([[-.66,-.18],[-.69,-.46],[-.60,-.72],[-.42,-.89],[-.29,-.97]],false,10);
+ var ush=cr([[-.29,-.97],[-.26,-1.1],[-.14,-1.21],[0,-1.25],[.14,-1.21],[.26,-1.1],[.29,-.97]],false,10);
+ var domeL=rizos(dome,7,.05),domeR=mir(domeL).reverse();
+ var top=domeL.concat(ush.slice(1),domeR.slice(1));
+ var rEar=[[.66,-.18],[.67,-.04],[.74,-.08],[.83,.1],[.86,.4],[.84,.8],[.79,.97],[.73,.8],[.71,.47],[.68,.3],[.63,.52],[.52,.8],[.3,.97],[0,1.05]];
  var bot=cr(rEar.concat(mir(rEar).reverse().slice(1)),false,8);
- var br=cr([[-.66,-.18],[-.52,-.34],[-.32,-.42],[-.12,-.36],[0,-.24]],false,8),eye=cr([[-.32,-.42],[-.44,-.31],[-.32,-.25],[-.2,-.31]],true,6);eye.push(eye[0].slice());
+ var br=cr([[-.66,-.2],[-.5,-.33],[-.3,-.38],[-.12,-.3],[0,-.2]],false,8),eye=cr([[-.3,-.38],[-.48,-.28],[-.3,-.21],[-.14,-.285]],true,6);eye.push(eye[0].slice());
  var half=br.slice(0,16).concat(eye,br.slice(17));
- var noseL=cr([[0,-.24],[-.06,.06],[-.13,.33],[-.15,.45],[-.08,.5],[0,.51]],false,8),mouth=cr([[0,.51],[-.19,.6],[0,.68],[.19,.6]],true,6);mouth.push(mouth[0].slice());
+ var noseL=cr([[0,-.2],[-.05,.06],[-.11,.3],[-.13,.42],[-.07,.47],[0,.48]],false,8),mouth=cr([[0,.48],[-.2,.57],[0,.66],[.2,.57]],true,6);mouth.push(mouth[0].slice());
+ var urna=cr([[0,-.2],[-.035,-.25],[0,-.3],[.035,-.25]],true,5);urna.push(urna[0].slice());
  var nose=noseL.concat(mouth,mir(noseL).reverse());
+ var mid=half.concat(urna.slice(0,1)); 
  return {p:top.concat(bot,half,nose,mir(half).reverse()),c:false}}],
+    shishi: ['Shishi', function(r){
+ var L=[[0,-.78],[-.22,-.8],[-.42,-.75],[-.5,-.72]];
+ var earL=cr([[-.5,-.72],[-.6,-.9],[-.74,-1.14],[-.82,-.86],[-.8,-.62]],false,8);
+ var maneL=scal(.8,-.6,.78,7,.16,-1);
+ var botL=[[-.8,.78],[-.55,.9],[-.25,.95],[0,.96]];
+ var left=cr(L,false,8).concat(earL,maneL,cr(botL,false,8));
+ var right=mir(left).reverse();
+ var outline=left.concat(right.slice(1)),bi=0,bd=9,q;for(q=0;q<outline.length;q++){var dd=Math.hypot(outline[q][0]+.86,outline[q][1]+.18);if(dd<bd){bd=dd;bi=q}}
+ outline=outline.slice(bi).concat(outline.slice(0,bi),[outline[bi].slice()]);var TLp=outline[0];
+ var br=cr([TLp,[-.64,-.3],[-.38,-.24],[-.16,-.06],[0,.02]],false,8),eye=cr([[-.38,-.24],[-.5,-.12],[-.38,-.01],[-.25,-.12]],true,6);eye.push(eye[0].slice());
+ var half=br.slice(0,24).concat(eye,br.slice(25));
+ var noseL=cr([[0,.02],[-.07,.12],[-.15,.25],[-.17,.36],[-.08,.42],[0,.41]],false,8),mouth=cr([[0,.41],[-.2,.5],[-.4,.45],[-.31,.62],[0,.71],[.31,.62],[.4,.45],[.2,.5]],true,6);mouth.push(mouth[0].slice());
+ return {p:outline.concat(half,noseL,mouth,mir(noseL).reverse(),mir(half).reverse()),c:false}}],
     hongo: ['Hongo', function(r){var h=0.62+r()*0.25,s=0.2+r()*0.12,sh=1.0+r()*0.35,fl=1.25+r()*0.35,P=[],i;
  var cap=[];for(i=0;i<=24;i++){var a=Math.PI-Math.PI*i/24;cap.push([Math.cos(a)*1.0,-Math.sin(a)*h*(1+0.04*Math.cos(a*3))])}
  var rim=cap[cap.length-1];
@@ -997,7 +1150,7 @@
   function aleatorio() {
     var r = Math.random, pick = function (a) { return a[Math.floor(r() * a.length)]; }, rn = function (a, b, d) { var v = a + r() * (b - a); return d == null ? v : Math.round(v * d) / d; }, cols = ['#c98f6a', '#e8dcc8', '#9a7b5a', '#7fb77e', '#8fb3d9', '#b78fd6', '#d98f8f'];
     if (S.modo === 'linea') {
-      var TK = ['logo', 'gankyil', 'buda', 'hongo', 'loto', 'enso'], k = r() < 0.65 ? pick(TK) : pick(Object.keys(GEN)), ex = { lsize: rn(60, 150, 1), lh: pick([6, 10, 16, 24, 36, 50, 70]), lg: rn(2, 7, 2), lsuav: Math.round(rn(2, 8)), lz: r() < 0.4 ? rn(2, 9, 2) : 0, lzp: rn(20, 80, 1), color: pick(cols) };
+      var TK = ['logo', 'gankyil', 'buda', 'shishi', 'hongo', 'loto', 'enso'], k = r() < 0.65 ? pick(TK) : pick(Object.keys(GEN)), ex = { lsize: rn(60, 150, 1), lh: pick([6, 10, 16, 24, 36, 50, 70]), lg: rn(2, 7, 2), lsuav: Math.round(rn(2, 8)), lz: r() < 0.4 ? rn(2, 9, 2) : 0, lzp: rn(20, 80, 1), color: pick(cols) };
       cargarGen(k, ex); return;
     }
     var fk = Object.keys(FORMAS);
