@@ -31,7 +31,7 @@
     "botones": [
       {
         "texto": "Agenda tu primera clase →",
-        "link": "https://wa.me/523332480698?text=Hola%2C%20quiero%20agendar%20una%20clase"
+        "link": "https://wa.me/523332480289?text=Hola%2C%20quiero%20agendar%20una%20clase"
       },
       {
         "texto": "Ver plan de estudios →",
@@ -590,8 +590,8 @@
     "color_acento": "#7dff6c",
     "texto": "Escríbenos para conocer más sobre nuestros programas, agendar una visita al taller o resolver cualquier duda.",
     "horario": "Lun – Vie, 9:00 – 18:00",
-    "whatsapp": "523332480698",
-    "whatsapp_display": "+52 333 248 0698",
+    "whatsapp": "523332480289",
+    "whatsapp_display": "+52 333 248 0289",
     "icono": "check",
     "titulo": "¿Listo para ir más allá de la industria con tu proyecto?",
     "email": "tratakceramics@gmail.com",

@@ -156,8 +156,8 @@ collections:
             fields:
               - { label: "Pregunta principal", name: "titulo", widget: string }
               - { label: "Texto de invitación", name: "texto", widget: text }
-              - { label: "WhatsApp (solo números, con código de país, ej. 523332480698)", name: "whatsapp", widget: string }
-              - { label: "WhatsApp (cómo se muestra, ej. +52 333 248 0698)", name: "whatsapp_display", widget: string }
+              - { label: "WhatsApp (solo números, con código de país, ej. 523332480289)", name: "whatsapp", widget: string }
+              - { label: "WhatsApp (cómo se muestra, ej. +52 333 248 0289)", name: "whatsapp_display", widget: string }
               - { label: "Correo", name: "email", widget: string }
               - { label: "Ubicación", name: "ubicacion", widget: string }
               - { label: "Horario", name: "horario", widget: string }

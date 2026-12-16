@@ -132,7 +132,7 @@
     $('q').addEventListener('input', function (e) { filtro = e.target.value; pinta(); });
     $('chips').addEventListener('click', function (e) { var b = e.target.closest('.chip'); if (!b) return; sec = b.getAttribute('data-s'); Array.prototype.forEach.call($('chips').children, function (c) { c.setAttribute('aria-pressed', c === b ? 'true' : 'false'); }); pinta(); });
     $('lista').addEventListener('click', function (e) { var b = e.target.closest('.sec > button'); if (!b) return; var s = b.parentNode, a = s.getAttribute('data-abierta') !== 'true'; s.setAttribute('data-abierta', a); b.setAttribute('aria-expanded', a); });
-  }).catch(function () { if (window.__precargaFuera) window.__precargaFuera(); $('lista').innerHTML = '<p class="vacio">No pude cargar los enlaces. Escríbenos por <a href="https://wa.me/523332480698">WhatsApp</a>.</p>'; });
+  }).catch(function () { if (window.__precargaFuera) window.__precargaFuera(); $('lista').innerHTML = '<p class="vacio">No pude cargar los enlaces. Escríbenos por <a href="https://wa.me/523332480289">WhatsApp</a>.</p>'; });
 })();
 </script>
 </body>
