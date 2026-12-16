@@ -620,7 +620,7 @@
   }
 
   /* ---------- registro amable antes de descargar el modelo ---------- */
-  var LEAD = { wa: '523332480698', correo: 'tratakceramics@gmail.com', ls: 'tk-traka-lead', origen: 'traka-3d' };
+  var LEAD = { wa: '523332480289', correo: 'tratakceramics@gmail.com', ls: 'tk-traka-lead', origen: 'traka-3d' };
   var WA_MSG = 'Hola, probé el software de modelado Traka y me gustó, quiero aprender a imprimir mi creación';
   var leadPend = null;
   function leadGuardado() { try { return JSON.parse(localStorage.getItem(LEAD.ls) || 'null'); } catch (e) { return null; } }

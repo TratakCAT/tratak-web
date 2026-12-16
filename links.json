@@ -25,13 +25,13 @@
         {
           "titulo": "Solicitar un evento o taller",
           "descripcion": "Cuéntanos de tu empresa, escuela o comunidad y lo armamos.",
-          "url": "https://wa.me/523332480698?text=Hola%2C%20me%20interesa%20solicitar%20un%20evento%20o%20taller%20con%20TRATAK%20CAT",
+          "url": "https://wa.me/523332480289?text=Hola%2C%20me%20interesa%20solicitar%20un%20evento%20o%20taller%20con%20TRATAK%20CAT",
           "icono": "🎟️"
         },
         {
           "titulo": "WhatsApp",
           "descripcion": "Escríbenos para cotizar, inscribirte o resolver dudas.",
-          "url": "https://wa.me/523332480698",
+          "url": "https://wa.me/523332480289",
           "icono": "whatsapp"
         },
         {
@@ -119,7 +119,7 @@
     },
     {
       "titulo": "WhatsApp",
-      "url": "https://wa.me/523332480698",
+      "url": "https://wa.me/523332480289",
       "icono": "whatsapp"
     },
     {
