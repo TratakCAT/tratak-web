@@ -278,6 +278,8 @@ var FREEZE = { limite:'2026-12-31', inicio:'2027-06-30', dep:50 };   // fecha l�
 var PAGO = {
   iva: 0.16,
   msi: [ {m:3,t:4.57}, {m:6,t:7.57}, {m:9,t:11.07}, {m:12,t:12.77}, {m:18,t:19.27} ],
+  base: { pct:2.99, fijo:1 },   // Clip link de pago, 1 pago: 2.99% + $1 (+ IVA)
+  msiBase: 3.6,                 // Clip MSI: comisión base 3.6% (+ IVA) además de la sobretasa por plazo
   paypal: 3.95   // % aproximado de PayPal (se le suma IVA); confirma con tu estado de cuenta
 };
 
@@ -316,6 +318,7 @@ function promoActiva(){ var c=(S.promo||'').trim().toLowerCase(); if(!c) return 
 function freezeDisponible(){ var pr=promoActiva(); return !!(pr&&pr.congela&&new Date()<=new Date(FREEZE.limite+'T23:59:59')); }
 function freezeOn(){ return !!S.freeze&&freezeDisponible(); }
 function fechaLarga(f){ return new Date(f+'T12:00:00').toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'}); }
+function recargo(total,pct,fijo){ var f=pct*(1+PAGO.iva)/100, fx=(fijo||0)*(1+PAGO.iva); return Math.round((total+fx)/(1-f)-total); }
 function calc(){
   var ti=tierIdx(S.n), T=TIERS[ti], lines=[], perPerson=0, completos=0, sesiones=0;
   S.bl.forEach(function(b){
@@ -332,8 +335,9 @@ function calc(){
   var suelto=(sesiones*S.n+S.ext.length)*TIERS[0].sesion, ahorro=Math.max(0,suelto-subtotal);
   // forma de pago
   var rec=0, etq='', mensual=0, p=S.pago||{m:'transf'};
-  if(p.m==='msi'&&p.meses){ var o=PAGO.msi.filter(function(x){ return x.m===p.meses; })[0]; if(o){ var f=o.t*(1+PAGO.iva)/100; rec=Math.round(total/(1-f)-total); etq=p.meses+' meses sin intereses'; mensual=(total+rec)/p.meses; } }
-  else if(p.m==='paypal'){ var f2=PAGO.paypal*(1+PAGO.iva)/100; rec=Math.round(total/(1-f2)-total); etq='PayPal'; }
+  if(p.m==='msi'&&p.meses){ var o=PAGO.msi.filter(function(x){ return x.m===p.meses; })[0]; if(o){ var f=o.t*(1+PAGO.iva)/100; rec=recargo(total,PAGO.msiBase+o.t,0); etq=p.meses+' meses sin intereses'; mensual=(total+rec)/p.meses; } }
+  else if(p.m==='tarjeta'){ rec=recargo(total,PAGO.base.pct,PAGO.base.fijo); etq='Tarjeta (1 pago)'; }
+  else if(p.m==='paypal'){ rec=recargo(total,PAGO.paypal,0); etq='PayPal'; }
   var fz=freezeOn(), dep=fz?Math.round((total+rec)*FREEZE.dep/100):0;
   return { freeze:fz, dep:dep, saldo:fz?total+rec-dep:0, T:T, ti:ti, lines:lines, completos:completos, desc:desc, perPerson:perPerson, comun:comun, extras:extras, subtotal:subtotal, promo:pr, pct:pct, dpromo:dpromo, totalPlan:total, rec:rec, etq:etq, mensual:mensual, total:total+rec, sesiones:sesiones+S.ext.length, ahorro:ahorro };
 }
@@ -438,15 +442,15 @@ window.addEventListener('resize',function(){ clearTimeout(dibujaRuta._t); dibuja
 
 function renderPago(C){
   var base=C.totalPlan, p=S.pago||{m:'transf'};
-  var ops=[['transf','🏦','Transferencia','Sin recargo'],['tarjeta','💳','Tarjeta · 1 pago','Link de pago Clip o Mercado Pago · sin recargo'],['msi','🗓️','Meses sin intereses','Tarjeta de crédito participante'],['paypal','🅿️','PayPal','Se suma su comisión']];
+  var ops=[['transf','🏦','Transferencia','Sin recargo'],['tarjeta','💳','Tarjeta · 1 pago','Link de pago · se suma la comisión de la plataforma'],['msi','🗓️','Meses sin intereses','Tarjeta de crédito participante'],['paypal','🅿️','PayPal','Se suma su comisión']];
   $('pagos').innerHTML=ops.map(function(o){ return '<button type="button" class="pg'+(p.m===o[0]?' on':'')+'" data-pg="'+o[0]+'"><b>'+o[1]+' '+o[2]+'</b><span>'+o[3]+'</span></button>'; }).join('');
   $('msi-box').hidden=p.m!=='msi';
-  if(p.m==='msi'){ $('msi-g').innerHTML=PAGO.msi.map(function(o){ var f=o.t*(1+PAGO.iva)/100, tot=base/(1-f); return '<button type="button" data-ms="'+o.m+'" class="'+(p.meses===o.m?'on':'')+'"><b>'+o.m+' meses</b><small>'+money(tot/o.m)+' al mes</small><small>total '+money(tot)+'</small></button>'; }).join(''); }
+  if(p.m==='msi'){ $('msi-g').innerHTML=PAGO.msi.map(function(o){ var tot=base+recargo(base,PAGO.msiBase+o.t,0); return '<button type="button" data-ms="'+o.m+'" class="'+(p.meses===o.m?'on':'')+'"><b>'+o.m+' meses</b><small>'+money(tot/o.m)+' al mes</small><small>total '+money(tot)+'</small></button>'; }).join(''); }
   var t='';
   if(!base) t='Arma tu plan para ver el cálculo.';
   else if(p.m==='transf') t='Pagas '+money(base)+' por transferencia. Te enviamos los datos al confirmar tu plan. También puedes apartar tu lugar y completar después; lo platicamos contigo.';
-  else if(p.m==='tarjeta') t='Pagas '+money(base)+' con tarjeta de crédito o débito en un solo pago, desde un link de pago que te mandamos.';
-  else if(p.m==='msi'){ t=p.meses?('Con '+p.meses+' meses sin intereses pagas '+money(C.total)+' en total ('+money(C.mensual)+' al mes). Incluye '+money(C.rec)+' por el costo de financiamiento que cobra el procesador de pagos.'):'Elige en cuántos meses quieres pagar.'; t+=' Solo aplica con tarjetas de crédito de bancos participantes y varía según el banco; confirmamos el monto exacto antes de enviarte el link.'; }
+  else if(p.m==='tarjeta') t='Pagas '+money(C.total)+' con tarjeta de crédito o débito en un solo pago, desde un link de pago que te mandamos. Incluye '+money(C.rec)+' de comisión de la plataforma; con transferencia pagas '+money(base)+'.';
+  else if(p.m==='msi'){ t=p.meses?('Con '+p.meses+' meses sin intereses pagas '+money(C.total)+' en total ('+money(C.mensual)+' al mes). Incluye '+money(C.rec)+' de comisión de la plataforma y costo de financiamiento.'):'Elige en cuántos meses quieres pagar.'; t+=' Solo aplica con tarjetas de crédito de bancos participantes y varía según el banco; confirmamos el monto exacto antes de enviarte el link.'; }
   else if(p.m==='paypal') t='Con PayPal pagas '+money(C.total)+' (incluye '+money(C.rec)+' de comisión de la plataforma).';
   $('pago-txt').textContent=t;
 }
