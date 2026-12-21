@@ -461,11 +461,11 @@ function renderFreeze(C){
   $('fz-intro').textContent='Con tu código, si reservas con el '+FREEZE.dep+'% antes del '+fechaLarga(FREEZE.limite)+', tu plan se queda al precio de 2026 aunque los precios suban en enero.';
   $('fz-precio').textContent=hay?money(C.total):'$—';
   $('fz-lbl').textContent=on?'Tu precio quedó en':'Tu precio hoy';
-  $('fz-sub').textContent=hay?(on?'Depósito de '+money(C.dep)+' hoy · saldo de '+money(C.saldo)+' antes de empezar':'Reservando hoy con '+money(Math.round(C.total*FREEZE.dep/100))+' lo congelas'):'Arma tu plan arriba para ver tu precio.';
+  $('fz-sub').textContent=hay?(on?'Anticipo de '+money(C.dep)+' hoy · saldo de '+money(C.saldo)+' antes de empezar':'Reservando hoy con '+money(Math.round(C.total*FREEZE.dep/100))+' lo congelas'):'Arma tu plan arriba para ver tu precio.';
   $('fz-btn').textContent=on?'Descongelar':'❄️ Congelar mi precio'; $('fz-btn').disabled=!hay; $('fz-re').hidden=!on;
   if(on!==box.classList.contains('frozen')) box.classList.toggle('frozen',on);
-  $('fz-det').innerHTML=on?'<b>Depósito:</b> '+money(C.dep)+' · <b>Saldo:</b> '+money(C.saldo)+'.':'';
-  $('fz-fine').textContent='Condiciones: depósito del '+FREEZE.dep+'% antes del '+fechaLarga(FREEZE.limite)+' y que el plan inicie antes del '+fechaLarga(FREEZE.inicio)+'. Lo confirmamos contigo por WhatsApp.';
+  $('fz-det').innerHTML=on?'<b>Anticipo:</b> '+money(C.dep)+' · <b>Saldo:</b> '+money(C.saldo)+'.':'';
+  $('fz-fine').textContent='Condiciones: anticipo del '+FREEZE.dep+'% antes del '+fechaLarga(FREEZE.limite)+' y que el plan inicie antes del '+fechaLarga(FREEZE.inicio)+'. Lo confirmamos contigo por WhatsApp.';
 }
 $('fz-btn').onclick=function(){ S.freeze=!S.freeze; render(); if(S.freeze) toast('❄️ ¡Precio congelado!'); };
 $('fz-re').onclick=function(){ var b=$('freezer'); b.classList.remove('frozen'); void b.offsetWidth; b.classList.add('frozen'); };
@@ -481,7 +481,7 @@ function resumen(C){
     if(C.dpromo) h+='<tr><td>Código '+esc(C.promo.nombre)+' ('+C.pct+'%)</td><td class="ahorro">−'+money(C.dpromo)+'</td></tr>';
     if(C.rec) h+='<tr><td>'+esc(C.etq)+'<br><small>costo de la forma de pago</small></td><td>'+money(C.rec)+'</td></tr>';
     h+='<tr class="tot"><td>Total estimado</td><td>'+money(C.total)+'</td></tr>';
-    if(C.freeze) h+='<tr><td>❄️ Precio 2026 congelado<br><small>depósito de '+FREEZE.dep+'% antes del '+fechaLarga(FREEZE.limite)+'</small></td><td>'+money(C.dep)+'</td></tr><tr><td>Saldo antes de empezar<br><small>el plan inicia antes del '+fechaLarga(FREEZE.inicio)+'</small></td><td>'+money(C.saldo)+'</td></tr>';
+    if(C.freeze) h+='<tr><td>❄️ Precio 2026 congelado<br><small>anticipo de '+FREEZE.dep+'% antes del '+fechaLarga(FREEZE.limite)+'</small></td><td>'+money(C.dep)+'</td></tr><tr><td>Saldo antes de empezar<br><small>el plan inicia antes del '+fechaLarga(FREEZE.inicio)+'</small></td><td>'+money(C.saldo)+'</td></tr>';
     h+='</table>';
     if(C.mensual) h+='<p style="margin-top:6px"><b>'+money(C.mensual)+' al mes</b> durante '+S.pago.meses+' meses.</p>';
     if(C.ahorro+C.dpromo>0) h+='<p class="ahorro" style="margin-top:6px">Ahorras '+money(C.ahorro+C.dpromo)+' frente a pagar cada sesión a '+money(TIERS[0].sesion)+'.</p>';
@@ -504,7 +504,7 @@ function textoPlan(){
   if(C.dpromo) L.push('Descuento por código: −'+money(C.dpromo));
   var pg={transf:'Transferencia',tarjeta:'Tarjeta en un pago (link)',msi:S.pago.meses?S.pago.meses+' meses sin intereses ('+money(C.mensual)+' al mes)':'Meses sin intereses (por definir plazo)',paypal:'PayPal'}[S.pago.m];
   L.push('Forma de pago: '+pg);
-  if(C.freeze) L.push('❄️ Quiero congelar el precio 2026: depósito de '+money(C.dep)+' ('+FREEZE.dep+'%) y saldo de '+money(C.saldo)+'.');
+  if(C.freeze) L.push('❄️ Quiero congelar el precio 2026: anticipo de '+money(C.dep)+' ('+FREEZE.dep+'%) y saldo de '+money(C.saldo)+'.');
   if(S.notas) L.push('','Notas: '+S.notas);
   return L.join('\n');
 }
