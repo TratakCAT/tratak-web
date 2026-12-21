@@ -445,12 +445,12 @@ function renderPago(C){
   var ops=[['transf','🏦','Transferencia','Sin recargo'],['tarjeta','💳','Tarjeta · 1 pago','Link de pago · se suma la comisión de la plataforma'],['msi','🗓️','Meses sin intereses','Tarjeta de crédito participante'],['paypal','🅿️','PayPal','Se suma su comisión']];
   $('pagos').innerHTML=ops.map(function(o){ return '<button type="button" class="pg'+(p.m===o[0]?' on':'')+'" data-pg="'+o[0]+'"><b>'+o[1]+' '+o[2]+'</b><span>'+o[3]+'</span></button>'; }).join('');
   $('msi-box').hidden=p.m!=='msi';
-  if(p.m==='msi'){ $('msi-g').innerHTML=PAGO.msi.map(function(o){ var tot=base+recargo(base,PAGO.msiBase+o.t,0); return '<button type="button" data-ms="'+o.m+'" class="'+(p.meses===o.m?'on':'')+'"><b>'+o.m+' meses</b><small>'+money(tot/o.m)+' al mes</small><small>total '+money(tot)+'</small></button>'; }).join(''); }
+  if(p.m==='msi'){ $('msi-g').innerHTML=PAGO.msi.map(function(o){ var tot=base+recargo(base,PAGO.msiBase+o.t,0); return '<button type="button" data-ms="'+o.m+'" class="'+(p.meses===o.m?'on':'')+'"><small>'+o.m+' meses</small><b style="font-size:21px;font-family:Georgia,serif;font-weight:400">'+money(tot/S.n/o.m)+'<span style="font-size:13px;font-family:system-ui,sans-serif"> al mes</span></b>'+(S.n>1?'<small>por persona · total '+money(tot/S.n)+'</small><small>grupo '+money(tot)+'</small>':'<small>total '+money(tot)+'</small>')+'</button>'; }).join(''); }
   var t='';
   if(!base) t='Arma tu plan para ver el cálculo.';
   else if(p.m==='transf') t='Pagas '+money(base)+' por transferencia. Te enviamos los datos al confirmar tu plan. También puedes reservar tu lugar y completar después; lo platicamos contigo.';
-  else if(p.m==='tarjeta') t='Pagas '+money(C.total)+' con tarjeta de crédito o débito en un solo pago, desde un link de pago que te mandamos. Incluye '+money(C.rec)+' de comisión de la plataforma; con transferencia pagas '+money(base)+'.';
-  else if(p.m==='msi'){ t=p.meses?('Con '+p.meses+' meses sin intereses pagas '+money(C.total)+' en total ('+money(C.mensual)+' al mes). Incluye '+money(C.rec)+' de comisión de la plataforma y costo de financiamiento.'):'Elige en cuántos meses quieres pagar.'; t+=' Solo aplica con tarjetas de crédito de bancos participantes y varía según el banco; confirmamos el monto exacto antes de enviarte el link.'; }
+  else if(p.m==='tarjeta') t='Pagas '+(S.n>1?money(C.total/S.n)+' por persona (total del grupo '+money(C.total)+')':money(C.total))+' con tarjeta de crédito o débito en un solo pago, desde un link de pago que te mandamos. Incluye '+money(C.rec)+' de comisión de la plataforma; con transferencia pagas '+money(base)+'.';
+  else if(p.m==='msi'){ t=p.meses?('Con '+p.meses+' meses sin intereses pagas '+(S.n>1?money(C.mensual/S.n)+' al mes por persona ('+money(C.total/S.n)+' por persona; total del grupo '+money(C.total)+').':money(C.total)+' en total ('+money(C.mensual)+' al mes).')+' Incluye '+money(C.rec)+' de comisión de la plataforma y costo de financiamiento.'):'Elige en cuántos meses quieres pagar.'; t+=' Solo aplica con tarjetas de crédito de bancos participantes y varía según el banco; confirmamos el monto exacto antes de enviarte el link.'; }
   else if(p.m==='paypal') t='Con PayPal pagas '+money(C.total)+' (incluye '+money(C.rec)+' de comisión de la plataforma).';
   $('pago-txt').textContent=t;
 }
@@ -483,7 +483,7 @@ function resumen(C){
     h+='<tr class="tot"><td>Total estimado</td><td>'+money(C.total)+'</td></tr>';
     if(C.freeze) h+='<tr><td>❄️ Precio 2026 congelado<br><small>anticipo de '+FREEZE.dep+'% antes del '+fechaLarga(FREEZE.limite)+'</small></td><td>'+money(C.dep)+'</td></tr><tr><td>Saldo antes de empezar<br><small>el plan inicia antes del '+fechaLarga(FREEZE.inicio)+'</small></td><td>'+money(C.saldo)+'</td></tr>';
     h+='</table>';
-    if(C.mensual) h+='<p style="margin-top:6px"><b>'+money(C.mensual)+' al mes</b> durante '+S.pago.meses+' meses.</p>';
+    if(C.mensual) h+='<p style="margin-top:6px"><b>'+money(C.mensual/S.n)+' al mes'+(S.n>1?' por persona':'')+'</b> durante '+S.pago.meses+' meses.</p>';
     if(C.ahorro+C.dpromo>0) h+='<p class="ahorro" style="margin-top:6px">Ahorras '+money(C.ahorro+C.dpromo)+' frente a pagar cada sesión a '+money(TIERS[0].sesion)+'.</p>';
     var online=0; S.bl.forEach(function(b){ b.ses.forEach(function(s){ if(modEf(s)==='en línea') online++; }); });
     if(online) h+='<p class="suave">'+online+' sesión'+(online===1?'':'es')+' en línea: trabajas con tus propios materiales y te orientamos sobre cuáles.</p>';
