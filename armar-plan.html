@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/icon_32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/icons/icon_16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/icons/icon_180.png">
+<link rel="manifest" href="/manifest.json">
+<link rel="stylesheet" href="styles.css?v=38">
+<link rel="stylesheet" href="assets/shishi.css?v=38">
+<meta name="apple-mobile-web-app-title" content="TRATAK CAT">
+<meta name="theme-color" content="#b9edb2">
+<title>Arma tu plan de estudios · TRATAK CAT</title>
+<meta name="description" content="Arma tu plan de estudios en CAT: elige tópicos, ordena tus clases y mentorías, define fechas y modalidad, y calcula el precio al momento.">
+<link rel="canonical" href="https://tratakcat.com/armar-plan.html">
+<style>
+  :root{ --tk-ink:#241f18; --tk-mor:#6d49b8; }
+  *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body{ min-height:100vh; background:linear-gradient(160deg,#c9a6ee 0%,#a9d2f0 55%,#c3f0b9 100%) fixed !important; }
+  .app{ max-width:820px; margin:0 auto; padding:18px 16px 140px; color:var(--tk-ink); font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; }
+  body.con-nav .app{ padding-top:10px; }
+  .app .card{ background:rgba(255,255,255,.93); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); border-radius:26px; padding:22px 18px; box-shadow:0 12px 40px rgba(60,40,110,.16); margin-bottom:16px; }
+  .app h1,.app h2,.app h3,.app h4{ font-family:Georgia,'Times New Roman',serif; font-weight:400; margin:0 0 10px; line-height:1.12; color:var(--tk-ink); max-width:none; }
+  .app h1{ font-size:clamp(30px,8vw,44px); } .app h1 em{ color:var(--tk-mor); } .app h2{ font-size:clamp(22px,5.8vw,28px); } .app h3{ font-size:20px; }
+  .app p{ margin:0 0 10px; font-size:16px; line-height:1.5; color:var(--tk-ink); } .suave{ opacity:.75; font-size:14.5px !important; }
+  .tag{ display:inline-block; font-size:11.5px; letter-spacing:.14em; text-transform:uppercase; font-weight:700; background:var(--tk-ink); color:#fff; border-radius:999px; padding:6px 12px; margin-bottom:12px; }
+  .btn{ display:inline-block; border:0; cursor:pointer; background:var(--tk-ink); color:#fff !important; text-decoration:none; font:inherit; font-weight:700; font-size:15.5px; padding:12px 20px; border-radius:999px; }
+  .btn.ghost{ background:transparent; color:var(--tk-ink) !important; border:1.5px solid var(--tk-ink); }
+  .app .btn.ghost{ border:1.5px solid var(--tk-ink) !important; background:transparent !important; color:var(--tk-ink) !important; }
+  .btn.sm{ font-size:13.5px; padding:8px 13px; } .btn[disabled]{ opacity:.35; cursor:default; }
+  .btns{ display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+  .fila{ display:flex; flex-wrap:wrap; gap:14px; align-items:center; }
+  .lbl{ font-size:12px; letter-spacing:.1em; text-transform:uppercase; font-weight:700; opacity:.6; display:block; margin-bottom:6px; }
+  .step{ display:inline-flex; align-items:center; background:#f1ecfa; border-radius:999px; }
+  .step button{ width:42px; height:42px; border:0; background:transparent; font-size:22px; cursor:pointer; color:var(--tk-ink); border-radius:50%; }
+  .step output{ min-width:34px; text-align:center; font-family:Georgia,serif; font-size:24px; }
+  .seg{ display:inline-flex; background:#f1ecfa; border-radius:999px; padding:3px; }
+  .seg button{ border:0; background:transparent; font:inherit; font-size:14.5px; font-weight:700; padding:9px 14px; border-radius:999px; cursor:pointer; color:var(--tk-ink); }
+  .seg button.on{ background:var(--tk-ink); color:#fff; }
+  .tier{ font-size:14px; margin-top:10px; background:#fff4d9; border-radius:12px; padding:8px 12px; }
+  .atajos{ display:flex; flex-wrap:wrap; gap:8px; margin:8px 0; }
+  select,input[type=date],input[type=text],textarea{ font:inherit; font-size:15px; color:var(--tk-ink); background:#fff; border:1.5px solid rgba(36,31,24,.18); border-radius:12px; padding:9px 10px; max-width:100%; }
+  textarea{ width:100%; min-height:70px; resize:vertical; }
+  .vacio{ text-align:center; padding:18px 8px; opacity:.8; }
+  .blq{ border:2px solid var(--ac); border-radius:20px; margin:12px 0; background:#fff; overflow:hidden; }
+  .ins-a{ box-shadow:0 -4px 0 0 var(--tk-mor); } .ins-d{ box-shadow:0 4px 0 0 var(--tk-mor); }
+  .blq.drag,.ses.drag{ box-shadow:0 14px 34px rgba(36,31,24,.3); opacity:.92; position:relative; z-index:3; }
+  .blq-h{ display:flex; align-items:center; gap:8px; padding:10px 12px; background:color-mix(in srgb,var(--ac) 14%, #fff); flex-wrap:wrap; }
+  .blq-h h3{ margin:0; font-size:19px; flex:1; min-width:150px; }
+  .grip{ touch-action:none; cursor:grab; width:34px; height:34px; border-radius:10px; border:0; background:rgba(36,31,24,.08); font-size:18px; line-height:1; color:var(--tk-ink); flex:none; }
+  .mini{ border:0; background:rgba(36,31,24,.08); border-radius:10px; width:34px; height:34px; cursor:pointer; font-size:16px; color:var(--tk-ink); flex:none; }
+  .chips{ display:flex; flex-wrap:wrap; gap:6px; padding:8px 12px 0; }
+  .chip{ font-size:12.5px; font-weight:700; background:#f1ecfa; border-radius:999px; padding:4px 10px; } .chip.ok{ background:#d8f3d2; } .chip.pr{ background:#fff0c2; }
+  .nudge{ margin:8px 12px 0; font-size:13.5px; background:#eef6ff; border-radius:12px; padding:8px 11px; }
+  .sesiones{ padding:8px 10px 4px; }
+  .ses{ display:grid; grid-template-columns:34px minmax(0,1fr); gap:8px 10px; background:#faf8fe; border:1.5px solid rgba(36,31,24,.1); border-radius:16px; padding:10px; margin-bottom:8px; align-items:start; }
+  .ses .num{ width:34px; height:34px; border-radius:50%; color:#fff; display:grid; place-items:center; font-weight:700; font-size:14px; }
+  .ses .tit{ font-family:Georgia,serif; font-size:17px; line-height:1.2; } .ses .tit small{ display:block; font-family:system-ui,sans-serif; font-size:12.5px; opacity:.6; margin-bottom:2px; letter-spacing:.06em; text-transform:uppercase; }
+  .ses select,.ses input[type=text]{ width:100%; margin-top:8px; } .ses .ctl input[type=date]{ width:auto; margin:0; }
+  .ses .ctl{ display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; align-items:center; }
+  .ses .acc{ display:flex; gap:4px; justify-self:end; grid-column:2; margin-top:-2px; }
+  .ses-top{ display:flex; gap:6px; align-items:flex-start; justify-content:space-between; }
+  .ses-top .tit{ flex:1; }
+  .mod{ border:1.5px solid rgba(36,31,24,.2); background:#fff; border-radius:999px; font:inherit; font-size:12.5px; font-weight:700; padding:6px 10px; cursor:pointer; color:var(--tk-ink); }
+  .mod.on{ background:#e5f4ff; border-color:#6aa7d8; }
+  .nota{ width:100%; margin-top:8px; }
+  .blq-f{ display:flex; flex-wrap:wrap; gap:8px; padding:6px 12px 12px; align-items:center; }
+  .blq-f .sem{ display:flex; gap:6px; align-items:center; margin-left:auto; font-size:13px; }
+  .resumen table{ width:100%; border-collapse:collapse; font-size:15px; } .resumen td{ padding:7px 4px; border-bottom:1px solid rgba(36,31,24,.1); vertical-align:top; } .resumen td:last-child{ text-align:right; white-space:nowrap; }
+  .resumen tr.tot td{ font-family:Georgia,serif; font-size:22px; border-bottom:0; padding-top:12px; }
+  .ahorro{ color:#2f7a3d; font-weight:700; }
+  .barra{ position:sticky; bottom:10px; z-index:20; margin:0 74px 0 0; background:var(--tk-ink); color:#fff; border-radius:22px; padding:10px 14px 10px 104px; display:flex; align-items:center; gap:12px; box-shadow:0 10px 30px rgba(0,0,0,.3); flex-wrap:wrap; }
+  .barra b{ font-family:Georgia,serif; font-size:24px; font-weight:400; } .barra small{ opacity:.75; display:block; font-size:12.5px; }
+  .barra .btn{ background:#fff; color:var(--tk-ink) !important; margin-left:auto; padding:9px 16px; font-size:14.5px; }
+  .toast{ position:fixed; left:50%; bottom:90px; transform:translateX(-50%); background:var(--tk-ink); color:#fff; padding:10px 16px; border-radius:999px; font-size:14px; z-index:50; opacity:0; transition:opacity .2s; pointer-events:none; } .toast.on{ opacity:1; }
+  .pie{ font-size:13px !important; opacity:.7; }
+  @media print{ #site-top,#site-floating,.barra,.no-print,.shishi,[id^=shishi]{ display:none !important; } body{ background:#fff !important; } .app .card{ box-shadow:none; } .grip,.mini,.btn,.blq-f,.atajos{ display:none !important; } }
+</style>
+</head>
+<body>
+<div id="site-top"></div>
+<div id="site-floating"></div>
+<div class="app">
+  <header class="card no-print-hide">
+    <span class="tag">Plan de estudios · CAT</span>
+    <h1>Arma tu <em>plan</em></h1>
+    <p>Elige tópicos, ordena tus clases y mentorías arrastrando las cajas, define fechas, notas y modalidad. El precio se calcula solo mientras armas. Cuando quedes contento, nos lo mandas por WhatsApp.</p>
+    <p class="suave">Cada tópico son 6 clases + 3 mentorías. También puedes llevar solo algunas sesiones sueltas: una clase suelta se cobra como una mentoría. Ver el <a href="plan-de-estudios.html">plan de estudios completo</a>.</p>
+  </header>
+
+  <section class="card no-print" id="quienes">
+    <h2>1 · ¿Quiénes y cómo?</h2>
+    <div class="fila">
+      <div><span class="lbl">Participantes</span>
+        <div class="step"><button type="button" id="n-menos" aria-label="Menos personas">−</button><output id="n-val">1</output><button type="button" id="n-mas" aria-label="Más personas">+</button></div></div>
+      <div><span class="lbl">Modalidad del plan</span>
+        <div class="seg" id="mod-g"><button type="button" data-m="presencial" class="on">Presencial</button><button type="button" data-m="en línea">En línea</button><button type="button" data-m="mixta">Mixta</button></div></div>
+    </div>
+    <p class="tier" id="tier"></p>
+    <p class="suave" style="margin-top:8px">Presencial incluye materiales y herramientas (impresoras 3D y VR) durante las 6 clases de cada tópico. En línea el precio es el mismo, pero no incluye materiales. En "mixta" puedes marcar cada sesión como presencial o en línea.</p>
+  </section>
+
+  <section class="card" id="plan">
+    <h2 class="no-print">2 · Tu plan</h2>
+    <div class="no-print">
+      <span class="lbl">Agregar un tópico completo (6 clases + 3 mentorías)</span>
+      <div class="atajos" id="atajos"></div>
+      <span class="lbl" style="margin-top:10px">O una sesión suelta</span>
+      <select id="suelta"></select>
+    </div>
+    <div id="bloques"></div>
+  </section>
+
+  <section class="card" id="cierre-card" hidden>
+    <h2>3 · Cierre del plan completo</h2>
+    <p>Con los tres tópicos completos, cierras con:</p>
+    <div class="seg" id="cierre-g"><button type="button" data-c="expo" class="on">Exposición final</button><button type="button" data-c="finde">Fin de semana presencial</button></div>
+    <p class="suave" id="cierre-txt" style="margin-top:8px"></p>
+    <div class="fila" style="margin-top:6px"><div><span class="lbl">Fecha tentativa</span><input type="date" id="cierre-f"></div></div>
+    <textarea id="cierre-n" placeholder="Notas del cierre (opcional)" style="margin-top:10px"></textarea>
+  </section>
+
+  <section class="card resumen" id="resumen">
+    <h2>Resumen y precio</h2>
+    <div id="res-body"></div>
+    <label class="lbl" for="notas" style="margin-top:14px">Notas generales</label>
+    <textarea id="notas" placeholder="Objetivos, proyecto que traes, horarios que te acomodan…"></textarea>
+    <div class="btns no-print">
+      <button type="button" class="btn" id="b-wa">Enviar mi plan por WhatsApp →</button>
+      <button type="button" class="btn ghost" id="b-copy">Copiar resumen</button>
+      <button type="button" class="btn ghost" id="b-print">Imprimir / PDF</button>
+      <button type="button" class="btn ghost" id="b-reset">Empezar de nuevo</button>
+    </div>
+    <p class="pie" style="margin-top:12px">Precios en pesos mexicanos. El total es una estimación: lo confirmamos contigo al responder. Hay facilidades de pago (apartado y meses sin intereses; este último con un pequeño porcentaje adicional).</p>
+  </section>
+</div>
+<div class="toast" id="toast"></div>
+<script src="assets/site.js?v=49"></script>
+<script src="assets/shishi.js?v=38"></script>
+<script>
+(function(){
+'use strict';
+var TOP = [{"id": "ldm", "emoji": "🏺", "titulo": "Impresión 3D LDM", "color": "#b8603a", "clases": [{"n": 1, "t": "Materia prima"}, {"n": 2, "t": "Máquinas LDM"}, {"n": 3, "t": "Modelado 3D"}, {"n": 4, "t": "Slicing y parámetros"}, {"n": 5, "t": "Proceso y contemplación"}, {"n": 6, "t": "Multitécnica"}]}, {"id": "vr", "emoji": "🥽", "titulo": "Diseño en Realidad Virtual", "color": "#6d49b8", "clases": [{"n": 1, "t": "Introducción al espacio virtual"}, {"n": 2, "t": "Herramientas VR"}, {"n": 3, "t": "Exploración creativa"}, {"n": 4, "t": "Meditación en VR"}, {"n": 5, "t": "Postprocesos"}, {"n": 6, "t": "De VR a objeto"}]}, {"id": "bio", "emoji": "🍄", "titulo": "Cultura Biomaterial", "color": "#3f8f57", "clases": [{"n": 1, "t": "Lenguaje bio"}, {"n": 2, "t": "Recolección y sistemas"}, {"n": 3, "t": "Biomasas"}, {"n": 4, "t": "Biohilos para LDM"}, {"n": 5, "t": "Textiles y teñido"}, {"n": 6, "t": "Micelio y post-materialismo"}]}];
+var MENT = ["Dirección de proyecto personal", "Estrategia de producto", "Criterio de diseño", "Integración de biomateriales en proyectos existentes", "Escalabilidad", "Costeo y viabilidad de producción", "Computer-Assisted Design", "Diseño de Futuros", "Curaduría de piezas"];
+var WA = '523332480289';
+// ---- PRECIOS (MXN). Edita aquí para ajustar todo el calculador ----
+var TIERS = [
+  { min:1, max:1,  nombre:'Individual',      tema:9000, sesion:1200 },
+  { min:2, max:4,  nombre:'Grupo de 2 a 4',  tema:7000, sesion:930  },   // por persona
+  { min:5, max:10, nombre:'Grupo de 5 a 10', tema:6000, sesion:800  }    // por persona
+];
+var DESC_EXTRA = 1000; // descuento por persona por cada tópico completo adicional al primero
+var $ = function(id){ return document.getElementById(id); };
+var KEY = 'tk-armar-plan-v1', uid = 1;
+var S = { n:1, mod:'presencial', bl:[], cierre:'expo', cierreF:'', cierreN:'', notas:'' };
+
+function money(x){ return '$' + Math.round(x).toLocaleString('es-MX'); }
+function tierOf(n){ for (var i=0;i<TIERS.length;i++) if (n>=TIERS[i].min && n<=TIERS[i].max) return TIERS[i]; return TIERS[TIERS.length-1]; }
+function topic(id){ return TOP.filter(function(t){ return t.id===id; })[0]; }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function guardar(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+function cargar(){ try{ var j=JSON.parse(localStorage.getItem(KEY)||'null'); if(j&&j.bl){ S=j; S.bl.forEach(function(b){ b.ses.forEach(function(s){ uid=Math.max(uid,(s.id||0)+1); }); }); } }catch(e){} }
+function toast(m){ var t=$('toast'); t.textContent=m; t.classList.add('on'); clearTimeout(toast._t); toast._t=setTimeout(function(){ t.classList.remove('on'); },2200); }
+
+// ---- estado ----
+function bloque(id){ return S.bl.filter(function(b){ return b.t===id; })[0]; }
+function asegura(id){ var b=bloque(id); if(!b){ b={t:id,ses:[]}; S.bl.push(b); } return b; }
+function nuevaSes(kind, n){ return { id:uid++, k:kind, n:n||0, mod:'', f:'', nota:'', tema:'', otro:'' }; }
+function addClase(id,n){ var b=asegura(id); if(b.ses.some(function(s){ return s.k==='c'&&s.n===n; })) return; b.ses.push(nuevaSes('c',n)); }
+function addMent(id){ asegura(id).ses.push(nuevaSes('m')); }
+function completar(id){ var b=asegura(id); var t=topic(id);
+  t.clases.forEach(function(c){ addClase(id,c.n); });
+  var m=b.ses.filter(function(s){ return s.k==='m'; }).length; for(;m<3;m++) addMent(id); }
+function quitaBloque(id){ S.bl=S.bl.filter(function(b){ return b.t!==id; }); }
+
+// ---- precios ----
+function calc(){
+  var T=tierOf(S.n), lines=[], perPerson=0, completos=0, sesiones=0;
+  S.bl.forEach(function(b){
+    var c=b.ses.filter(function(s){ return s.k==='c'; }).length, m=b.ses.filter(function(s){ return s.k==='m'; }).length;
+    if(!c&&!m) return;
+    var extra=Math.max(0,m-3)*T.sesion, full=T.tema+extra, base=(c+m)*T.sesion, cost=Math.min(base,full);
+    var comp=(c===6&&m>=3); if(comp) completos++; sesiones+=c+m;
+    var falta=(6-c)+Math.max(0,3-m);
+    lines.push({ t:b.t, c:c, m:m, cost:cost, comp:comp, paquete:cost===full&&c+m>0&&comp, tope:(!comp&&cost===full), falta:falta, full:full, extra:extra });
+  });
+  var desc=completos>1?(completos-1)*DESC_EXTRA:0; perPerson=lines.reduce(function(a,l){ return a+l.cost; },0)-desc;
+  var total=perPerson*S.n, suelto=sesiones*TIERS[0].sesion*S.n, ahorro=Math.max(0,suelto-total);
+  return { T:T, lines:lines, completos:completos, desc:desc, perPerson:perPerson, total:total, sesiones:sesiones, ahorro:ahorro };
+}
+function fechaTxt(f){ if(!f) return ''; var d=new Date(f+'T12:00:00'); return d.toLocaleDateString('es-MX',{weekday:'short',day:'numeric',month:'short'}); }
+function modEf(s){ return s.mod || (S.mod==='mixta'?'presencial':S.mod); }
+function sesTitulo(b,s){ if(s.k==='c'){ var c=topic(b.t).clases.filter(function(x){ return x.n===s.n; })[0]; return {pre:'Clase '+s.n, tit:c.t}; }
+  var tema=s.tema==='otro'?(s.otro||'Tema por definir'):(s.tema||'Tema por definir'); return {pre:'Mentoría', tit:tema}; }
+
+// ---- render ----
+function render(){
+  $('n-val').textContent=S.n;
+  Array.prototype.forEach.call($('mod-g').children,function(b){ b.classList.toggle('on',b.getAttribute('data-m')===S.mod); });
+  var T=tierOf(S.n);
+  $('tier').innerHTML='<b>'+T.nombre+':</b> tópico completo '+money(T.tema)+(S.n>1?' por persona':'')+' · sesión suelta '+money(T.sesion);
+  // atajos
+  $('atajos').innerHTML=TOP.map(function(t){ var hay=bloque(t.id); return '<button type="button" class="btn ghost sm" data-add="'+t.id+'">'+t.emoji+' '+esc(t.titulo)+(hay?' · completar':'')+'</button>'; }).join('')+
+    '<button type="button" class="btn sm" data-add="todos">Plan completo (3 tópicos)</button>';
+  // suelta
+  $('suelta').innerHTML='<option value="">Elegir clase o mentoría…</option>'+TOP.map(function(t){ return '<optgroup label="'+t.emoji+' '+esc(t.titulo)+'">'+t.clases.map(function(c){ var ya=bloque(t.id)&&bloque(t.id).ses.some(function(s){ return s.k==='c'&&s.n===c.n; }); return ya?'':'<option value="'+t.id+':c:'+c.n+'">Clase '+c.n+' · '+esc(c.t)+'</option>'; }).join('')+'<option value="'+t.id+':m:0">Mentoría (tema a elegir)</option></optgroup>'; }).join('');
+  var C=calc();
+  var h='';
+  if(!S.bl.length) h='<p class="vacio">Aún no agregas nada. Empieza con un tópico completo arriba, o con una sesión suelta.</p>';
+  S.bl.forEach(function(b,bi){
+    var t=topic(b.t), L=C.lines.filter(function(l){ return l.t===b.t; })[0]||{c:0,m:0,cost:0,falta:9};
+    var cm=b.ses.filter(function(s){return s.k==='c';}).length, mm=b.ses.filter(function(s){return s.k==='m';}).length;
+    h+='<div class="blq" data-bt="'+b.t+'" style="--ac:'+t.color+'"><div class="blq-h"><button type="button" class="grip" data-grip="b" aria-label="Arrastrar tópico">⠿</button><h3>'+t.emoji+' '+esc(t.titulo)+'</h3>'+
+      '<button type="button" class="mini" data-bmove="-1" aria-label="Subir tópico">↑</button><button type="button" class="mini" data-bmove="1" aria-label="Bajar tópico">↓</button><button type="button" class="mini" data-bdel aria-label="Quitar tópico">✕</button></div>'+
+      '<div class="chips"><span class="chip '+(cm===6?'ok':'')+'">'+cm+'/6 clases</span><span class="chip '+(mm>=3?'ok':'')+'">'+mm+'/3 mentorías</span><span class="chip pr">'+money(L.cost)+(S.n>1?' c/u':'')+'</span></div>';
+    if(!L.comp && (L.c+L.m)>0){ var delta=L.full-L.cost; h+='<div class="nudge">'+(L.tope?'Ya estás en el precio del tópico: ':'')+'Completa el tópico (faltan '+L.falta+' sesión'+(L.falta===1?'':'es')+')'+(delta>0?' y por '+money(delta)+' más tendrías todo.':' y no pagas nada más.')+'</div>'; }
+    h+='<div class="sesiones" data-ses="'+b.t+'">';
+    b.ses.forEach(function(s,si){
+      var tt=sesTitulo(b,s), me=modEf(s);
+      var tema=s.k==='m'?('<select data-f="tema" aria-label="Tema de la mentoría"><option value="">Elegir tema de la mentoría…</option>'+MENT.map(function(m){ return '<option'+(s.tema===m?' selected':'')+'>'+esc(m)+'</option>'; }).join('')+'<option value="otro"'+(s.tema==='otro'?' selected':'')+'>Otro tema (escribirlo)…</option></select>'+(s.tema==='otro'?'<input type="text" data-f="otro" placeholder="¿De qué será la mentoría?" value="'+esc(s.otro)+'">':'')):'';
+      h+='<div class="ses" data-sid="'+s.id+'"><button type="button" class="grip" data-grip="s" aria-label="Arrastrar sesión">⠿</button><div><div class="ses-top"><div class="tit"><small>'+tt.pre+'</small>'+(s.k==='m'?'':esc(tt.tit))+'</div>'+
+        '<div class="acc"><button type="button" class="mini" data-smove="-1" aria-label="Subir">↑</button><button type="button" class="mini" data-smove="1" aria-label="Bajar">↓</button><button type="button" class="mini" data-sdel aria-label="Quitar">✕</button></div></div>'+tema+
+        '<div class="ctl"><input type="date" data-f="f" value="'+esc(s.f)+'" aria-label="Fecha"><button type="button" class="mod'+(s.mod?' on':'')+'" data-smod title="Cambiar modalidad">'+(me==='en línea'?'💻 En línea':'📍 Presencial')+(s.mod?'':' (plan)')+'</button><button type="button" class="mod" data-snota>'+(s.nota?'📝 Nota':'＋ Nota')+'</button></div>'+
+        '<textarea class="nota" data-f="nota" placeholder="Notas de esta sesión" '+(s.nota||s._n?'':'hidden')+'>'+esc(s.nota)+'</textarea></div></div>';
+    });
+    h+='</div><div class="blq-f no-print"><select data-addc aria-label="Agregar clase"><option value="">+ Agregar clase…</option>'+t.clases.filter(function(c){ return !b.ses.some(function(s){ return s.k==='c'&&s.n===c.n; }); }).map(function(c){ return '<option value="'+c.n+'">Clase '+c.n+' · '+esc(c.t)+'</option>'; }).join('')+'</select><button type="button" class="btn ghost sm" data-addm>+ Mentoría</button>'+
+      ((cm<6||mm<3)?'<button type="button" class="btn ghost sm" data-compl>Completar tópico</button>':'')+
+      '<span class="sem">Inicio <input type="date" data-sem="'+b.t+'" aria-label="Fecha de inicio"><button type="button" class="btn ghost sm" data-semgo>Repartir cada semana</button></span></div></div>';
+  });
+  $('bloques').innerHTML=h;
+  // cierre
+  var tres=C.completos===TOP.length; $('cierre-card').hidden=!tres;
+  if(tres){ Array.prototype.forEach.call($('cierre-g').children,function(b){ b.classList.toggle('on',b.getAttribute('data-c')===S.cierre); });
+    $('cierre-txt').textContent=S.cierre==='expo'?'Cada persona presenta su proyecto: es el fruto de los tres tópicos. Incluida en el plan completo.':'Alternativa para quienes cursaron en línea y quieren vivir un fin de semana en nuestro espacio. La coordinamos contigo.';
+    $('cierre-f').value=S.cierreF; $('cierre-n').value=S.cierreN; }
+  $('notas').value=S.notas;
+  resumen(C); guardar();
+}
+function resumen(C){
+  var h='';
+  if(!C.lines.length){ h='<p class="suave">Tu resumen aparecerá aquí.</p>'; }
+  else{
+    h='<table>';
+    C.lines.forEach(function(l){ var t=topic(l.t); h+='<tr><td>'+t.emoji+' '+esc(t.titulo)+'<br><small>'+l.c+' clases · '+l.m+' mentorías'+(l.comp?' · tópico completo':'')+'</small></td><td>'+money(l.cost)+'</td></tr>'; });
+    if(C.desc) h+='<tr><td>Descuento por '+C.completos+' tópicos completos</td><td class="ahorro">−'+money(C.desc)+'</td></tr>';
+    if(S.n>1) h+='<tr><td>Por persona</td><td>'+money(C.perPerson)+'</td></tr><tr><td>× '+S.n+' personas ('+C.T.nombre.toLowerCase()+')</td><td></td></tr>';
+    h+='<tr class="tot"><td>Total estimado</td><td>'+money(C.total)+'</td></tr></table>';
+    if(C.ahorro>0) h+='<p class="ahorro" style="margin-top:6px">Ahorras '+money(C.ahorro)+' frente a pagar cada sesión a '+money(TIERS[0].sesion)+'.</p>';
+    var online=0; S.bl.forEach(function(b){ b.ses.forEach(function(s){ if(modEf(s)==='en línea') online++; }); });
+    if(online) h+='<p class="suave">'+online+' sesión'+(online===1?'':'es')+' en línea: no incluyen materiales.</p>';
+  }
+  $('res-body').innerHTML=h;
+  var bar=document.querySelector('.barra'); if(!bar){ bar=document.createElement('div'); bar.className='barra no-print'; bar.innerHTML='<div><b id="bar-t"></b><small id="bar-s"></small></div><a class="btn" href="#resumen">Ver resumen</a>'; document.querySelector('.app').appendChild(bar); }
+  $('bar-t').textContent=money(C.total); $('bar-s').textContent=C.sesiones+' sesión'+(C.sesiones===1?'':'es')+' · '+S.n+' persona'+(S.n===1?'':'s');
+}
+function textoPlan(){
+  var C=calc(), L=['Hola, quiero armar mi plan de estudios en CAT:','','Personas: '+S.n+' · Modalidad: '+S.mod];
+  S.bl.forEach(function(b){ var t=topic(b.t); L.push('','*'+t.emoji+' '+t.titulo+'*'); b.ses.forEach(function(s,i){ var tt=sesTitulo(b,s); L.push((i+1)+'. '+tt.pre+(s.k==='c'?' · '+tt.tit:' · '+tt.tit)+' — '+(modEf(s)==='en línea'?'en línea':'presencial')+(s.f?' — '+fechaTxt(s.f):'')+(s.nota?' ('+s.nota+')':'')); }); });
+  if(C.completos===TOP.length) L.push('','Cierre: '+(S.cierre==='expo'?'Exposición final':'Fin de semana presencial')+(S.cierreF?' — '+fechaTxt(S.cierreF):'')+(S.cierreN?' ('+S.cierreN+')':''));
+  L.push('','Total estimado: '+money(C.total)+(S.n>1?' ('+money(C.perPerson)+' por persona)':''));
+  if(S.notas) L.push('','Notas: '+S.notas);
+  return L.join('\n');
+}
+
+// ---- arrastrar (puntero, funciona en celular) ----
+function sortable(host, itemSel, gripAttr, done){
+  host.addEventListener('pointerdown',function(e){
+    var g=e.target.closest('[data-grip="'+gripAttr+'"]'); if(!g||!host.contains(g)) return;
+    var item=g.closest(itemSel); if(!item) return; e.preventDefault();
+    var list=item.parentNode, y0=e.clientY, before=null, marcado=null;
+    item.classList.add('drag'); g.setPointerCapture(e.pointerId);
+    function marca(n,cls){ if(marcado) marcado.classList.remove('ins-a','ins-d'); marcado=n; if(n) n.classList.add(cls); }
+    function mv(ev){
+      var y=ev.clientY; item.style.transform='translateY('+(y-y0)+'px)';
+      var sibs=Array.prototype.filter.call(list.children,function(c){ return c!==item&&c.matches(itemSel); });
+      before=null; for(var i=0;i<sibs.length;i++){ var r=sibs[i].getBoundingClientRect(); if(y<r.top+r.height/2){ before=sibs[i]; break; } }
+      if(before) marca(before,'ins-a'); else marca(sibs[sibs.length-1]||null,'ins-d');
+      if(y<70) window.scrollBy(0,-14); else if(y>innerHeight-70) window.scrollBy(0,14);
+    }
+    function up(){
+      g.removeEventListener('pointermove',mv); g.removeEventListener('pointerup',up); g.removeEventListener('pointercancel',up);
+      item.classList.remove('drag'); item.style.transform=''; marca(null);
+      if(before) list.insertBefore(item,before); else list.appendChild(item);
+      done(list);
+    }
+    g.addEventListener('pointermove',mv); g.addEventListener('pointerup',up); g.addEventListener('pointercancel',up);
+  });
+}
+sortable($('bloques'),'.blq','b',function(list){
+  var order=Array.prototype.map.call(list.querySelectorAll(':scope > .blq'),function(n){ return n.getAttribute('data-bt'); });
+  S.bl.sort(function(a,b){ return order.indexOf(a.t)-order.indexOf(b.t); }); render();
+});
+sortable($('bloques'),'.ses','s',function(list){
+  var id=list.getAttribute('data-ses'), b=bloque(id), order=Array.prototype.map.call(list.querySelectorAll(':scope > .ses'),function(n){ return +n.getAttribute('data-sid'); });
+  b.ses.sort(function(a,c){ return order.indexOf(a.id)-order.indexOf(c.id); }); render();
+});
+
+// ---- eventos ----
+function mover(arr,i,d){ var j=i+d; if(j<0||j>=arr.length) return; var x=arr.splice(i,1)[0]; arr.splice(j,0,x); }
+function sesDe(el){ var box=el.closest('.ses'), bl=el.closest('.blq'); var b=bloque(bl.getAttribute('data-bt')); var id=+box.getAttribute('data-sid'); return { b:b, s:b.ses.filter(function(x){ return x.id===id; })[0], i:b.ses.map(function(x){return x.id;}).indexOf(id) }; }
+$('n-menos').onclick=function(){ if(S.n>1){ S.n--; render(); } };
+$('n-mas').onclick=function(){ if(S.n<10){ S.n++; render(); } else toast('Para más de 10 personas, escríbenos y lo cotizamos'); };
+$('mod-g').onclick=function(e){ var m=e.target.getAttribute&&e.target.getAttribute('data-m'); if(m){ S.mod=m; render(); } };
+$('cierre-g').onclick=function(e){ var m=e.target.getAttribute&&e.target.getAttribute('data-c'); if(m){ S.cierre=m; render(); } };
+$('cierre-f').oninput=function(){ S.cierreF=this.value; guardar(); }; $('cierre-n').oninput=function(){ S.cierreN=this.value; guardar(); }; $('notas').oninput=function(){ S.notas=this.value; guardar(); };
+$('atajos').onclick=function(e){ var id=e.target.getAttribute&&e.target.getAttribute('data-add'); if(!id) return; if(id==='todos') TOP.forEach(function(t){ completar(t.id); }); else completar(id); render(); };
+$('suelta').onchange=function(){ var v=this.value.split(':'); if(v.length<3) return; if(v[1]==='c') addClase(v[0],+v[2]); else addMent(v[0]); render(); };
+$('bloques').addEventListener('click',function(e){
+  var t=e.target, bl=t.closest('.blq'); if(!bl) return; var b=bloque(bl.getAttribute('data-bt'));
+  if(t.hasAttribute('data-bdel')){ if(confirm('¿Quitar este tópico y sus sesiones?')){ quitaBloque(b.t); render(); } }
+  else if(t.hasAttribute('data-bmove')){ mover(S.bl,S.bl.indexOf(b),+t.getAttribute('data-bmove')); render(); }
+  else if(t.hasAttribute('data-addm')){ addMent(b.t); render(); }
+  else if(t.hasAttribute('data-compl')){ completar(b.t); render(); }
+  else if(t.hasAttribute('data-semgo')){ var inp=bl.querySelector('[data-sem]'); if(!inp.value){ toast('Elige primero la fecha de inicio'); return; } var d=new Date(inp.value+'T12:00:00'); b.ses.forEach(function(s,i){ var x=new Date(d); x.setDate(d.getDate()+7*i); s.f=x.toISOString().slice(0,10); }); render(); toast('Fechas repartidas cada semana'); }
+  else if(t.closest('.ses')){ var o=sesDe(t);
+    if(t.hasAttribute('data-sdel')){ b.ses.splice(o.i,1); if(!b.ses.length) quitaBloque(b.t); render(); }
+    else if(t.hasAttribute('data-smove')){ mover(b.ses,o.i,+t.getAttribute('data-smove')); render(); }
+    else if(t.hasAttribute('data-smod')){ var cur=modEf(o.s); o.s.mod=(cur==='presencial')?'en línea':'presencial'; if(o.s.mod===(S.mod==='mixta'?'presencial':S.mod)&&S.mod!=='mixta') o.s.mod=''; render(); }
+    else if(t.hasAttribute('data-snota')){ var ta=t.closest('.ses').querySelector('textarea'); ta.hidden=!ta.hidden; if(!ta.hidden) ta.focus(); }
+  }
+});
+$('bloques').addEventListener('change',function(e){
+  var t=e.target, bl=t.closest('.blq'); if(!bl) return; var b=bloque(bl.getAttribute('data-bt'));
+  if(t.hasAttribute('data-addc')){ if(t.value) addClase(b.t,+t.value); render(); return; }
+  if(t.hasAttribute('data-sem')) return;
+  if(t.closest('.ses')){ var o=sesDe(t), f=t.getAttribute('data-f'); if(f==='tema'){ o.s.tema=t.value; render(); } else if(f==='f'){ o.s.f=t.value; guardar(); resumen(calc()); } }
+});
+$('bloques').addEventListener('input',function(e){
+  var t=e.target; if(!t.closest||!t.closest('.ses')) return; var o=sesDe(t), f=t.getAttribute('data-f');
+  if(f==='nota'){ o.s.nota=t.value; guardar(); } else if(f==='otro'){ o.s.otro=t.value; guardar(); } else if(f==='f'){ o.s.f=t.value; guardar(); }
+});
+$('b-wa').onclick=function(){ if(!S.bl.length){ toast('Agrega al menos una sesión'); return; } window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(textoPlan()),'_blank','noopener'); };
+$('b-copy').onclick=function(){ var t=textoPlan(); if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(function(){ toast('Resumen copiado'); },function(){ prompt('Copia tu resumen:',t); }); } else prompt('Copia tu resumen:',t); };
+$('b-print').onclick=function(){ window.print(); };
+$('b-reset').onclick=function(){ if(confirm('¿Borrar todo y empezar de nuevo?')){ S={ n:1, mod:'presencial', bl:[], cierre:'expo', cierreF:'', cierreN:'', notas:'' }; render(); } };
+
+cargar(); render();
+window.__PLAN = { S:function(){ return S; }, calc:calc, tiers:TIERS, set:function(x){ S=x; render(); } };
+
+fetch('content.json?_='+Date.now()).then(function(r){ return r.json(); }).then(function(c){
+  var R=window.TratakRender; R.applyTheme(c.theme,document.documentElement.style);
+  $('site-top').innerHTML=R.renderNav(c.theme); $('site-floating').innerHTML=R.renderFloatingButtons(c.contacto);
+  document.body.classList.add('con-nav'); R.bindGlobalInteractions(c.theme); if(window.Shishi) Shishi.montar(c);
+}).catch(function(){});
+})();
+</script>
+</body>
+</html>
