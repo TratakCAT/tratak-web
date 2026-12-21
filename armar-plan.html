@@ -177,7 +177,7 @@
     </div>
     <p class="promo-st" id="promo-st"></p>
     <p class="tier" id="tier"></p>
-    <p class="suave" style="margin-top:8px">Presencial incluye materiales y herramientas (impresoras 3D y VR) durante las 6 clases de cada tópico. En línea el precio es el mismo, pero no incluye materiales. En "mixta" puedes marcar cada sesión como presencial o en línea.</p>
+    <p class="suave" style="margin-top:8px"><b>Presencial:</b> vives el taller con las manos, con materiales y herramientas (impresoras 3D y VR) incluidos en las 6 clases de cada tópico. <b>En línea:</b> mismo precio, mismo contenido y acompañamiento, desde donde estés y con tus propios materiales (te orientamos sobre cuáles). <b>Mixta:</b> eliges sesión por sesión.</p>
     <p class="suave" id="grupo-txt" style="margin-top:4px"></p>
   </section>
 
@@ -486,7 +486,7 @@ function resumen(C){
     if(C.mensual) h+='<p style="margin-top:6px"><b>'+money(C.mensual)+' al mes</b> durante '+S.pago.meses+' meses.</p>';
     if(C.ahorro+C.dpromo>0) h+='<p class="ahorro" style="margin-top:6px">Ahorras '+money(C.ahorro+C.dpromo)+' frente a pagar cada sesión a '+money(TIERS[0].sesion)+'.</p>';
     var online=0; S.bl.forEach(function(b){ b.ses.forEach(function(s){ if(modEf(s)==='en línea') online++; }); });
-    if(online) h+='<p class="suave">'+online+' sesión'+(online===1?'':'es')+' en línea: no incluyen materiales.</p>';
+    if(online) h+='<p class="suave">'+online+' sesión'+(online===1?'':'es')+' en línea: trabajas con tus propios materiales y te orientamos sobre cuáles.</p>';
   }
   $('res-body').innerHTML=h;
   var bar=document.querySelector('.barra'); if(!bar){ bar=document.createElement('div'); bar.className='barra no-print'; bar.innerHTML='<div><b id="bar-t"></b><small id="bar-s"></small></div><a class="btn" href="#resumen">Ver resumen</a>'; document.querySelector('.app').appendChild(bar); }
