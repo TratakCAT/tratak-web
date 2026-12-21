@@ -193,7 +193,7 @@
   <section class="card est" id="cierre-card" hidden>
     <h2>3 · Cierre del plan completo</h2>
     <p>Con los tres tópicos completos, cierras con:</p>
-    <div class="seg" id="cierre-g"><button type="button" data-c="expo" class="on">Exposición final</button><button type="button" data-c="finde">Fin de semana presencial</button></div>
+    <div class="seg" id="cierre-g"><button type="button" data-c="expo" class="on">Exposición final</button><button type="button" data-c="finde">Retiro natural ontológico</button></div>
     <p class="suave" id="cierre-txt" style="margin-top:8px"></p>
     <div class="fila" style="margin-top:6px"><div><span class="lbl">Fecha tentativa</span><input type="date" id="cierre-f"></div></div>
     <textarea id="cierre-n" placeholder="Notas del cierre (opcional)" style="margin-top:10px"></textarea>
@@ -368,7 +368,7 @@ function render(){
   if(S.vista==='tablero') renderTablero(C); else renderRuta(C);
   var tres=C.completos===TOP.length; $('cierre-card').hidden=!tres;
   if(tres){ Array.prototype.forEach.call($('cierre-g').children,function(b){ b.classList.toggle('on',b.getAttribute('data-c')===S.cierre); });
-    $('cierre-txt').textContent=S.cierre==='expo'?'Cada persona presenta su proyecto: es el fruto de los tres tópicos. Incluida en el plan completo.':'Alternativa para quienes cursaron en línea y quieren vivir un fin de semana en nuestro espacio. La coordinamos contigo.';
+    $('cierre-txt').textContent=S.cierre==='expo'?'Cada persona presenta su proyecto: es el fruto de los tres tópicos. Incluida en el plan completo.':'Experiencia presencial para quienes cursaron en línea y quieren vivir un retiro natural ontológico en nuestro espacio. La coordinamos contigo.';
     $('cierre-f').value=S.cierreF; $('cierre-n').value=S.cierreN; }
   renderPago(C); renderFreeze(C);
   $('notas').value=S.notas;
@@ -427,7 +427,7 @@ function renderRuta(C){
   if(S.n>1&&S.ext.length){ h+='<div class="r banner" style="--ac:'+COL_EXT+'"><div style="width:72px;height:62px;display:grid;place-items:center;font-size:30px;background:#fbefd7">👥</div><div><b>Extras por persona</b><span>'+S.ext.length+' asesoría'+(S.ext.length===1?'':'s')+'</span></div></div>';
     S.ext.slice().sort(function(a,c){ return a.p-c.p; }).forEach(function(s){ var inf=info(null,s); h+=est(inf.em,inf.col,inf.pre,inf.tit,(s.f?'📅 '+esc(fechaTxt(s.f)):'📅 sin fecha'),'x:'+s.id,false,''); }); }
   var tres=C.completos===TOP.length;
-  h+=est(tres?(S.cierre==='expo'?'🏁':'🏡'):'🌟','#3f8f57','Meta',tres?(S.cierre==='expo'?'Exposición final':'Fin de semana presencial'):'Tu siguiente paso',tres?(S.cierreF?'📅 '+esc(fechaTxt(S.cierreF)):'📅 fecha por definir'):'Suma un tópico para llegar a la expo final','',true);
+  h+=est(tres?(S.cierre==='expo'?'🏁':'🌲'):'🌟','#3f8f57','Meta',tres?(S.cierre==='expo'?'Exposición final':'Retiro natural ontológico'):'Tu siguiente paso',tres?(S.cierreF?'📅 '+esc(fechaTxt(S.cierreF)):'📅 fecha por definir'):'Suma un tópico para llegar a la expo final','',true);
   if(!S.bl.length) h='<p class="vacio r">Tu ruta aún está vacía. Cambia a "Tablero" y agrega un tópico o una sesión.</p>'+h;
   r.innerHTML='<svg id="ruta-svg"></svg>'+h; dibujaRuta();
 }
@@ -499,7 +499,7 @@ function textoPlan(){
   if(C.promo) L.push('Código promocional: '+S.promo.trim());
   S.bl.forEach(function(b){ var t=topic(b.t); L.push('','*'+t.emoji+' '+t.titulo+'*'); b.ses.forEach(function(s,i){ var tt=info(b,s); L.push((i+1)+'. '+tt.pre+' · '+tt.tit+' — '+(modEf(s)==='en línea'?'en línea':'presencial')+(s.f?' — '+fechaTxt(s.f):'')+(s.nota?' ('+s.nota+')':'')); }); });
   if(S.ext.length){ L.push('','*👥 Extras por persona*'); S.ext.slice().sort(function(a,c){ return a.p-c.p; }).forEach(function(s,i){ var tt=info(null,s); L.push((i+1)+'. '+persona(s.p)+' · '+tt.tit+' — '+(modEf(s)==='en línea'?'en línea':'presencial')+(s.f?' — '+fechaTxt(s.f):'')+(s.nota?' ('+s.nota+')':'')); }); }
-  if(C.completos===TOP.length) L.push('','Cierre: '+(S.cierre==='expo'?'Exposición final':'Fin de semana presencial')+(S.cierreF?' — '+fechaTxt(S.cierreF):'')+(S.cierreN?' ('+S.cierreN+')':''));
+  if(C.completos===TOP.length) L.push('','Cierre: '+(S.cierre==='expo'?'Exposición final':'Retiro natural ontológico')+(S.cierreF?' — '+fechaTxt(S.cierreF):'')+(S.cierreN?' ('+S.cierreN+')':''));
   L.push('','Total estimado: '+money(C.total)+(S.n>1?' ('+S.n+' personas)':''));
   if(C.dpromo) L.push('Descuento por código: −'+money(C.dpromo));
   var pg={transf:'Transferencia',tarjeta:'Tarjeta en un pago (link)',msi:S.pago.meses?S.pago.meses+' meses sin intereses ('+money(C.mensual)+' al mes)':'Meses sin intereses (por definir plazo)',paypal:'PayPal'}[S.pago.m];
