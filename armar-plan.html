@@ -486,7 +486,8 @@ function resumen(C){
   }
   $('res-body').innerHTML=h;
   var bar=document.querySelector('.barra'); if(!bar){ bar=document.createElement('div'); bar.className='barra no-print'; bar.innerHTML='<div><b id="bar-t"></b><small id="bar-s"></small></div><a class="btn" href="#resumen">Ver resumen</a>'; document.querySelector('.app').appendChild(bar); }
-  $('bar-t').textContent=money(C.total); $('bar-s').textContent=C.sesiones+' sesión'+(C.sesiones===1?'':'es')+' · '+S.n+' persona'+(S.n===1?'':'s')+(C.dpromo?' · código aplicado':'');
+  if(S.n>1){ $('bar-t').innerHTML=money(C.total/S.n)+' <span style="font-size:14px;opacity:.8;font-family:system-ui,sans-serif">por persona</span>'; $('bar-s').textContent='Total '+money(C.total)+' · '+S.n+' personas'+(C.dpromo?' · código aplicado':''); }
+  else { $('bar-t').textContent=money(C.total); $('bar-s').textContent=C.sesiones+(C.sesiones===1?' sesión':' sesiones')+(C.dpromo?' · código aplicado':''); }
   $('imp').textContent=textoPlan();
 }
 function textoPlan(){
