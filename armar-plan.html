@@ -448,7 +448,7 @@ function renderPago(C){
   if(p.m==='msi'){ $('msi-g').innerHTML=PAGO.msi.map(function(o){ var tot=base+recargo(base,PAGO.msiBase+o.t,0); return '<button type="button" data-ms="'+o.m+'" class="'+(p.meses===o.m?'on':'')+'"><b>'+o.m+' meses</b><small>'+money(tot/o.m)+' al mes</small><small>total '+money(tot)+'</small></button>'; }).join(''); }
   var t='';
   if(!base) t='Arma tu plan para ver el cálculo.';
-  else if(p.m==='transf') t='Pagas '+money(base)+' por transferencia. Te enviamos los datos al confirmar tu plan. También puedes apartar tu lugar y completar después; lo platicamos contigo.';
+  else if(p.m==='transf') t='Pagas '+money(base)+' por transferencia. Te enviamos los datos al confirmar tu plan. También puedes reservar tu lugar y completar después; lo platicamos contigo.';
   else if(p.m==='tarjeta') t='Pagas '+money(C.total)+' con tarjeta de crédito o débito en un solo pago, desde un link de pago que te mandamos. Incluye '+money(C.rec)+' de comisión de la plataforma; con transferencia pagas '+money(base)+'.';
   else if(p.m==='msi'){ t=p.meses?('Con '+p.meses+' meses sin intereses pagas '+money(C.total)+' en total ('+money(C.mensual)+' al mes). Incluye '+money(C.rec)+' de comisión de la plataforma y costo de financiamiento.'):'Elige en cuántos meses quieres pagar.'; t+=' Solo aplica con tarjetas de crédito de bancos participantes y varía según el banco; confirmamos el monto exacto antes de enviarte el link.'; }
   else if(p.m==='paypal') t='Con PayPal pagas '+money(C.total)+' (incluye '+money(C.rec)+' de comisión de la plataforma).';
@@ -458,10 +458,10 @@ function renderPago(C){
 function renderFreeze(C){
   var sec=$('congela'), ok=freezeDisponible(); sec.hidden=!ok; if(!ok) return;
   var box=$('freezer'), on=freezeOn(), hay=C.total>0;
-  $('fz-intro').textContent='Con tu código, si apartas con el '+FREEZE.dep+'% antes del '+fechaLarga(FREEZE.limite)+', tu plan se queda al precio de 2026 aunque los precios suban en enero.';
+  $('fz-intro').textContent='Con tu código, si reservas con el '+FREEZE.dep+'% antes del '+fechaLarga(FREEZE.limite)+', tu plan se queda al precio de 2026 aunque los precios suban en enero.';
   $('fz-precio').textContent=hay?money(C.total):'$—';
   $('fz-lbl').textContent=on?'Tu precio quedó en':'Tu precio hoy';
-  $('fz-sub').textContent=hay?(on?'Depósito de '+money(C.dep)+' hoy · saldo de '+money(C.saldo)+' antes de empezar':'Apartando hoy con '+money(Math.round(C.total*FREEZE.dep/100))+' lo congelas'):'Arma tu plan arriba para ver tu precio.';
+  $('fz-sub').textContent=hay?(on?'Depósito de '+money(C.dep)+' hoy · saldo de '+money(C.saldo)+' antes de empezar':'Reservando hoy con '+money(Math.round(C.total*FREEZE.dep/100))+' lo congelas'):'Arma tu plan arriba para ver tu precio.';
   $('fz-btn').textContent=on?'Descongelar':'❄️ Congelar mi precio'; $('fz-btn').disabled=!hay; $('fz-re').hidden=!on;
   if(on!==box.classList.contains('frozen')) box.classList.toggle('frozen',on);
   $('fz-det').innerHTML=on?'<b>Depósito:</b> '+money(C.dep)+' · <b>Saldo:</b> '+money(C.saldo)+'.':'';
