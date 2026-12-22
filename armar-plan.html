@@ -213,7 +213,7 @@
   </section>
 
   <section class="card est no-print" id="pago">
-    <h2>Facilidades de pago</h2>
+    <h2 id="pago-h">Facilidades de pago</h2>
     <p class="suave">Elige cómo prefieres pagar y mira al momento cuánto sería. Te mandamos el link o los datos cuando confirmemos tu plan.</p>
     <div class="pagos" id="pagos"></div>
     <div id="msi-box" hidden>
@@ -226,6 +226,7 @@
   <section class="card est no-print" id="congela" hidden>
     <h2>❄️ Congela tu precio 2026</h2>
     <p class="suave" id="fz-intro"></p>
+    <div class="pagos" id="fz-ops"></div>
     <div class="freezer" id="freezer"><span class="fz-cr" style="left:-26px;top:-26px;--r:20deg;--d:.2s"></span><span class="fz-cr" style="right:-30px;top:-20px;--r:-25deg;--d:.35s"></span><span class="fz-cr" style="left:-22px;bottom:-30px;--r:200deg;--d:.5s"></span><span class="fz-cr" style="right:-26px;bottom:-26px;--r:160deg;--d:.65s"></span><span class="fz-cr" style="left:30%;bottom:-48px;--r:185deg;--d:.8s;width:90px;height:90px"></span><span class="fz-cr" style="left:55%;top:-46px;--r:5deg;--d:.45s;width:84px;height:84px"></span><span class="fz-ic" style="left:6%;--h:34px;--d:0.30s"></span><span class="fz-ic" style="left:17%;--h:52px;--d:0.45s"></span><span class="fz-ic" style="left:29%;--h:30px;--d:0.60s"></span><span class="fz-ic" style="left:43%;--h:46px;--d:0.40s"></span><span class="fz-ic" style="left:58%;--h:28px;--d:0.70s"></span><span class="fz-ic" style="left:70%;--h:56px;--d:0.50s"></span><span class="fz-ic" style="left:82%;--h:36px;--d:0.62s"></span><span class="fz-ic" style="left:92%;--h:44px;--d:0.35s"></span><span class="fz-nv" style="--x:8%;--s:14px;--t:5.5s;--d:1.2s">❄</span><span class="fz-nv" style="--x:20%;--s:20px;--t:7.0s;--d:2.0s">❄</span><span class="fz-nv" style="--x:33%;--s:12px;--t:6.0s;--d:1.5s">❄</span><span class="fz-nv" style="--x:47%;--s:18px;--t:8.0s;--d:2.8s">❄</span><span class="fz-nv" style="--x:60%;--s:13px;--t:5.8s;--d:1.9s">❄</span><span class="fz-nv" style="--x:72%;--s:22px;--t:7.5s;--d:3.1s">❄</span><span class="fz-nv" style="--x:85%;--s:15px;--t:6.4s;--d:2.3s">❄</span><span class="fz-nv" style="--x:93%;--s:11px;--t:5.2s;--d:1.0s">❄</span><div class="fz-escarcha"></div>
       <div class="fz-lbl" id="fz-lbl">Tu precio hoy</div>
       <div class="fz-precio" id="fz-precio">$0</div>
@@ -234,6 +235,7 @@
       <div class="fz-btns"><button type="button" class="btn" id="fz-btn">❄️ Congelar mi precio</button><button type="button" class="btn ghost sm" id="fz-re" hidden>↻ Ver de nuevo</button></div>
     </div>
     <p class="fz-det" id="fz-det"></p>
+    <div id="fz-pa-box" hidden><span class="lbl">¿Cómo pagas el anticipo?</span><div class="pagos" id="fz-pa"></div><div class="msi-g" id="fz-pam" hidden></div><p class="fine" id="fz-pa-txt"></p></div>
     <p class="fine" id="fz-fine"></p>
   </section>
 
@@ -284,7 +286,12 @@ var PROMOS = [
   { h:71802624097837, nombre:'Victoria', pct:[10,15,20], congela:true }   // congela: habilita "Congela tu precio 2026"
 ];
 // ---- CONGELAR PRECIO 2026 (solo con códigos que tengan congela:true) ----
-var FREEZE = { limite:'2026-12-31', inicio:'2027-06-30', dep:50 };   // fecha límite del depósito, el plan debe iniciar antes de 'inicio', % de depósito
+var FREEZE = { limite:'2026-12-31', inicio:'2027-06-30',   // fecha límite del anticipo y fecha antes de la cual debe iniciar el plan
+  opciones:[   // el cliente elige una; tipo 'fijo' = monto por persona, 'pct' = % del total; pagos = en cuántos pagos liquida el saldo; bonus = % de descuento extra
+    { id:'fijo', emoji:'🔹', nombre:'Anticipo fijo', tipo:'fijo', monto:2000, pagos:3, nota:'El más ligero para empezar' },
+    { id:'p30',  emoji:'🔸', nombre:'Congela con 30%', tipo:'pct', pct:30, pagos:2, nota:'Saldo en 2 pagos' },
+    { id:'p50',  emoji:'⭐', nombre:'Congela con 50%', tipo:'pct', pct:50, pagos:1, bonus:5, nota:'Incluye 5% de descuento extra' }
+  ] };
 
 // ---- FACILIDADES DE PAGO ----
 // Clip (link de pago): comisión de MSI = sobretasa bancaria por plazo + IVA. La sumamos al total de quien elige MSI
@@ -302,7 +309,7 @@ function cyrb53(str,seed){ seed=seed||0; var h1=0xdeadbeef^seed,h2=0x41c6ce57^se
 
 var $ = function(id){ return document.getElementById(id); };
 var KEY = 'tk-armar-plan-v2', uid = 1;
-function nuevoEstado(){ return { n:1, mod:'presencial', bl:[], ext:[], pers:[], vista:'tablero', promo:'', pago:{ m:'transf', meses:0 }, cierre:'expo', cierreF:'', cierreN:'', notas:'', freeze:false }; }
+function nuevoEstado(){ return { n:1, mod:'presencial', bl:[], ext:[], pers:[], vista:'tablero', promo:'', pago:{ m:'transf', meses:0 }, cierre:'expo', cierreF:'', cierreN:'', notas:'', freeze:false, fzOpt:'fijo', pagoA:{ m:'transf', meses:0 } }; }
 var S = nuevoEstado(), abierto='', hojaRef=null;
 
 function money(x){ return '$' + Math.round(x).toLocaleString('es-MX'); }
@@ -347,14 +354,23 @@ function calc(){
   var comun=perPerson*S.n, extras=S.ext.length*T.sesion, subtotal=comun+extras;
   var pr=promoActiva(), pct=pr?pr.pct[ti]:0, dpromo=Math.round(subtotal*pct/100), total=subtotal-dpromo;
   var suelto=(sesiones*S.n+S.ext.length)*TIERS[0].sesion, ahorro=Math.max(0,suelto-subtotal);
-  // forma de pago
-  var rec=0, etq='', mensual=0, p=S.pago||{m:'transf'};
-  if(p.m==='msi'&&p.meses){ var o=PAGO.msi.filter(function(x){ return x.m===p.meses; })[0]; if(o){ var f=o.t*(1+PAGO.iva)/100; rec=recargo(total,PAGO.msiBase+o.t,0); etq=p.meses+' meses sin intereses'; mensual=(total+rec)/p.meses; } }
-  else if(p.m==='tarjeta'){ rec=recargo(total,PAGO.base.pct,PAGO.base.fijo); etq='Tarjeta (1 pago)'; }
-  else if(p.m==='paypal'){ rec=recargo(total,PAGO.paypal,0); etq='PayPal'; }
-  var fz=freezeOn(), dep=fz?Math.round((total+rec)*FREEZE.dep/100):0;
-  return { freeze:fz, dep:dep, saldo:fz?total+rec-dep:0, T:T, ti:ti, lines:lines, completos:completos, desc:desc, perPerson:perPerson, comun:comun, extras:extras, subtotal:subtotal, promo:pr, pct:pct, dpromo:dpromo, totalPlan:total, rec:rec, etq:etq, mensual:mensual, total:total+rec, sesiones:sesiones+S.ext.length, ahorro:ahorro };
+  // congelar + forma de pago
+  var fzo=null, dbonus=0, totalPre=total;
+  if(freezeOn()){ fzo=FREEZE.opciones.filter(function(o){ return o.id===S.fzOpt; })[0]||FREEZE.opciones[0]; if(fzo.bonus){ dbonus=Math.round(total*fzo.bonus/100); total-=dbonus; } }
+  var rec=0, etq='', mensual=0, mensualA=0, dep=0, saldo=0, depBase=0, saldoBase=0, recA=0, recS=0, etqA='', etqS='';
+  if(!fzo){ var r0=recPago(total,S.pago); rec=r0.rec; recS=rec; etq=r0.etq; etqS=etq; mensual=r0.meses?(total+rec)/r0.meses:0; }
+  else{
+    depBase=fzo.tipo==='fijo'?Math.min(total,fzo.monto*S.n):Math.round(total*fzo.pct/100); saldoBase=total-depBase;
+    var rA=recPago(depBase,S.pagoA), rS=recPago(saldoBase,S.pago); recA=rA.rec; recS=rS.rec; etqA=rA.etq; etqS=rS.etq; rec=recA+recS;
+    dep=depBase+recA; saldo=saldoBase+recS; mensualA=rA.meses?dep/rA.meses:0; mensual=rS.meses?saldo/rS.meses:0; etq=etqS;
+  }
+  return { freeze:!!fzo, fzo:fzo, dbonus:dbonus, totalPre:totalPre, dep:dep, saldo:saldo, depBase:depBase, saldoBase:saldoBase, recA:recA, recS:recS, etqA:etqA, etqS:etqS, mensualA:mensualA, T:T, ti:ti, lines:lines, completos:completos, desc:desc, perPerson:perPerson, comun:comun, extras:extras, subtotal:subtotal, promo:pr, pct:pct, dpromo:dpromo, totalPlan:total, rec:rec, etq:etq, mensual:mensual, total:total+rec, sesiones:sesiones+S.ext.length, ahorro:ahorro };
 }
+function recPago(monto,p){ p=p||{m:'transf'}; if(!monto) return {rec:0,etq:'',meses:0};
+  if(p.m==='msi'&&p.meses){ var o=PAGO.msi.filter(function(x){ return x.m===p.meses; })[0]; if(o) return {rec:recargo(monto,PAGO.msiBase+o.t,0),etq:p.meses+' meses sin intereses',meses:p.meses}; }
+  if(p.m==='tarjeta') return {rec:recargo(monto,PAGO.base.pct,PAGO.base.fijo),etq:'Tarjeta (1 pago)',meses:0};
+  if(p.m==='paypal') return {rec:recargo(monto,PAGO.paypal,0),etq:'PayPal',meses:0};
+  return {rec:0,etq:'',meses:0}; }
 function fechaTxt(f){ if(!f) return ''; var d=new Date(f+'T12:00:00'); return d.toLocaleDateString('es-MX',{weekday:'short',day:'numeric',month:'short'}); }
 function modEf(s){ return s.mod || (S.mod==='mixta'?'presencial':S.mod); }
 function info(b,s){
@@ -460,33 +476,48 @@ function dibujaRuta(){
 }
 window.addEventListener('resize',function(){ clearTimeout(dibujaRuta._t); dibujaRuta._t=setTimeout(dibujaRuta,120); });
 
+function pp(x){ return S.n>1?money(x/S.n)+' por persona (grupo '+money(x)+')':money(x); }
 function renderPago(C){
-  var base=C.totalPlan, p=S.pago||{m:'transf'};
+  var base=C.freeze?C.saldoBase:C.totalPlan, rec=C.freeze?C.recS:C.rec, p=S.pago||{m:'transf'};
+  $('pago-h').textContent=C.freeze?'Facilidades de pago · tu saldo':'Facilidades de pago';
   var ops=[['transf','🏦','Transferencia','Sin recargo'],['tarjeta','💳','Tarjeta · 1 pago','Link de pago · se suma la comisión de la plataforma'],['msi','🗓️','Meses sin intereses','Tarjeta de crédito participante'],['paypal','🅿️','PayPal','Se suma su comisión']];
   $('pagos').innerHTML=ops.map(function(o){ return '<button type="button" class="pg'+(p.m===o[0]?' on':'')+'" data-pg="'+o[0]+'"><b>'+o[1]+' '+o[2]+'</b><span>'+o[3]+'</span></button>'; }).join('');
   $('msi-box').hidden=p.m!=='msi';
   if(p.m==='msi'){ $('msi-g').innerHTML=PAGO.msi.map(function(o){ var tot=base+recargo(base,PAGO.msiBase+o.t,0); return '<button type="button" data-ms="'+o.m+'" class="'+(p.meses===o.m?'on':'')+'"><small>'+o.m+' meses</small><b style="font-size:21px;font-family:Georgia,serif;font-weight:400">'+money(tot/S.n/o.m)+'<span style="font-size:13px;font-family:system-ui,sans-serif"> al mes</span></b>'+(S.n>1?'<small>por persona · total '+money(tot/S.n)+'</small><small>grupo '+money(tot)+'</small>':'<small>total '+money(tot)+'</small>')+'</button>'; }).join(''); }
-  var t='';
+  var t='', sal=C.freeze?'el saldo':'tu plan';
   if(!base) t='Arma tu plan para ver el cálculo.';
-  else if(p.m==='transf') t='Pagas '+money(base)+' por transferencia. Te enviamos los datos al confirmar tu plan. También puedes reservar tu lugar y completar después; lo platicamos contigo.';
-  else if(p.m==='tarjeta') t='Pagas '+(S.n>1?money(C.total/S.n)+' por persona (total del grupo '+money(C.total)+')':money(C.total))+' con tarjeta de crédito o débito en un solo pago, desde un link de pago que te mandamos. Incluye '+money(C.rec)+' de comisión de la plataforma; con transferencia pagas '+money(base)+'.';
-  else if(p.m==='msi'){ t=p.meses?('Con '+p.meses+' meses sin intereses pagas '+(S.n>1?money(C.mensual/S.n)+' al mes por persona ('+money(C.total/S.n)+' por persona; total del grupo '+money(C.total)+').':money(C.total)+' en total ('+money(C.mensual)+' al mes).')+' Incluye '+money(C.rec)+' de comisión de la plataforma y costo de financiamiento.'):'Elige en cuántos meses quieres pagar.'; t+=' Solo aplica con tarjetas de crédito de bancos participantes y varía según el banco; confirmamos el monto exacto antes de enviarte el link.'; }
-  else if(p.m==='paypal') t='Con PayPal pagas '+money(C.total)+' (incluye '+money(C.rec)+' de comisión de la plataforma).';
+  else if(p.m==='transf') t='Pagas '+(C.freeze?'el saldo: ':'')+pp(base)+' por transferencia. Te enviamos los datos al confirmar tu plan.'+(C.freeze?'':' También puedes reservar tu lugar y completar después; lo platicamos contigo.');
+  else if(p.m==='tarjeta') t='Pagas '+pp(base+rec)+' con tarjeta de crédito o débito en un solo pago, desde un link de pago que te mandamos. Incluye '+money(rec)+' de comisión de la plataforma; con transferencia pagas '+pp(base)+'.';
+  else if(p.m==='msi'){ t=p.meses?('Con '+p.meses+' meses sin intereses pagas '+(S.n>1?money(C.mensual/S.n)+' al mes por persona ('+money((base+rec)/S.n)+' por persona; total del grupo '+money(base+rec)+').':money(base+rec)+' en total ('+money(C.mensual)+' al mes).')+' Incluye '+money(rec)+' de comisión de la plataforma y costo de financiamiento.'):'Elige en cuántos meses quieres pagar '+sal+'.'; t+=' Solo aplica con tarjetas de crédito de bancos participantes y varía según el banco; confirmamos el monto exacto antes de enviarte el link.'; }
+  else if(p.m==='paypal') t='Con PayPal pagas '+pp(base+rec)+' (incluye '+money(rec)+' de comisión de la plataforma).';
   $('pago-txt').textContent=t;
 }
 
+function opcionCalc(o,C){ var tot=C.totalPre-(o.bonus?Math.round(C.totalPre*o.bonus/100):0), dep=o.tipo==='fijo'?Math.min(tot,o.monto*S.n):Math.round(tot*o.pct/100), sal=tot-dep; return {tot:tot,dep:dep,sal:sal,pagoSal:sal/o.pagos}; }
 function renderFreeze(C){
   var sec=$('congela'), ok=freezeDisponible(); sec.hidden=!ok; if(!ok) return;
-  var box=$('freezer'), on=freezeOn(), hay=C.total>0;
-  $('fz-intro').textContent='Con tu código, si reservas con el '+FREEZE.dep+'% antes del '+fechaLarga(FREEZE.limite)+', tu plan se queda al precio de 2026 aunque los precios suban en enero.';
-  $('fz-precio').textContent=hay?money(C.total):'$—';
-  $('fz-lbl').textContent=on?'Tu precio quedó en':'Tu precio hoy';
-  $('fz-sub').textContent=hay?(on?'Anticipo de '+money(C.dep)+' hoy · saldo de '+money(C.saldo)+' antes de empezar':'Reservando hoy con '+money(Math.round(C.total*FREEZE.dep/100))+' lo congelas'):'Arma tu plan arriba para ver tu precio.';
+  var box=$('freezer'), on=freezeOn(), hay=C.totalPre>0, n=S.n, fzo=C.fzo||FREEZE.opciones.filter(function(o){ return o.id===S.fzOpt; })[0]||FREEZE.opciones[0];
+  $('fz-intro').textContent='Con tu código congelas el precio de 2026 aunque los precios suban en enero. Elige cómo reservar antes del '+fechaLarga(FREEZE.limite)+':';
+  $('fz-ops').innerHTML=FREEZE.opciones.map(function(o){ var c=opcionCalc(o,C); return '<button type="button" class="pg'+(fzo.id===o.id?' on':'')+'" data-fo="'+o.id+'"><b>'+o.emoji+' '+esc(o.nombre)+'</b><span style="font-size:20px;opacity:1;font-family:Georgia,serif;margin:4px 0 2px">'+(hay?money(c.dep/n)+' <small style="font-size:12px;font-family:system-ui,sans-serif">'+(n>1?'por persona':'hoy')+'</small>':'—')+'</span><span>'+(hay?'Saldo '+money(c.sal/n)+(n>1?' c/u':'')+' en '+o.pagos+' pago'+(o.pagos===1?'':'s')+(o.pagos>1?' de '+money(c.pagoSal/n):''):'Arma tu plan')+'</span>'+(o.bonus?'<span style="color:#2f7a3d;font-weight:700;opacity:1">+'+o.bonus+'% de descuento extra</span>':'<span>'+esc(o.nota)+'</span>')+'</button>'; }).join('');
+  var c=hay?opcionCalc(fzo,C):null, tp=hay?(on?C.totalPlan:c.tot):0;
+  $('fz-precio').textContent=hay?money(n>1?tp/n:tp):'$—';
+  $('fz-lbl').textContent=(on?'Tu precio quedó en':'Tu precio hoy')+(n>1?' · por persona':'');
+  $('fz-sub').innerHTML=hay?(on?'Anticipo '+money(C.depBase/n)+(n>1?' por persona':'')+' · saldo '+money(C.saldoBase/n)+(n>1?' por persona':'')+(n>1?'<br><small>Total del grupo '+money(C.totalPlan)+'</small>':''):'Reservando hoy con '+money(c.dep/n)+(n>1?' por persona':'')+' lo congelas'+(n>1?'<br><small>Total del grupo '+money(c.tot)+'</small>':'')):'Arma tu plan arriba para ver tu precio.';
   $('fz-btn').textContent=on?'Descongelar':'❄️ Congelar mi precio'; $('fz-btn').disabled=!hay; $('fz-re').hidden=!on;
   if(on!==box.classList.contains('frozen')) box.classList.toggle('frozen',on);
-  $('fz-det').innerHTML=on?'<b>Anticipo:</b> '+money(C.dep)+' · <b>Saldo:</b> '+money(C.saldo)+'.':'';
-  $('fz-fine').textContent='Condiciones: anticipo del '+FREEZE.dep+'% antes del '+fechaLarga(FREEZE.limite)+' y que el plan inicie antes del '+fechaLarga(FREEZE.inicio)+'. Lo confirmamos contigo por WhatsApp.';
+  $('fz-det').innerHTML=on?'<b>Anticipo:</b> '+money(C.depBase/n)+(n>1?' por persona':'')+' · <b>Saldo:</b> '+money(C.saldoBase/n)+(n>1?' por persona':'')+' en '+fzo.pagos+' pago'+(fzo.pagos===1?'':'s')+(fzo.pagos>1?' de '+money(C.saldoBase/n/fzo.pagos):'')+' antes de empezar.':'';
+  $('fz-pa-box').hidden=!on;
+  if(on){ var pa=S.pagoA||{m:'transf',meses:0};
+    var opsA=[['transf','🏦','Transferencia','Sin comisión: lo más ligero'],['tarjeta','💳','Tarjeta · 1 pago','Se suma la comisión'],['msi','🗓️','Meses sin intereses','Con tarjeta de crédito']];
+    $('fz-pa').innerHTML=opsA.map(function(o){ var r=recPago(C.depBase,{m:o[0],meses:0}); var v=o[0]==='tarjeta'?C.depBase+r.rec:C.depBase; return '<button type="button" class="pg'+(pa.m===o[0]?' on':'')+'" data-pa="'+o[0]+'"><b>'+o[1]+' '+o[2]+'</b><span>'+(o[0]==='msi'?o[3]:money(v/n)+(n>1?' por persona':'')+' · '+o[3])+'</span></button>'; }).join('');
+    $('fz-pam').hidden=pa.m!=='msi';
+    if(pa.m==='msi') $('fz-pam').innerHTML=PAGO.msi.map(function(o){ var tot=C.depBase+recargo(C.depBase,PAGO.msiBase+o.t,0); return '<button type="button" data-pam="'+o.m+'" class="'+(pa.meses===o.m?'on':'')+'"><small>'+o.m+' meses</small><b style="font-size:19px;font-family:Georgia,serif;font-weight:400">'+money(tot/n/o.m)+'<span style="font-size:12px;font-family:system-ui,sans-serif"> al mes</span></b><small>'+(n>1?'por persona':'anticipo')+' · total '+money(tot/n)+'</small></button>'; }).join('');
+    $('fz-pa-txt').textContent='Tu anticipo '+(pa.m==='transf'?'por transferencia no genera comisión.':pa.m==='tarjeta'?'con tarjeta incluye '+money(C.recA)+' de comisión de la plataforma.':(pa.meses?'a '+pa.meses+' meses incluye '+money(C.recA)+' de comisión y costo de financiamiento.':'a meses: elige el plazo.')); }
+  $('fz-fine').textContent='Condiciones: reserva antes del '+fechaLarga(FREEZE.limite)+', plan iniciado antes del '+fechaLarga(FREEZE.inicio)+' y saldo liquidado antes de empezar. Lo confirmamos contigo por WhatsApp.';
 }
+$('fz-ops').onclick=function(e){ var b=e.target.closest('[data-fo]'); if(b){ S.fzOpt=b.getAttribute('data-fo'); render(); } };
+$('fz-pa').onclick=function(e){ var b=e.target.closest('[data-pa]'); if(!b) return; var m=b.getAttribute('data-pa'); S.pagoA={ m:m, meses:m==='msi'?((S.pagoA&&S.pagoA.meses)||6):0 }; render(); };
+$('fz-pam').onclick=function(e){ var b=e.target.closest('[data-pam]'); if(b){ S.pagoA={ m:'msi', meses:+b.getAttribute('data-pam') }; render(); } };
 $('fz-btn').onclick=function(){ S.freeze=!S.freeze; render(); if(S.freeze) toast('❄️ ¡Precio congelado!'); };
 $('fz-re').onclick=function(){ var b=$('freezer'); b.classList.remove('frozen'); void b.offsetWidth; b.classList.add('frozen'); };
 function resumen(C){
@@ -499,11 +530,14 @@ function resumen(C){
     if(S.n>1) h+='<tr><td>Plan común × '+S.n+' personas ('+C.T.nombre.toLowerCase()+')<br><small>'+money(C.perPerson)+' por persona</small></td><td>'+money(C.comun)+'</td></tr>';
     if(S.ext.length) h+='<tr><td>👥 Extras por persona<br><small>'+S.ext.length+' mentoría'+(S.ext.length===1?'':'s')+' a '+money(C.T.sesion)+'</small></td><td>'+money(C.extras)+'</td></tr>';
     if(C.dpromo) h+='<tr><td>Código '+esc(C.promo.nombre)+' ('+C.pct+'%)</td><td class="ahorro">−'+money(C.dpromo)+'</td></tr>';
-    if(C.rec) h+='<tr><td>'+esc(C.etq)+'<br><small>costo de la forma de pago</small></td><td>'+money(C.rec)+'</td></tr>';
+    if(C.dbonus) h+='<tr><td>⭐ '+C.fzo.bonus+'% extra por reservar con '+C.fzo.pct+'%</td><td class="ahorro">−'+money(C.dbonus)+'</td></tr>';
+    if(!C.freeze&&C.rec) h+='<tr><td>'+esc(C.etq)+'<br><small>costo de la forma de pago</small></td><td>'+money(C.rec)+'</td></tr>';
+    if(C.freeze&&C.recA) h+='<tr><td>Anticipo: '+esc(C.etqA)+'<br><small>costo de la forma de pago</small></td><td>'+money(C.recA)+'</td></tr>';
+    if(C.freeze&&C.recS) h+='<tr><td>Saldo: '+esc(C.etqS)+'<br><small>costo de la forma de pago</small></td><td>'+money(C.recS)+'</td></tr>';
     h+='<tr class="tot"><td>Total estimado</td><td>'+money(C.total)+'</td></tr>';
-    if(C.freeze) h+='<tr><td>❄️ Precio 2026 congelado<br><small>anticipo de '+FREEZE.dep+'% antes del '+fechaLarga(FREEZE.limite)+'</small></td><td>'+money(C.dep)+'</td></tr><tr><td>Saldo antes de empezar<br><small>el plan inicia antes del '+fechaLarga(FREEZE.inicio)+'</small></td><td>'+money(C.saldo)+'</td></tr>';
+    if(C.freeze) h+='<tr><td>❄️ Precio 2026 congelado · '+esc(C.fzo.nombre)+'<br><small>Anticipo hoy'+(S.n>1?' ('+money(C.dep/S.n)+' por persona)':'')+' · antes del '+fechaLarga(FREEZE.limite)+'</small></td><td>'+money(C.dep)+'</td></tr><tr><td>Saldo en '+C.fzo.pagos+' pago'+(C.fzo.pagos===1?'':'s')+' antes de empezar<br><small>'+(S.n>1?money(C.saldo/S.n)+' por persona · ':'')+'el plan inicia antes del '+fechaLarga(FREEZE.inicio)+'</small></td><td>'+money(C.saldo)+'</td></tr>';
     h+='</table>';
-    if(C.mensual) h+='<p style="margin-top:6px"><b>'+money(C.mensual/S.n)+' al mes'+(S.n>1?' por persona':'')+'</b> durante '+S.pago.meses+' meses.</p>';
+    if(C.mensual) h+='<p style="margin-top:6px"><b>'+money(C.mensual/S.n)+' al mes'+(S.n>1?' por persona':'')+'</b> durante '+S.pago.meses+' meses'+(C.freeze?' (saldo)':'')+'.</p>';
     if(C.ahorro+C.dpromo>0) h+='<p class="ahorro" style="margin-top:6px">Ahorras '+money(C.ahorro+C.dpromo)+' frente a pagar cada sesión a '+money(TIERS[0].sesion)+'.</p>';
     var online=0; S.bl.forEach(function(b){ b.ses.forEach(function(s){ if(modEf(s)==='en línea') online++; }); });
     if(online) h+='<p class="suave">'+online+' sesión'+(online===1?'':'es')+' en línea: trabajas con tus propios materiales y te orientamos sobre cuáles.</p>';
@@ -523,8 +557,9 @@ function textoPlan(){
   L.push('','Total estimado: '+money(C.total)+(S.n>1?' ('+S.n+' personas)':''));
   if(C.dpromo) L.push('Descuento por código: −'+money(C.dpromo));
   var pg={transf:'Transferencia',tarjeta:'Tarjeta en un pago (link)',msi:S.pago.meses?S.pago.meses+' meses sin intereses ('+money(C.mensual)+' al mes)':'Meses sin intereses (por definir plazo)',paypal:'PayPal'}[S.pago.m];
-  L.push('Forma de pago: '+pg);
-  if(C.freeze) L.push('❄️ Quiero congelar el precio 2026: anticipo de '+money(C.dep)+' ('+FREEZE.dep+'%) y saldo de '+money(C.saldo)+'.');
+  L.push((C.freeze?'Forma de pago del saldo: ':'Forma de pago: ')+pg);
+  if(C.freeze){ var pa=S.pagoA||{m:'transf'}, pt=pa.m==='transf'?'transferencia':pa.m==='tarjeta'?'tarjeta en un pago':('tarjeta a '+(pa.meses||'?')+' meses sin intereses');
+    L.push('❄️ Quiero congelar el precio 2026 ('+C.fzo.nombre+'): anticipo de '+money(C.dep)+(S.n>1?' ('+money(C.dep/S.n)+' por persona)':'')+' por '+pt+' y saldo de '+money(C.saldo)+(S.n>1?' ('+money(C.saldo/S.n)+' por persona)':'')+' en '+C.fzo.pagos+' pago'+(C.fzo.pagos===1?'':'s')+'.'); }
   if(S.notas) L.push('','Notas: '+S.notas);
   return L.join('\n');
 }
