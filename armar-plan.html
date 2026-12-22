@@ -267,7 +267,8 @@ var DESC_EXTRA = 1000; // descuento por persona por cada tópico completo adicio
 // h = cyrb53(código en minúsculas). pct = % de descuento por tramo [individual, 2 a 4, 5 a 10].
 // Es un filtro para que el código no se lea a simple vista (no es seguridad): se confirma al responder.
 var PROMOS = [
-  { h:5435224291368840, nombre:'Mateo', pct:[10,15,20], congela:true }   // congela: habilita "Congela tu precio 2026"
+  { h:5435224291368840, nombre:'Mateo', pct:[10,15,20], congela:true },
+  { h:71802624097837, nombre:'Victoria', pct:[10,15,20], congela:true }   // congela: habilita "Congela tu precio 2026"
 ];
 // ---- CONGELAR PRECIO 2026 (solo con códigos que tengan congela:true) ----
 var FREEZE = { limite:'2026-12-31', inicio:'2027-06-30', dep:50 };   // fecha límite del depósito, el plan debe iniciar antes de 'inicio', % de depósito
