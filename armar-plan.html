@@ -288,8 +288,7 @@ var PROMOS = [
 // ---- CONGELAR PRECIO 2026 (solo con códigos que tengan congela:true) ----
 var FREEZE = { limite:'2026-12-31', inicio:'2027-06-30',   // fecha límite del anticipo y fecha antes de la cual debe iniciar el plan
   opciones:[   // el cliente elige una; tipo 'fijo' = monto por persona, 'pct' = % del total; pagos = en cuántos pagos liquida el saldo; bonus = % de descuento extra
-    { id:'fijo', emoji:'🔹', nombre:'Anticipo fijo', tipo:'fijo', monto:2000, pagos:3, nota:'El más ligero para empezar' },
-    { id:'p30',  emoji:'🔸', nombre:'Congela con 30%', tipo:'pct', pct:30, pagos:2, nota:'Saldo en 2 pagos' },
+    { id:'p30',  emoji:'🔸', nombre:'Congela con 30%', tipo:'pct', pct:30, pagos:2, nota:'La entrada más accesible' },
     { id:'p50',  emoji:'⭐', nombre:'Congela con 50%', tipo:'pct', pct:50, pagos:1, bonus:5, nota:'Incluye 5% de descuento extra' }
   ] };
 
@@ -309,7 +308,7 @@ function cyrb53(str,seed){ seed=seed||0; var h1=0xdeadbeef^seed,h2=0x41c6ce57^se
 
 var $ = function(id){ return document.getElementById(id); };
 var KEY = 'tk-armar-plan-v2', uid = 1;
-function nuevoEstado(){ return { n:1, mod:'presencial', bl:[], ext:[], pers:[], vista:'tablero', promo:'', pago:{ m:'transf', meses:0 }, cierre:'expo', cierreF:'', cierreN:'', notas:'', freeze:false, fzOpt:'fijo', pagoA:{ m:'transf', meses:0 } }; }
+function nuevoEstado(){ return { n:1, mod:'presencial', bl:[], ext:[], pers:[], vista:'tablero', promo:'', pago:{ m:'transf', meses:0 }, cierre:'expo', cierreF:'', cierreN:'', notas:'', freeze:false, fzOpt:'p30', pagoA:{ m:'transf', meses:0 } }; }
 var S = nuevoEstado(), abierto='', hojaRef=null;
 
 function money(x){ return '$' + Math.round(x).toLocaleString('es-MX'); }
