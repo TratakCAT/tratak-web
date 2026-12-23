@@ -53,6 +53,8 @@
   .ex ul{ margin:10px 0; padding-left:18px; font-size:14.5px; line-height:1.5; } .ex li{ margin-bottom:3px; } .ex .btn{ margin-top:auto; text-align:center; background:var(--ac); }
   .ex .cinta{ position:absolute; top:-11px; right:14px; background:var(--ac); color:#fff; font-size:11.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; padding:4px 10px; border-radius:999px; }
 
+  .mapa{ margin-top:12px; } .mapa iframe{ width:100%; height:300px; border:0; border-radius:18px; display:block; }
+  .mapa-card{ display:flex; gap:14px; align-items:center; flex-wrap:wrap; background:linear-gradient(135deg,#e7f8e2,#dcecff); border-radius:18px; padding:16px; } .mapa-card .pin{ font-size:38px; line-height:1; } .mapa-card div{ flex:1 1 200px; } .mapa-card b{ display:block; font-family:Georgia,serif; font-weight:400; font-size:19px; } .mapa-card span{ font-size:14px; opacity:.8; }
   .tecnicas{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin-top:10px; }
   .tc{ background:#f1ecfa; border-radius:16px; padding:12px; } .tc b{ display:block; font-size:15px; } .tc span{ font-size:13px; opacity:.75; line-height:1.35; display:block; margin-top:3px; } .tc i{ font-style:normal; font-size:26px; display:block; margin-bottom:4px; }
 
@@ -88,7 +90,7 @@
   </header>
 
   <nav class="anclas" aria-label="Secciones">
-    <a href="#experiencias">Experiencias</a><a href="#tecnicas">Técnicas</a><a href="#lugar">El lugar</a><a href="#reservar">Reservar</a><a href="#faq">Preguntas</a>
+    <a href="#experiencias">Experiencias</a><a href="#tecnicas">Técnicas</a><a href="#lugar">El lugar y mapa</a><a href="#reservar">Reservar</a><a href="#faq">Preguntas</a>
   </nav>
 
   <section class="card" id="experiencias">
@@ -117,7 +119,8 @@
     <h2>El Capricho, junto a Los Guayabos</h2>
     <p>Un espacio abierto de bosque y campo, al lado de una comunidad ecológica. Aquí la tecnología se encuentra con la tierra: caminos de piedra, sombra de árboles, un deshidratador solar y mucho espacio para respirar.</p>
     <div class="galeria" id="galeria"></div>
-    <p class="fine" style="margin-top:8px">Te enviamos la ubicación exacta y cómo llegar al confirmar tu reserva.</p>
+    <div class="mapa" id="mapa"></div>
+    <p class="fine" style="margin-top:8px">Te enviamos indicaciones y qué esperar del camino al confirmar tu reserva.</p>
   </section>
 
   <section class="card">
@@ -215,6 +218,10 @@ function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&a
 $('escalera').innerHTML=EXP.map(function(e){ return '<article class="ex" style="--ac:'+e.color+'">'+(e.cinta?'<span class="cinta">'+e.cinta+'</span>':'')+'<div class="ico">'+e.emoji+'</div><h3>'+esc(e.nombre)+'</h3><div class="dur">'+esc(e.dur)+'</div><div class="precio">'+(e.id==='micro'?'<small>desde </small>':'')+money(e.precio)+' <small>por persona</small></div><ul>'+e.lista.map(function(l){ return '<li>'+esc(l)+'</li>'; }).join('')+'</ul><a class="btn" href="#reservar" data-exp="'+e.id+'">Reservar →</a></article>'; }).join('');
 $('tecnicas-g').innerHTML=TEC.map(function(t){ return '<div class="tc"><i>'+t[0]+'</i><b>'+esc(t[1])+'</b><span>'+esc(t[2])+'</span></div>'; }).join('');
 $('galeria').innerHTML=GAL.map(function(g){ return '<figure class="gt">'+(g.t==='v'?'<video muted loop playsinline preload="none" poster="'+g.s+'.jpg" data-auto><source src="'+g.s+'.mp4" type="video/mp4"></video>':'<img src="'+g.s+'" alt="'+esc(g.c)+'" loading="lazy">')+'<figcaption>'+esc(g.c)+'</figcaption></figure>'; }).join('');
+
+// mapa: pega aquí el src del iframe de Google Maps (Compartir > Insertar un mapa) para ver el mapa incrustado
+var MAPA_EMBED='', MAPA_LINK='https://maps.app.goo.gl/y8Umvj2vc6DFHThW7';
+$('mapa').innerHTML=(MAPA_EMBED?'<iframe src="'+MAPA_EMBED+'" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa: entrada a Los Guayabos"></iframe><div class="btns"><a class="btn sm ghost" href="'+MAPA_LINK+'" target="_blank" rel="noopener">Abrir en Google Maps ↗</a></div>':'<div class="mapa-card"><div class="pin">📍</div><div><b>Entrada a Los Guayabos</b><span>Abre la ubicación y te lleva con tu app de mapas.</span></div><a class="btn" href="'+MAPA_LINK+'" target="_blank" rel="noopener">Cómo llegar →</a></div>');
 
 // videos: solo se reproducen cuando se ven
 var reducir=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
