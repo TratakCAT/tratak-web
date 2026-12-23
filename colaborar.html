@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/icon_32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/icons/icon_16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/icons/icon_180.png">
+<link rel="manifest" href="/manifest.json">
+<link rel="stylesheet" href="styles.css?v=42">
+<link rel="stylesheet" href="assets/shishi.css?v=39">
+<meta name="apple-mobile-web-app-title" content="TRATAK CAT">
+<meta name="theme-color" content="#2a1b55">
+<title>Colaborar · Alianzas, becas y fondos · TRATAK CAT</title>
+<meta name="description" content="Formas de colaborar con TRATAK CAT: becas patrocinadas, proyectos piloto de bioconstrucción con biomateriales, fondos con y sin proyecto, y apoyo mensual para personas.">
+<link rel="canonical" href="https://tratakcat.com/colaborar.html">
+<style>
+  /* Página "Colaborar" — borrador de montos y proyectos: sujeto a validación de Gibrán */
+  :root{ --ink:#1f1830; --mor:#5b3aa8; --amb:#b8602f; --ver:#2f7a47; --card:rgba(255,255,255,.94); --sub:#f1ecfa; --linea:rgba(31,24,48,.18); }
+  body.modo-noche{ --ink:#f3ecff; --card:rgba(31,23,48,.94); --sub:#2a2040; --linea:rgba(243,236,255,.22); --mor:#c9a6ff; --amb:#ffb27a; --ver:#8fe3a2; }
+  *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body{ min-height:100vh; background:linear-gradient(160deg,#c9a6ee 0%,#a9d2f0 50%,#bdeeb2 100%) fixed !important; }
+  body.modo-noche{ background:linear-gradient(160deg,#150f1f 0%,#1a1630 55%,#122019 100%) fixed !important; }
+  .app{ max-width:960px; margin:0 auto; padding:18px 16px 120px; color:var(--ink); font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; }
+  .app .card{ background:var(--card); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); border-radius:26px; padding:26px 22px; box-shadow:0 12px 40px rgba(60,40,110,.16); margin-bottom:16px; scroll-margin-top:70px; color:var(--ink); }
+  .app h1,.app h2,.app h3{ font-family:Georgia,'Times New Roman',serif; font-weight:400; margin:0 0 10px; line-height:1.12; color:var(--ink); max-width:none; }
+  .app h1{ font-size:clamp(32px,8.4vw,52px); text-wrap:balance; } .app h2{ font-size:clamp(25px,6.2vw,33px); } .app h3{ font-size:21px; }
+  .app p{ margin:0 0 10px; font-size:16px; line-height:1.55; color:var(--ink); } .suave{ opacity:.82; } .fine{ font-size:13px !important; opacity:.78; line-height:1.45; }
+  .borrador{ display:inline-block; font-size:11.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#7a3b00; background:#ffe9c7; border:1px dashed #b8602f; border-radius:8px; padding:3px 8px; margin-left:6px; vertical-align:middle; }
+  body.modo-noche .borrador{ color:#ffd9a8; background:#3a2a14; }
+  .tag{ display:inline-block; font-size:11.5px; letter-spacing:.14em; text-transform:uppercase; font-weight:700; background:var(--ink); color:var(--card); border-radius:999px; padding:6px 12px; margin-bottom:12px; }
+  .btns{ display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; }
+  .btn{ display:inline-block; border:0; cursor:pointer; background:var(--mor); color:#fff !important; text-decoration:none; font:inherit; font-weight:700; font-size:15.5px; padding:13px 20px; border-radius:999px; min-height:44px; }
+  body.modo-noche .btn{ background:#c9a6ff; color:#1a1030 !important; }
+  .app .btn.ghost{ background:transparent !important; color:var(--ink) !important; border:1.5px solid var(--ink) !important; } .btn.amb{ background:#9c4a1f; } body.modo-noche .btn.amb{ background:#ffb27a; color:#2a1200 !important; } .btn.sm{ font-size:14px; padding:10px 14px; }
+  .anclas{ display:flex; gap:6px; overflow-x:auto; background:var(--card); padding:6px; border-radius:999px; margin-bottom:14px; position:sticky; top:6px; z-index:5; scrollbar-width:none; }
+  .anclas::-webkit-scrollbar{ display:none; } .anclas a{ flex:none; text-decoration:none; color:var(--ink); font-weight:700; font-size:14px; padding:11px 14px; border-radius:999px; } .anclas a:hover{ background:var(--ink); color:var(--card); }
+
+  .hero{ position:relative; overflow:hidden; border-radius:30px; min-height:470px; display:flex; align-items:flex-end; margin-bottom:16px; color:#fff; box-shadow:0 16px 46px rgba(30,20,70,.35); background:#241545; }
+  .hero img.fondo{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.5; }
+  .hero::after{ content:''; position:absolute; inset:0; background:linear-gradient(180deg,rgba(25,12,60,.25) 0%,rgba(25,12,60,.9) 82%); }
+  .hero-in{ position:relative; z-index:2; padding:28px 22px 26px; max-width:620px; }
+  .app .hero h1,.app .hero p{ color:#fff; } .app .hero h1 em{ color:#ffd58a; } .hero .tag{ background:rgba(255,255,255,.94); color:#1f1830; } .hero p{ text-shadow:0 1px 8px rgba(0,0,0,.4); }
+  .hero .btn{ background:#fff; color:#1f1830 !important; } .app .hero .btn.ghost{ background:transparent !important; color:#fff !important; border-color:#fff !important; }
+
+  .cifras{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin-top:14px; }
+  .cifra{ background:var(--sub); border-radius:20px; padding:16px 14px; text-align:center; } .cifra b{ display:block; font-family:Georgia,serif; font-weight:400; font-size:clamp(34px,9vw,46px); line-height:1; color:var(--mor); } .cifra span{ display:block; font-size:13.5px; margin-top:6px; opacity:.85; }
+
+  .grid{ display:grid; gap:14px; margin-top:12px; } @media (min-width:760px){ .g3{ grid-template-columns:repeat(3,1fr); } .g2{ grid-template-columns:repeat(2,1fr); } .g4{ grid-template-columns:repeat(4,1fr); } }
+  .tier,.fondo-c,.pil{ position:relative; border:2px solid var(--ac,var(--mor)); border-radius:22px; padding:20px 18px; background:var(--card); display:flex; flex-direction:column; }
+  .tier .ico,.fondo-c .ico{ font-size:32px; line-height:1; } .tier h3,.fondo-c h3,.pil h3{ margin:6px 0 2px; } .tier .sub{ font-size:13px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; opacity:.7; }
+  .tier .precio,.fondo-c .precio{ font-family:Georgia,serif; font-size:32px; margin:8px 0 0; color:var(--ac,var(--mor)); } .precio small{ display:block; font-family:system-ui,sans-serif; font-size:13px; opacity:.8; color:var(--ink); }
+  .tier ul,.fondo-c ul,.pil ul{ margin:10px 0; padding-left:18px; font-size:14.5px; line-height:1.5; } li{ margin-bottom:3px; }
+  .tier .btn,.fondo-c .btn{ margin-top:auto; text-align:center; background:var(--ac,var(--mor)); } body.modo-noche .tier .btn,body.modo-noche .fondo-c .btn{ color:#14091f !important; }
+  .cinta{ position:absolute; top:-12px; right:14px; background:var(--ac,var(--mor)); color:#fff; font-size:11.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; padding:4px 10px; border-radius:999px; } body.modo-noche .cinta{ color:#14091f; }
+
+  .calc label.lbl{ font-size:12px; letter-spacing:.1em; text-transform:uppercase; font-weight:700; opacity:.8; display:block; margin:12px 0 6px; }
+  .calc select,.calc input[type=text],.calc input[type=number],.calc textarea{ font:inherit; font-size:16px; color:var(--ink); background:var(--card); border:1.5px solid var(--linea); border-radius:12px; padding:11px; width:100%; }
+  .calc textarea{ min-height:90px; resize:vertical; }
+  .step{ display:inline-flex; align-items:center; background:var(--sub); border-radius:999px; } .step button{ width:46px; height:46px; border:0; background:transparent; font-size:22px; cursor:pointer; color:var(--ink); border-radius:50%; } .step output{ min-width:36px; text-align:center; font-weight:700; font-size:18px; }
+  .total{ background:var(--ink); color:var(--card); border-radius:20px; padding:18px; margin-top:14px; } .total b{ font-family:Georgia,serif; font-weight:400; font-size:clamp(32px,8vw,42px); line-height:1.05; } .total small{ display:block; opacity:.85; margin-top:4px; font-size:13.5px; }
+
+  .barras{ display:grid; gap:12px; margin-top:12px; } .barra{ } .barra .fila{ display:flex; justify-content:space-between; gap:10px; font-size:14.5px; font-weight:700; margin-bottom:5px; }
+  .barra .riel{ height:16px; border-radius:99px; background:var(--sub); overflow:hidden; } .barra .riel i{ display:block; height:100%; width:0; border-radius:99px; background:linear-gradient(90deg,var(--mor),var(--amb)); transition:width 1.4s cubic-bezier(.2,.8,.2,1); } .barras.on .riel i{ width:var(--w); }
+
+  .ruta{ list-style:none; padding:0; margin:10px 0 0; counter-reset:p; display:grid; gap:12px; } @media (min-width:760px){ .ruta{ grid-template-columns:repeat(4,1fr); } }
+  .ruta li{ counter-increment:p; background:var(--sub); border-radius:20px; padding:16px; position:relative; } .ruta li::before{ content:counter(p); position:absolute; top:-12px; left:14px; width:32px; height:32px; border-radius:50%; background:var(--mor); color:#fff; font-weight:700; display:grid; place-items:center; } body.modo-noche .ruta li::before{ color:#14091f; }
+  .ruta b{ display:block; font-family:Georgia,serif; font-weight:400; font-size:19px; margin:6px 0 4px; }
+  .chips{ display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; } .chips span{ background:var(--sub); border-radius:999px; padding:9px 14px; font-size:14.5px; }
+  .puente{ border:2px dashed var(--mor); }
+  details.faq{ border-top:1px solid var(--linea); padding:10px 0; } details.faq summary{ cursor:pointer; font-weight:700; min-height:32px; }
+  body.modo-noche .tier,body.modo-noche .fondo-c{ --ac:#c9a6ff !important; }
+  .app .calc h3,.app .puente h2,.app .card h3{ color:var(--ink) !important; opacity:1; }
+  .maullido{ text-align:center; opacity:.8; font-size:14px !important; }
+  a:not(.btn){ color:var(--mor); }
+
+  /* Kit imprimible: al imprimir solo se ve el kit */
+  .kit-print-only{ display:none; }
+  @media print{
+    body.kit-print .app > *:not(#kit), body.kit-print #site-top, body.kit-print #site-floating, body.kit-print .anclas{ display:none !important; }
+    body.kit-print{ background:#fff !important; } body.kit-print #kit{ box-shadow:none; background:#fff; color:#000; } body.kit-print #kit *{ color:#000 !important; } body.kit-print .kit-print-only{ display:block; } body.kit-print .no-print{ display:none !important; }
+  }
+  @media (prefers-reduced-motion:reduce){ .barra .riel i{ transition:none; } }
+</style>
+</head>
+<body>
+<div id="site-top"></div>
+<div id="site-floating"></div>
+<div class="app">
+
+  <header class="hero" id="inicio">
+    <img class="fondo" src="images/exp/muro.jpg" alt="" loading="eager">
+    <div class="hero-in">
+      <span class="tag">Alianzas · Becas · Fondos</span>
+      <h1>Construyamos juntos con <em>materia local</em> y manos que aprenden.</h1>
+      <p>TRATAK CAT forma a personas en biomateriales, impresión 3D LDM y bioconstrucción. Aquí están todas las maneras de colaborar: financiar becas, impulsar un proyecto piloto, abrir un fondo o apoyar cada mes.</p>
+      <div class="btns"><a class="btn" href="#contacto">Hablemos de una alianza →</a><a class="btn ghost" href="#becas">Ver becas</a></div>
+    </div>
+  </header>
+
+  <nav class="anclas" aria-label="Secciones">
+    <a href="#puente">Propuesta</a><a href="#becas">Becas</a><a href="#fondos">Fondos</a><a href="#pilotos">Pilotos</a><a href="#personas">Personas</a><a href="#transparencia">Transparencia</a><a href="#ruta">Ruta</a><a href="#kit">Kit</a><a href="#contacto">Contacto</a>
+  </nav>
+
+  <section class="card puente" id="puente">
+    <span class="tag">La propuesta</span>
+    <h2>Vivienda, oficio y comunidad, con materiales que ya existen en el lugar.</h2>
+    <p>Organizaciones como <a href="https://mexico.techo.org/" target="_blank" rel="noopener">TECHO México</a> trabajan junto a familias de asentamientos populares y jóvenes voluntarios. Nosotros aportamos formación técnica y un laboratorio de materiales: convertir residuos orgánicos y tierra local en piezas, prototipos y muros, y enseñar a hacerlo.</p>
+    <div class="cifras">
+      <div class="cifra"><b class="n-cifra" data-fin="3">3</b><span>tópicos: Cultura Biomaterial, Impresión 3D LDM y Diseño en VR</span></div>
+      <div class="cifra"><b class="n-cifra" data-fin="13.5" data-dec="1">13.5</b><span>horas por tópico (6 sesiones + 3 mentorías)</span></div>
+      <div class="cifra"><b class="n-cifra" data-fin="40.5" data-dec="1">40.5</b><span>horas en el plan completo (P.E.S.)</span></div>
+      <div class="cifra"><b class="n-cifra" data-fin="15">15</b><span>% menos al patrocinar 20 becas o más</span></div>
+    </div>
+    <p class="fine" style="margin-top:12px">Cifras de nuestro plan de estudios. No incluimos cifras de impacto que aún no hemos medido: el primer informe trimestral las reportará.</p>
+  </section>
+
+  <section class="card" id="becas">
+    <span class="tag">Para empresas, institutos y fundaciones</span>
+    <h2>Patrocina becas del plan de estudios <span class="borrador">Montos en borrador</span></h2>
+    <p>Compras becas completas o parciales a un precio justo y las asignamos, con criterios acordados contigo, a personas de comunidades. Recibes informe de impacto y reconocimiento.</p>
+    <div class="grid g4">
+      <article class="tier" style="--ac:#2f7a47"><div class="ico">🌱</div><h3>Beca Semilla</h3><span class="sub">1 tópico · 13.5 h</span><p class="precio">$9,000 <small>MXN</small></p><ul><li>6 sesiones + 3 mentorías</li><li>Informe de la persona becada</li></ul><a class="btn" href="#calc">Cotizar →</a></article>
+      <article class="tier" style="--ac:#5b3aa8"><span class="cinta">Más elegida</span><div class="ico">🌳</div><h3>Beca Raíz</h3><span class="sub">P.E.S. · 3 tópicos · 40.5 h</span><p class="precio">$25,000 <small>MXN</small></p><ul><li>27 sesiones + exposición final</li><li>Seguimiento de proyecto</li></ul><a class="btn" href="#calc">Cotizar →</a></article>
+      <article class="tier" style="--ac:#9c4a1f"><div class="ico">🤝</div><h3>Cohorte 5</h3><span class="sub">5 becas Semilla</span><p class="precio">$40,500 <small>MXN · 10 % menos</small></p><ul><li>Taller de 2 h para tu equipo</li><li>Informe de cohorte</li></ul><a class="btn" href="#calc">Cotizar →</a></article>
+      <article class="tier" style="--ac:#a3338a"><span class="cinta">Alto impacto</span><div class="ico">🏗️</div><h3>Cohorte 10 / 20</h3><span class="sub">10 % y 15 % menos</span><p class="precio">desde $81,000 <small>MXN</small></p><ul><li>Residencia de 1 día en el laboratorio</li><li>Reconocimiento público y reporte</li></ul><a class="btn" href="#calc">Cotizar →</a></article>
+    </div>
+
+    <div class="calc" id="calc" style="margin-top:18px">
+      <h3>Calculadora de patrocinio</h3>
+      <label class="lbl" for="c-tipo">Tipo de beca</label>
+      <select id="c-tipo"><option value="9000">Beca Semilla · 1 tópico · $9,000</option><option value="25000">Beca Raíz · P.E.S. · $25,000</option></select>
+      <label class="lbl" id="c-lbl">Cantidad de becas</label>
+      <div class="step" role="group" aria-labelledby="c-lbl"><button type="button" id="c-menos" aria-label="Una beca menos">−</button><output id="c-n" aria-live="polite">1</output><button type="button" id="c-mas" aria-label="Una beca más">+</button></div>
+      <div class="total"><b id="c-total">$9,000</b><small id="c-det">1 beca · sin descuento</small></div>
+      <div class="btns"><a class="btn amb" id="c-wa" href="#" target="_blank" rel="noopener">Quiero patrocinar →</a></div>
+      <p class="fine" style="margin-top:10px">Descuento por volumen: 10 % desde 5 becas y 15 % desde 20. Montos de referencia sujetos a confirmación y a las fechas de cada cohorte.</p>
+    </div>
+  </section>
+
+  <section class="card" id="fondos">
+    <span class="tag">Fondos</span>
+    <h2>Cuatro formas de aportar recursos <span class="borrador">Montos en borrador</span></h2>
+    <div class="grid g2">
+      <article class="fondo-c" style="--ac:#2f7a47"><div class="ico">💧</div><h3>Donativo libre</h3><p class="precio">desde $500 <small>MXN</small></p><ul><li><b>Sirve para:</b> lo que más se necesite: materiales, becas, mantenimiento.</li><li><b>Recibes:</b> agradecimiento y resumen trimestral.</li></ul><a class="btn" href="#contacto">Aportar →</a></article>
+      <article class="fondo-c" style="--ac:#5b3aa8"><div class="ico">🏠</div><h3>Fondo con proyecto</h3><p class="precio">desde $50,000 <small>MXN</small></p><ul><li><b>Sirve para:</b> un piloto concreto (ver pilotos): materiales, mano de obra y formación.</li><li><b>Recibes:</b> plan de trabajo, avance mensual e informe final con evidencias.</li></ul><a class="btn" href="#contacto">Financiar un piloto →</a></article>
+      <article class="fondo-c" style="--ac:#9c4a1f"><div class="ico">🔬</div><h3>Fondo perdido para investigación</h3><p class="precio">desde $150,000 <small>MXN</small></p><ul><li><b>Sirve para:</b> desarrollar y probar biomateriales y mezclas para construcción con residuos locales.</li><li><b>Recibes:</b> fichas técnicas, resultados abiertos y reconocimiento en publicaciones.</li></ul><a class="btn" href="#contacto">Impulsar investigación →</a></article>
+      <article class="fondo-c" style="--ac:#a3338a"><div class="ico">🎓</div><h3>Bolsa de becas</h3><p class="precio">desde $9,000 <small>MXN</small></p><ul><li><b>Sirve para:</b> una bolsa común; con cada $9,000 se completa una beca Semilla.</li><li><b>Recibes:</b> informe de a quién y cómo se asignó.</li></ul><a class="btn" href="#contacto">Sumar a la bolsa →</a></article>
+    </div>
+    <h3 style="margin-top:22px">Otras formas de colaborar</h3>
+    <div class="chips"><span>🏗️ Proyecto aplicado conjunto</span><span>👥 Talleres para equipos</span><span>🧪 Residencia de investigación</span><span>📝 Servicio social y prácticas</span><span>🖨️ Uso del laboratorio</span><span>🌿 Co-desarrollo de materiales</span></div>
+    <p class="fine" style="margin-top:10px">Deducibilidad: hoy TRATAK no emite recibos deducibles de impuestos. Si tu organización lo requiere, lo resolvemos mediante una donataria autorizada aliada (por confirmar).</p>
+  </section>
+
+  <section class="card" id="pilotos">
+    <span class="tag">Propuesta de proyectos piloto</span>
+    <h2>Tres pilotos para empezar <span class="borrador">Propuesta</span></h2>
+    <div class="grid g3">
+      <article class="pil"><h3>🧱 Muro prototipo</h3><p class="suave">Un muro de prueba (por ejemplo, un muro de vivienda de 2 m²) con biocompósito de residuos locales y tierra, construido junto con personas de la comunidad.</p><ul><li>Duración: 8 a 10 semanas</li><li>Entregable: muro, ficha técnica y guía de réplica</li></ul></article>
+      <article class="pil"><h3>🧑‍🏭 Escuela de oficios</h3><p class="suave">Una cohorte de 10 jóvenes en Cultura Biomaterial + 1 tópico práctico, con mentorías y un proyecto final para su comunidad.</p><ul><li>Duración: 6 semanas + mentorías</li><li>Entregable: 10 egresadas y egresados y 10 proyectos</li></ul></article>
+      <article class="pil"><h3>📚 Materioteca comunitaria</h3><p class="suave">Un mapa de los residuos disponibles en la comunidad y un catálogo físico y digital de recetas de materiales que se pueden hacer ahí mismo.</p><ul><li>Duración: 6 a 8 semanas</li><li>Entregable: catálogo, muestrario y taller de cierre</li></ul></article>
+    </div>
+    <p class="fine" style="margin-top:12px">Alcances y tiempos se ajustan con la organización aliada, según la comunidad y los materiales disponibles.</p>
+  </section>
+
+  <section class="card" id="personas">
+    <span class="tag">Para personas</span>
+    <h2>Apoya cada mes, con recompensas <span class="borrador">Borrador</span></h2>
+    <div class="grid g4">
+      <article class="tier" style="--ac:#2f7a47"><div class="ico">☕</div><h3>Café</h3><p class="precio">$50 <small>MXN</small></p><ul><li>Tu nombre en el muro de aliados</li></ul></article>
+      <article class="tier" style="--ac:#5b3aa8"><div class="ico">🐱</div><h3>Semilla</h3><p class="precio">$120 <small>/mes</small></p><ul><li>Stickers de Shishi</li><li>Una carta Heyocat al mes</li></ul></article>
+      <article class="tier" style="--ac:#9c4a1f"><span class="cinta">Favorito</span><div class="ico">🌿</div><h3>Raíz</h3><p class="precio">$350 <small>/mes</small></p><ul><li>Lo anterior</li><li>Clase en vivo mensual</li><li>Voto sobre qué proyecto se financia</li></ul></article>
+      <article class="tier" style="--ac:#a3338a"><div class="ico">🌲</div><h3>Bosque</h3><p class="precio">$1,200 <small>/mes</small></p><ul><li>Kit de biomateriales</li><li>Visita al terreno</li><li>Una beca compartida a tu nombre</li></ul></article>
+    </div>
+    <div class="btns">
+      <a class="btn" data-wa="Hola, quiero apoyar a TRATAK CAT por Patreon. Avísenme cuando abra." href="#" target="_blank" rel="noopener">Patreon · enlace en camino</a>
+      <a class="btn ghost" data-wa="Hola, quiero invitar un café a TRATAK CAT por Buy Me a Coffee. Avísenme cuando abra." href="#" target="_blank" rel="noopener">Buy Me a Coffee · enlace en camino</a>
+      <a class="btn ghost" data-wa="Hola, quiero regalar una beca Semilla ($9,000). ¿Cómo lo hacemos?" href="#" target="_blank" rel="noopener">Regala una beca</a>
+    </div>
+    <p class="fine" style="margin-top:10px">También aceptamos donación única o mensual por transferencia, link de pago con tarjeta o PayPal. Escríbenos y te pasamos los datos.</p>
+  </section>
+
+  <section class="card" id="transparencia">
+    <span class="tag">Transparencia</span>
+    <h2>A dónde va cada peso <span class="borrador">Reparto propuesto</span></h2>
+    <div class="barras" id="barras">
+      <div class="barra"><div class="fila"><span>🎓 Becas y formación</span><span>55 %</span></div><div class="riel"><i style="--w:55%"></i></div></div>
+      <div class="barra"><div class="fila"><span>🧪 Materiales y laboratorio</span><span>20 %</span></div><div class="riel"><i style="--w:20%"></i></div></div>
+      <div class="barra"><div class="fila"><span>🏠 Proyecto comunitario</span><span>15 %</span></div><div class="riel"><i style="--w:15%"></i></div></div>
+      <div class="barra"><div class="fila"><span>📋 Operación e informes</span><span>7 %</span></div><div class="riel"><i style="--w:7%"></i></div></div>
+      <div class="barra"><div class="fila"><span>🛟 Reserva de contingencia</span><span>3 %</span></div><div class="riel"><i style="--w:3%"></i></div></div>
+    </div>
+    <p style="margin-top:14px">Reportamos cada trimestre: personas becadas, horas de formación, materiales usados, fotos y evidencias, y cuentas claras del fondo.</p>
+  </section>
+
+  <section class="card" id="ruta">
+    <span class="tag">Ruta de colaboración</span>
+    <h2>Cuatro pasos, sin burocracia innecesaria</h2>
+    <ol class="ruta">
+      <li><b>Conversación</b><span class="suave">Entendemos qué busca tu organización y qué comunidad acompaña.</span></li>
+      <li><b>Convenio</b><span class="suave">Firmamos alcance, montos, tiempos y criterios de selección.</span></li>
+      <li><b>Ejecución</b><span class="suave">Formación, piloto o fondo en marcha, con avances mensuales.</span></li>
+      <li><b>Informe</b><span class="suave">Reporte trimestral con cifras, evidencias y aprendizajes.</span></li>
+    </ol>
+  </section>
+
+  <section class="card" id="kit">
+    <span class="tag">Kit para aliados</span>
+    <h2>Resumen de una página</h2>
+    <p>Descárgalo o imprímelo para compartirlo dentro de tu organización (se guarda como PDF desde la ventana de impresión).</p>
+    <div class="kit-print-only">
+      <h2>TRATAK CAT · Resumen para aliados</h2>
+      <p>Formación en biomateriales, impresión 3D LDM y bioconstrucción con materia local. Plan de estudios por tópicos (13.5 h) o completo (40.5 h).</p>
+      <p><b>Becas:</b> Semilla $9,000 · Raíz $25,000 · Cohorte 5 $40,500 · Cohorte 10 desde $81,000 · Cohorte 20 con 15 % menos (montos de referencia, MXN).</p>
+      <p><b>Fondos:</b> libre desde $500 · con proyecto desde $50,000 · investigación desde $150,000 · bolsa de becas desde $9,000.</p>
+      <p><b>Pilotos propuestos:</b> muro prototipo, escuela de oficios, materioteca comunitaria.</p>
+      <p><b>Reporte:</b> trimestral, con cifras y evidencias. <b>Contacto:</b> WhatsApp +52 33 3248 0289 · tratakcat.com/colaborar</p>
+    </div>
+    <div class="btns no-print"><button type="button" class="btn" id="imprimir">Imprimir o guardar PDF →</button></div>
+  </section>
+
+  <section class="card calc" id="contacto">
+    <span class="tag">Contacto</span>
+    <h2>Cuéntanos de tu organización</h2>
+    <form id="f-col" novalidate>
+      <label class="lbl" for="f-nombre">Nombre</label><input type="text" id="f-nombre" autocomplete="name">
+      <label class="lbl" for="f-org">Organización</label><input type="text" id="f-org" autocomplete="organization">
+      <label class="lbl" for="f-tipo">¿Cómo te gustaría colaborar?</label>
+      <select id="f-tipo"><option>Patrocinar becas</option><option>Proyecto piloto conjunto</option><option>Fondo con proyecto</option><option>Fondo para investigación</option><option>Talleres para mi equipo</option><option>Servicio social o prácticas</option><option>Otra idea</option></select>
+      <label class="lbl" for="f-msg">Mensaje</label><textarea id="f-msg"></textarea>
+      <div class="btns"><button type="submit" class="btn amb">Enviar por WhatsApp →</button></div>
+    </form>
+    <p class="maullido">Te leemos a un maullido. 🐾</p>
+  </section>
+</div>
+<script src="assets/site.js?v=56"></script>
+<script src="assets/shishi.js?v=38"></script>
+<script>
+(function(){
+var WA='523332480289', $=function(s){return document.querySelector(s);};
+function wa(t){ return 'https://wa.me/'+WA+'?text='+encodeURIComponent(t); }
+function pesos(n){ return '$'+Math.round(n).toLocaleString('es-MX'); }
+// calculadora de patrocinio
+var n=1, tipo=$('#c-tipo'), out=$('#c-n');
+function calc(){ var p=+tipo.value, d=n>=20?.15:(n>=5?.10:0), sub=p*n, tot=sub*(1-d);
+  out.textContent=n; $('#c-total').textContent=pesos(tot);
+  $('#c-det').textContent=n+(n===1?' beca':' becas')+' · '+(d?('descuento del '+(d*100)+' % (ahorras '+pesos(sub-tot)+')'):'sin descuento');
+  $('#c-wa').href=wa('Hola, quiero patrocinar '+n+(n===1?' beca ':' becas ')+(p===9000?'Semilla (1 tópico)':'Raíz (P.E.S.)')+'. Total de referencia: '+pesos(tot)+' MXN. ¿Me comparten fechas y siguientes pasos?'); }
+$('#c-menos').onclick=function(){ n=Math.max(1,n-1); calc(); }; $('#c-mas').onclick=function(){ n=Math.min(100,n+1); calc(); }; tipo.onchange=calc; calc();
+// botones con mensaje de WhatsApp
+document.querySelectorAll('[data-wa]').forEach(function(a){ a.href=wa(a.getAttribute('data-wa')); });
+// formulario → WhatsApp
+$('#f-col').addEventListener('submit',function(e){ e.preventDefault(); var t='Hola, soy '+($('#f-nombre').value||'(sin nombre)')+' de '+($('#f-org').value||'(sin organización)')+'. Me interesa: '+$('#f-tipo').value+'. '+$('#f-msg').value; window.open(wa(t),'_blank','noopener'); });
+// barras animadas al entrar en pantalla
+var b=$('#barras'); if('IntersectionObserver' in window){ new IntersectionObserver(function(es,o){ if(es[0].isIntersecting){ b.classList.add('on'); o.disconnect(); } },{threshold:.3}).observe(b); } else b.classList.add('on');
+// kit imprimible
+$('#imprimir').onclick=function(){ document.body.classList.add('kit-print'); setTimeout(function(){ window.print(); document.body.classList.remove('kit-print'); },60); };
+// pieza LDM en el héroe
+var s=document.createElement('script'); s.src='assets/fx-ldm.js?v=3'; s.onload=function(){ if(window.TratakLDM) window.TratakLDM.montar($('#inicio')); }; document.body.appendChild(s);
+})();
+</script>
+</body>
+</html>

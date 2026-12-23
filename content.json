@@ -74,6 +74,26 @@
       "id": "experiencias"
     },
     {
+      "id": "colaborar",
+      "type": "destacado",
+      "eyebrow": "Alianzas · becas · fondos",
+      "titulo": "Colabora: becas, proyectos piloto y fondos",
+      "texto1": "Empresas, institutos, fundaciones y personas pueden financiar becas del plan de estudios, impulsar un piloto de bioconstrucción con materiales locales o apoyar cada mes con recompensas.",
+      "texto2": "Becas desde $9,000. Apoyo mensual desde $120.",
+      "boton_texto": "Ver cómo colaborar →",
+      "boton_link": "colaborar.html",
+      "imagen_fondo": "/images/exp/muro.jpg",
+      "estilo": "fondo",
+      "layout": "fondo_completo",
+      "fondo": "imagen",
+      "color_texto": "claro",
+      "color_titulo": "#ffffff",
+      "color_acento": "#ffd58a",
+      "icono": "corazon",
+      "video_fondo": "",
+      "fuente_titulo": ""
+    },
+    {
       "items": [
         {
           "imagen": "/images/whatsapp-image-2026-10-08-at-1.05.03-pm1.jpeg",
