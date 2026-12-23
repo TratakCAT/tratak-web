@@ -1,0 +1,79 @@
+/* ==========================================================================
+   TRATAK · capa de profundidad y movimiento (fx)
+   No cambia contenido: solo añade profundidad, luz, grano y microinteracciones.
+   Se carga desde assets/site.js. Se desactiva con prefers-reduced-motion.
+   ========================================================================== */
+:root{
+  /* --- tokens de profundidad [AJUSTABLE] --- */
+  --fx-ease: cubic-bezier(.22,1,.36,1);        /* salida suave */
+  --fx-spring: cubic-bezier(.34,1.56,.64,1);   /* rebote corto */
+  --fx-luz: 255,255,255;                        /* color del brillo especular */
+  --fx-sombra-1: 0 1px 1px rgba(30,18,60,.06), 0 4px 8px rgba(30,18,60,.07), 0 14px 28px rgba(30,18,60,.10), 0 36px 70px rgba(30,18,60,.12);
+  --fx-sombra-2: 0 2px 2px rgba(30,18,60,.08), 0 10px 18px rgba(30,18,60,.12), 0 28px 54px rgba(30,18,60,.18), 0 60px 110px rgba(30,18,60,.18);
+  --fx-lila:#c9a6ee; --fx-azul:#a9d2f0; --fx-verde:#7de772;
+}
+
+/* ---------- grano orgánico (evita superficies planas) ---------- */
+#fx-grain{ position:fixed; inset:-50%; width:200%; height:200%; z-index:3; pointer-events:none; opacity:.075; mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  background-size:220px 220px; }
+@media (prefers-color-scheme:dark){ #fx-grain{ mix-blend-mode:screen; opacity:.05; } }
+
+/* ---------- tarjetas: profundidad, luz y brillo especular ---------- */
+.fx-card{ transform-style:preserve-3d; backface-visibility:hidden; }
+.fx-card.fx-shadow{ box-shadow:var(--fx-sombra-1); }
+.fx-card.fx-shadow.fx-on{ box-shadow:var(--fx-sombra-2); }
+.fx-spec{ position:absolute; inset:0; border-radius:inherit; pointer-events:none; z-index:4; opacity:0; transition:opacity .35s var(--fx-ease);
+  border:1px solid rgba(var(--fx-luz),.28);
+  box-shadow:inset 0 1px 0 rgba(var(--fx-luz),.55), inset 0 -1px 0 rgba(0,0,0,.06);
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%), rgba(var(--fx-luz),.38), rgba(var(--fx-luz),.10) 38%, transparent 62%);
+  mix-blend-mode:soft-light; }
+.fx-card:hover > .fx-spec, .fx-card.fx-on > .fx-spec{ opacity:1; }
+.fx-card.fx-big > .fx-spec{ background:radial-gradient(640px circle at var(--mx,50%) var(--my,0%), rgba(var(--fx-luz),.30), transparent 55%); }
+
+/* ---------- aparición al hacer scroll ---------- */
+.fx-reveal{ opacity:0; transform:translate3d(0,28px,0) scale(.985); transition:opacity .9s var(--fx-ease), transform .9s var(--fx-ease); transition-delay:var(--fx-d,0s); }
+.fx-reveal.fx-in{ opacity:1; transform:none; }
+
+/* ---------- botones: brillo que cruza y rebote ---------- */
+.btn, .btn.primary{ position:relative; background-image:linear-gradient(110deg, transparent 32%, rgba(255,255,255,.38) 50%, transparent 68%); background-size:260% 100%; background-position:130% 0; background-repeat:no-repeat;
+  transition:transform .35s var(--fx-spring), background-position .8s var(--fx-ease), box-shadow .35s var(--fx-ease), filter .2s; }
+.btn:hover{ background-position:-30% 0; transform:translateY(-2px); box-shadow:0 10px 24px rgba(30,18,60,.22); }
+.btn:active{ transform:translateY(0) scale(.97); box-shadow:none; }
+.btn:focus-visible, a:focus-visible, button:focus-visible, summary:focus-visible{ outline:3px solid var(--fx-verde); outline-offset:3px; }
+
+/* subrayado animado en enlaces de texto */
+.seccion-bloque p a:not(.btn), .app p a:not(.btn), .app li a:not(.btn){ text-decoration:none; background-image:linear-gradient(currentColor,currentColor); background-size:100% 1.5px; background-repeat:no-repeat; background-position:0 100%; transition:background-size .45s var(--fx-ease); }
+.seccion-bloque p a:not(.btn):hover, .app p a:not(.btn):hover, .app li a:not(.btn):hover{ background-size:0 1.5px; background-position:100% 100%; }
+
+/* ---------- héroe: parallax y pieza 3D focal ---------- */
+.fx-par{ will-change:transform; }
+.fx-focal{ position:absolute; z-index:1; right:3%; top:50%; width:min(27vw,380px); aspect-ratio:1; margin-top:calc(min(27vw,380px) / -2); perspective:1000px; pointer-events:none; }
+.fx-focal .escena{ position:absolute; inset:0; transform-style:preserve-3d; will-change:transform; }
+.fx-focal .capa{ position:absolute; inset:0; transform-style:preserve-3d; }
+.fx-focal svg{ position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
+.fx-focal .c-fondo{ transform:translateZ(-70px) scale(1.15); }
+.fx-focal .c-brazos{ transform:translateZ(0); animation:fx-gira 46s linear infinite; }
+.fx-focal .c-luz{ transform:translateZ(46px); animation:fx-gira 46s linear infinite reverse; opacity:.85; }
+.fx-focal .c-nucleo{ transform:translateZ(92px); }
+.fx-focal .c-fondo, .fx-focal .c-nucleo{ filter:drop-shadow(0 30px 40px rgba(20,10,50,.35)); }
+@keyframes fx-gira{ to{ rotate:360deg; } }
+@keyframes fx-flota{ 0%,100%{ translate:0 -6px; } 50%{ translate:0 8px; } }
+.fx-focal .c-nucleo{ animation:fx-flota 6s ease-in-out infinite; }
+@media (max-width:899px){ .fx-focal{ display:none; } }
+
+/* ---------- cursor contextual (solo escritorio) ---------- */
+#fx-cursor{ position:fixed; left:0; top:0; z-index:99999; width:34px; height:34px; margin:-17px 0 0 -17px; border-radius:50%; pointer-events:none; opacity:0;
+  border:1.5px solid rgba(255,255,255,.9); mix-blend-mode:difference; transition:opacity .3s, width .35s var(--fx-spring), height .35s var(--fx-spring), margin .35s var(--fx-spring), background .3s; }
+#fx-cursor.on{ opacity:1; }
+#fx-cursor.sobre{ width:58px; height:58px; margin:-29px 0 0 -29px; background:rgba(255,255,255,.18); border-width:1px; }
+#fx-cursor.click{ width:22px; height:22px; margin:-11px 0 0 -11px; }
+@media (hover:none), (pointer:coarse){ #fx-cursor{ display:none; } }
+
+/* ---------- accesibilidad ---------- */
+@media (prefers-reduced-motion:reduce){
+  .fx-reveal{ opacity:1 !important; transform:none !important; transition:none !important; }
+  .fx-focal .capa, .fx-focal .c-nucleo{ animation:none !important; }
+  .btn, .btn.primary{ transition:none; } #fx-cursor{ display:none; } #fx-grain{ display:none; }
+}
+@media print{ .fx-reveal{ opacity:1 !important; transform:none !important; } #fx-grain, #fx-cursor, .fx-focal{ display:none !important; } }
