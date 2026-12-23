@@ -15,7 +15,7 @@
 
   /* ---- tarjetas: selector => inclinación máxima en grados [AJUSTABLE] ---- */
   var TARJETAS=[
-    ['.plan-item',6],['.producto',8],['.evento-pasado-card',6],['.blog-card',6],['.personaje-card',6],['.stat',7],['.media-item',4],['.gk-tarjeta',5],
+    ['.plan-item',4],['.producto',8],['.evento-pasado-card',6],['.blog-card',6],['.stat',5],['.personaje-card',5],['.media-item',4],['.gk-tarjeta',5],
     ['.ex',7],['.tc',6],['.valores div',5],['.mapa-card',3],['.badges span',8],
     ['.app .card',0]                                                    // tarjetas grandes: sin inclinación, solo luz y aparición
   ];
@@ -46,6 +46,12 @@
   function revelar(el,i){ if(reducir||!io||el.__rv) return; el.__rv=1; var r=el.getBoundingClientRect(); if(r.top<innerHeight*.92&&r.bottom>0) return; // ya visible: no se oculta
     el.classList.add('fx-reveal'); el.style.setProperty('--fx-d',Math.min(i%6,5)*.07+'s'); io.observe(el); }
 
+  /* ---- cifras de impacto: cuentan hasta su valor al entrar en pantalla ---- */
+  var ioN=('IntersectionObserver' in window)?new IntersectionObserver(function(es){ es.forEach(function(e){ if(!e.isIntersecting) return; var el=e.target; ioN.unobserve(el);
+    var fin=parseInt(el.getAttribute('data-fin'),10), t0=performance.now(), dur=1600;
+    (function f(now){ var p=Math.min(1,(now-t0)/dur), v=1-Math.pow(1-p,3); el.textContent=Math.round(fin*v); if(p<1) raf(f); else el.textContent=fin; })(t0); }); },{threshold:.5}):null;
+  function contar(){ if(reducir||!ioN) return; $$('.n-cifra[data-fin]').forEach(function(el){ if(el.__n) return; el.__n=1; el.textContent='0'; ioN.observe(el); }); }
+
   /* ---- parallax de fondos ---- */
   var pars=[];
   function parallax(){
@@ -70,7 +76,7 @@
   function escanear(){
     TARJETAS.forEach(function(p){ $$(p[0]).forEach(function(el){ if(el.closest('details.pilar')&&el.tagName==='DETAILS') return; marcar(el,p[1]); }); });
     $$('.fx-card, .seccion-bloque h2, .app h2, .app .tag, .seccion-bloque .eyebrow').forEach(function(el,i){ revelar(el,i); });
-    parallax();
+    parallax(); contar();
     var hh=$$('header.hero-fondo'); if(hh.length) conLDM(function(){ hh.forEach(function(h){ window.TratakLDM.montar(h); }); });
   }
   function programar(){ clearTimeout(t); t=setTimeout(escanear,120); }

@@ -579,22 +579,529 @@
     {
       "items": [
         {
-          "nombre": "Mentes que conectan ciencia, conciencia y filosofía:",
-          "rol": "Proximamente",
-          "imagen": "/images/gemini_generated_image_ek3zt8ek3zt8ek3z.jpg",
-          "bio": "\nRudolf Steiner: Escuelas Waldorf, Agricultura Biodinámca.\n\nAlan Watts: Filosofía oriental.\n\nMarie Curie: Ciencia y física.\n\nTerence McKenna: Conciencia y etnobotánica.\n\nDonna Haraway: Tecnología y cultura.\n\nJacobo Grinberg: Teoría sintérgica.\n\nPróximamente perfiles individuales."
+          "nombre": "Rudolf Steiner",
+          "rol": "Escuelas Waldorf, Agricultura Biodinámica",
+          "slug": "rudolf-steiner",
+          "imagen": "/images/personajes/steiner.svg",
+          "bio": "Pensador austriaco que fundó la antroposofía y la llevó a la práctica: pedagogía Waldorf, agricultura biodinámica, arte y arquitectura.",
+          "datos": [
+            [
+              "Nació",
+              "27 de febrero de 1861 · Kraljevec (hoy Croacia)"
+            ],
+            [
+              "Falleció",
+              "30 de marzo de 1925 · Dornach, Suiza"
+            ],
+            [
+              "Campo",
+              "Filosofía, pedagogía, agricultura, arte"
+            ],
+            [
+              "Legado",
+              "Antroposofía · Escuelas Waldorf · agricultura biodinámica"
+            ]
+          ],
+          "intro": [
+            "Rudolf Steiner fue un filósofo y pensador austriaco, fundador de la antroposofía: una corriente que busca un conocimiento espiritual del ser humano y de la naturaleza con la exigencia de rigor del pensamiento científico. Antes de ello editó los escritos científicos de Goethe y publicó La filosofía de la libertad (1894).",
+            "Su obra se volvió práctica. En 1919 se abrió en Stuttgart la primera Escuela Waldorf, pensada para los hijos de los trabajadores de una fábrica. En 1924 impartió el Curso de agricultura, origen de la agricultura biodinámica. También impulsó la euritmia, la arquitectura orgánica del Goetheanum en Dornach y una ampliación de la medicina."
+          ],
+          "ideas": [
+            {
+              "t": "Cabeza, corazón y manos",
+              "d": "Educar el pensar, el sentir y el querer a la vez: se aprende haciendo, con arte y oficio, no solo escuchando."
+            },
+            {
+              "t": "La finca como organismo",
+              "d": "La biodinámica mira suelo, plantas, animales y compost como un sistema vivo que se cuida en conjunto."
+            },
+            {
+              "t": "Observar antes de explicar",
+              "d": "Su lectura de Goethe propone una ciencia de la atención paciente: mirar el fenómeno hasta que “hable”."
+            },
+            {
+              "t": "El arte como conocimiento",
+              "d": "Euritmia, pintura, arquitectura y artesanía como caminos para comprender, no como adorno."
+            }
+          ],
+          "obras": [
+            {
+              "t": "La filosofía de la libertad",
+              "a": "1894"
+            },
+            {
+              "t": "Teosofía",
+              "a": "1904"
+            },
+            {
+              "t": "Cómo se alcanzan conocimientos de los mundos superiores",
+              "a": "1904–1905"
+            },
+            {
+              "t": "La educación del niño desde el punto de vista de la antroposofía",
+              "a": "1907"
+            },
+            {
+              "t": "La ciencia oculta",
+              "a": "1910"
+            },
+            {
+              "t": "Curso de agricultura (base de la agricultura biodinámica)",
+              "a": "1924"
+            }
+          ],
+          "porque": [
+            "Steiner nos importa porque une aprendizaje, materia y vida. Su idea de educar con las manos, el cuerpo y la atención es la base de cómo entendemos un taller: no basta con saber, hay que hacer, sentir y observar.",
+            "Su mirada sobre los ciclos de la tierra, el compost y la finca como sistema nos acerca a lo que trabajamos en cultura biomaterial: convertir residuos orgánicos en materia, entendiendo de dónde vienen y adónde regresan."
+          ],
+          "enfoque": [
+            "Lo abordamos como pedagogo y observador de procesos vivos, no como doctrina. Tomamos el aprendizaje por oficio, la observación atenta del material y el respeto por los ciclos de la materia.",
+            "Con distancia crítica: varias afirmaciones antroposóficas y las preparaciones biodinámicas no cuentan con respaldo científico sólido, y la pedagogía Waldorf también ha sido debatida. Por eso retomamos la intención (observar, cuidar, integrar) y probamos en el taller lo que sí podemos verificar."
+          ],
+          "practica": [
+            "Taller como oficio: preparar la materia, medirla, imprimirla y observar qué hace.",
+            "Residuos orgánicos como materia prima de biomateriales en la clase de Cultura Biomaterial.",
+            "Pausas de atención antes de trabajar con la materia."
+          ]
+        },
+        {
+          "nombre": "Alan Watts",
+          "rol": "Filosofía oriental",
+          "slug": "alan-watts",
+          "imagen": "/images/personajes/watts.svg",
+          "bio": "Filósofo y divulgador que acercó el zen, el taoísmo y el vedanta al público occidental con humor, claridad y un profundo sentido del juego.",
+          "datos": [
+            [
+              "Nació",
+              "6 de enero de 1915 · Chislehurst, Inglaterra"
+            ],
+            [
+              "Falleció",
+              "16 de noviembre de 1973 · California, EE. UU."
+            ],
+            [
+              "Campo",
+              "Filosofía, religión comparada, divulgación"
+            ],
+            [
+              "Legado",
+              "Más de veinte libros y cientos de charlas grabadas"
+            ]
+          ],
+          "intro": [
+            "Alan Watts fue un filósofo, escritor y orador británico radicado en Estados Unidos. Se dedicó a traducir para el público occidental ideas del zen, el taoísmo y el vedanta, sin jerga académica y con un tono cercano. Fue brevemente sacerdote episcopal y después conductor de un programa de radio en Berkeley.",
+            "Sus libros y sus charlas siguen circulando hoy: hablan de identidad, ansiedad, tiempo y la relación entre el ser humano y la naturaleza, con una convicción central: la vida no es un problema por resolver, sino un juego que se juega."
+          ],
+          "ideas": [
+            {
+              "t": "No dualidad",
+              "d": "Persona y entorno no son cosas separadas, sino un solo proceso: venimos del mundo como una ola viene del mar."
+            },
+            {
+              "t": "La sabiduría de la inseguridad",
+              "d": "Intentar asegurar el futuro nos aparta del presente, que es el único lugar donde algo sucede."
+            },
+            {
+              "t": "Fluir sin forzar",
+              "d": "Inspirado en el taoísmo y el wu wei: actuar con la corriente, no contra ella."
+            },
+            {
+              "t": "La vida como juego",
+              "d": "Hay danza y música porque no tienen una meta final: se disfrutan mientras suceden."
+            }
+          ],
+          "obras": [
+            {
+              "t": "La sabiduría de la inseguridad (The Wisdom of Insecurity)",
+              "a": "1951"
+            },
+            {
+              "t": "El camino del Zen (The Way of Zen)",
+              "a": "1957"
+            },
+            {
+              "t": "Naturaleza, hombre y mujer (Nature, Man and Woman)",
+              "a": "1958"
+            },
+            {
+              "t": "Psicoterapia del Este, psicoterapia del Oeste",
+              "a": "1961"
+            },
+            {
+              "t": "The Book: On the Taboo Against Knowing Who You Are",
+              "a": "1966"
+            },
+            {
+              "t": "In My Own Way (autobiografía)",
+              "a": "1972"
+            },
+            {
+              "t": "Tao: The Watercourse Way",
+              "a": "1975 · póstumo"
+            }
+          ],
+          "porque": [
+            "Watts nos importa porque habla de fluir y de atención al presente con una claridad que cualquiera puede escuchar. Esa idea está en el centro de lo que enseñamos: la creatividad no se fuerza, se deja correr y se le da forma.",
+            "Su mirada no dual de la relación entre persona y naturaleza dialoga con nuestra forma de ver la tecnología: no como algo opuesto a lo natural, sino como una extensión de la misma inteligencia que crea."
+          ],
+          "enfoque": [
+            "Lo leemos como un gran divulgador y un buen puente, más que como un maestro de linaje. Tomamos de él la invitación a la atención presente y al juego creativo, que conectamos con la práctica de trāṭaka y el proceso de imprimir con arcilla.",
+            "Con distancia crítica: simplificó tradiciones orientales profundas para el público occidental, y su vida personal no siempre estuvo a la altura de sus ideas. Por eso lo usamos como entrada, no como destino, y nos apoyamos en prácticas y fuentes directas."
+          ],
+          "practica": [
+            "Pausas de atención al inicio de la clase y durante la impresión.",
+            "Juego y experimentación libre con la materia antes de buscar el resultado.",
+            "Lectura compartida de fragmentos y conversación en las mentorías."
+          ]
+        },
+        {
+          "nombre": "Marie Curie",
+          "rol": "Ciencia y física",
+          "slug": "marie-curie",
+          "imagen": "/images/personajes/curie.svg",
+          "bio": "Física y química polaca radicada en Francia; pionera de la radiactividad y la única persona con Premio Nobel en dos ciencias distintas.",
+          "datos": [
+            [
+              "Nació",
+              "7 de noviembre de 1867 · Varsovia (nacida Maria Skłodowska)"
+            ],
+            [
+              "Falleció",
+              "4 de julio de 1934 · Passy, Francia"
+            ],
+            [
+              "Premios",
+              "Nobel de Física 1903 · Nobel de Química 1911"
+            ],
+            [
+              "Campo",
+              "Física, química, radiología"
+            ]
+          ],
+          "intro": [
+            "Marie Curie, nacida Maria Skłodowska en Varsovia, estudió en París y, junto a Pierre Curie, descubrió el polonio y el radio en 1898. Acuñó el término radiactividad. Compartió el Premio Nobel de Física de 1903 con Pierre Curie y Henri Becquerel y ganó el de Química en 1911: fue la primera mujer en recibir un Nobel y es la única persona con Nobel en dos ciencias distintas.",
+            "Durante la Primera Guerra Mundial impulsó unidades móviles de rayos X para atender a los heridos, y fundó el Instituto del Radio en París. Murió en 1934 por una anemia aplásica, atribuida a su exposición prolongada a la radiación."
+          ],
+          "ideas": [
+            {
+              "t": "Rigor y paciencia",
+              "d": "Aisló el radio procesando toneladas de mineral durante años en un cobertizo adaptado como laboratorio."
+            },
+            {
+              "t": "La radiactividad como propiedad del átomo",
+              "d": "Su trabajo mostró que la radiación nace dentro de los átomos, y abrió la física moderna."
+            },
+            {
+              "t": "Ciencia abierta",
+              "d": "Ella y Pierre decidieron no patentar el proceso de aislamiento del radio, para que otros pudieran investigar."
+            },
+            {
+              "t": "Ciencia al servicio de la vida",
+              "d": "Llevó los rayos X a los hospitales de campaña y formó a técnicas para usarlos."
+            }
+          ],
+          "obras": [
+            {
+              "t": "Recherches sur les substances radioactives (tesis doctoral)",
+              "a": "1903"
+            },
+            {
+              "t": "Traité de radioactivité",
+              "a": "1910"
+            },
+            {
+              "t": "La radiologie et la guerre",
+              "a": "1921"
+            },
+            {
+              "t": "Pierre Curie (biografía de su esposo)",
+              "a": "1923"
+            },
+            {
+              "t": "Madame Curie, biografía escrita por su hija Ève Curie",
+              "a": "1937"
+            }
+          ],
+          "porque": [
+            "Curie es la imagen del laboratorio como lugar de atención: medir, anotar, repetir y no rendirse. Esa disciplina es lo que sostiene una buena formulación de biomateriales, donde cada prueba cuenta.",
+            "También nos importa cómo trabajó: con recursos mínimos, con curiosidad por la materia misma y con una ética de compartir el conocimiento en vez de encerrarlo."
+          ],
+          "enfoque": [
+            "La abordamos desde el método y la ética de laboratorio: registrar cada prueba, comparar resultados y compartirlos. Lo aplicamos en las fichas técnicas de nuestros materiales y en la forma de documentar cada impresión.",
+            "Y desde la prudencia: su historia también nos recuerda que trabajar con materia exige cuidar el cuerpo y la seguridad. En el taller usamos protocolos y equipo de protección acordes a cada material."
+          ],
+          "practica": [
+            "Fichas técnicas con parámetros y resultados de cada prueba de material.",
+            "Registro de errores como parte del aprendizaje.",
+            "Protocolos de seguridad al preparar y manipular materiales."
+          ]
+        },
+        {
+          "nombre": "Terence McKenna",
+          "rol": "Conciencia y etnobotánica",
+          "slug": "terence-mckenna",
+          "imagen": "/images/personajes/mckenna.svg",
+          "bio": "Etnobotánico, escritor y orador estadounidense que exploró la relación entre plantas, hongos, lenguaje, imaginación y conciencia.",
+          "datos": [
+            [
+              "Nació",
+              "16 de noviembre de 1946 · Paonia, Colorado, EE. UU."
+            ],
+            [
+              "Falleció",
+              "3 de abril de 2000 · San Rafael, California"
+            ],
+            [
+              "Campo",
+              "Etnobotánica, filosofía, divulgación"
+            ],
+            [
+              "Legado",
+              "Libros y charlas sobre conciencia, plantas y cultura"
+            ]
+          ],
+          "intro": [
+            "Terence McKenna fue un escritor, orador y etnobotánico que estudió el uso cultural de plantas y hongos y su efecto en la imaginación y el lenguaje. Junto a su hermano Dennis publicó The Invisible Landscape (1975) y una guía de cultivo de hongos en 1976, y luego libros como The Archaic Revival (1991) y Food of the Gods (1992).",
+            "Se hizo conocido por sus charlas, en las que mezclaba antropología, historia de la ciencia y poesía. Propuso la idea de un “renacimiento arcaico”: volver a valores de las culturas antiguas, como el vínculo con la tierra y el chamanismo, para enfrentar los problemas modernos."
+          ],
+          "ideas": [
+            {
+              "t": "El renacimiento arcaico",
+              "d": "Recuperar saberes de culturas antiguas sobre la naturaleza y la conciencia como respuesta a la crisis moderna."
+            },
+            {
+              "t": "Plantas y hongos como aliados culturales",
+              "d": "Mirar la relación humano–planta–hongo como parte de la historia del lenguaje, el arte y la religión."
+            },
+            {
+              "t": "Imaginación como territorio",
+              "d": "Tratar la imaginación como un espacio real que se puede explorar con disciplina."
+            },
+            {
+              "t": "Hipótesis atrevidas",
+              "d": "Planteó ideas como la del “simio drogado” y la “teoría de la novedad”, hoy discutidas."
+            }
+          ],
+          "obras": [
+            {
+              "t": "The Invisible Landscape (con Dennis McKenna)",
+              "a": "1975"
+            },
+            {
+              "t": "Psilocybin: Magic Mushroom Grower’s Guide (con Dennis McKenna)",
+              "a": "1976"
+            },
+            {
+              "t": "The Archaic Revival",
+              "a": "1991"
+            },
+            {
+              "t": "Food of the Gods (El alimento de los dioses)",
+              "a": "1992"
+            },
+            {
+              "t": "True Hallucinations",
+              "a": "1993"
+            }
+          ],
+          "porque": [
+            "McKenna nos importa por su manera de unir naturaleza, imaginación y pensamiento crítico, y por abrir una conversación sobre hongos, redes y materia viva que hoy cruza con nuestro trabajo de micelio y biomateriales.",
+            "También porque nos recuerda que la conciencia y la cultura se construyen con materia: lo que cultivamos, lo que comemos, lo que imaginamos."
+          ],
+          "enfoque": [
+            "Lo leemos como pensador y etnobotánico, no como guía de consumo. En CAT no promovemos el uso de sustancias: lo que tomamos es su interés por la relación entre humanos, hongos y plantas, y su invitación a pensar con la imaginación.",
+            "Con distancia crítica: sus hipótesis (simio drogado, teoría de la novedad) no han sido validadas por la comunidad científica y se leen como propuestas especulativas. Las usamos como provocación para pensar, no como hechos."
+          ],
+          "practica": [
+            "Micelio como material y como metáfora de redes.",
+            "Conversaciones sobre cultura, plantas y hongos en un marco educativo.",
+            "Imaginación guiada y dibujo antes de modelar en realidad virtual."
+          ]
+        },
+        {
+          "nombre": "Donna Haraway",
+          "rol": "Tecnología y cultura",
+          "slug": "donna-haraway",
+          "imagen": "/images/personajes/haraway.svg",
+          "bio": "Filósofa y bióloga estadounidense; autora del Manifiesto cyborg y voz clave del pensamiento sobre tecnología, cuerpo y especies compañeras.",
+          "datos": [
+            [
+              "Nació",
+              "6 de septiembre de 1944 · Denver, Colorado, EE. UU."
+            ],
+            [
+              "Cargo",
+              "Profesora emérita, Historia de la Conciencia, UC Santa Cruz"
+            ],
+            [
+              "Campo",
+              "Estudios de ciencia y tecnología, feminismo, filosofía de la biología"
+            ],
+            [
+              "Obra clave",
+              "Manifiesto cyborg (1985)"
+            ]
+          ],
+          "intro": [
+            "Donna Haraway es filósofa, bióloga y una de las voces más influyentes de los estudios de ciencia y tecnología. Fue profesora en la Universidad de California en Santa Cruz, en el programa de Historia de la Conciencia.",
+            "En 1985 publicó el Manifiesto cyborg, que imagina al cyborg como una figura que rompe fronteras entre humano, animal y máquina. Después desarrolló ideas como los conocimientos situados, las especies compañeras y el pensamiento tentacular."
+          ],
+          "ideas": [
+            {
+              "t": "El cyborg",
+              "d": "Una figura que cuestiona los límites entre lo natural y lo artificial, y propone alianzas inesperadas."
+            },
+            {
+              "t": "Conocimientos situados",
+              "d": "Todo saber nace de un lugar y un cuerpo concretos: no existe la mirada neutral."
+            },
+            {
+              "t": "Especies compañeras",
+              "d": "Humanos, perros, hongos y microbios se hacen unos a otros; vivir es convivir."
+            },
+            {
+              "t": "Seguir con el problema",
+              "d": "Habitar el presente con cuidado, sin esperar salvaciones tecnológicas ni resignarse al desastre."
+            }
+          ],
+          "obras": [
+            {
+              "t": "Manifiesto cyborg (en Simians, Cyborgs and Women)",
+              "a": "1985 / 1991"
+            },
+            {
+              "t": "Situated Knowledges",
+              "a": "1988"
+            },
+            {
+              "t": "Primate Visions",
+              "a": "1989"
+            },
+            {
+              "t": "Ciencia, cyborgs y mujeres: la reinvención de la naturaleza",
+              "a": "1991 (ed. orig.)"
+            },
+            {
+              "t": "The Companion Species Manifesto",
+              "a": "2003"
+            },
+            {
+              "t": "When Species Meet",
+              "a": "2008"
+            },
+            {
+              "t": "Seguir con el problema (Staying with the Trouble)",
+              "a": "2016"
+            }
+          ],
+          "porque": [
+            "Haraway nos importa porque nos da un lenguaje para hablar de tecnología sin miedo ni ingenuidad. Una impresora de arcilla, un visor de realidad virtual y un cultivo de micelio son parte de la misma red de relaciones.",
+            "Su idea de “importa con qué materias pensamos otras materias” nos acompaña en el taller: elegir un material es también elegir una forma de pensar."
+          ],
+          "enfoque": [
+            "La abordamos desde el hacer: lo que ella llama pensar con la materia. En CAT la tecnología es un medio de experiencia que se diseña con intención, en relación con lo vivo (hongos, residuos, personas).",
+            "Es un pensamiento complejo y a veces difícil; por eso lo traducimos en preguntas simples para la clase: ¿qué relaciones trae este material? ¿Quién lo hizo posible? ¿Qué cuida o qué daña?"
+          ],
+          "practica": [
+            "Preguntas sobre origen y destino de cada material.",
+            "Diseño en realidad virtual que se convierte en objeto: lo digital y lo material en un solo proceso.",
+            "Colaboración con hongos y residuos como especies compañeras."
+          ]
+        },
+        {
+          "nombre": "Jacobo Grinberg",
+          "rol": "Teoría sintérgica",
+          "slug": "jacobo-grinberg",
+          "imagen": "/images/personajes/grinberg.svg",
+          "bio": "Neurofisiólogo e investigador mexicano de la conciencia; creador de la teoría sintérgica y estudioso de la meditación y el chamanismo en México.",
+          "datos": [
+            [
+              "Nació",
+              "12 de diciembre de 1946 · Ciudad de México"
+            ],
+            [
+              "Desaparición",
+              "8 de diciembre de 1994 · Ciudad de México"
+            ],
+            [
+              "Campo",
+              "Neurofisiología, psicología, estudios de la conciencia"
+            ],
+            [
+              "Obra clave",
+              "Teoría sintérgica"
+            ]
+          ],
+          "intro": [
+            "Jacobo Grinberg-Zylberbaum fue un neurofisiólogo y psicólogo mexicano, investigador de la UNAM y fundador del Instituto Nacional para el Estudio de la Conciencia. Estudió la meditación, la percepción y las tradiciones chamánicas de México.",
+            "Su teoría sintérgica propone que el cerebro genera un campo de información que interactúa con una trama (lattice) de la que emerge la experiencia. En 1994 publicó, junto a colegas, experimentos de “potencial transferido” entre personas que meditaban juntas. Desapareció el 8 de diciembre de 1994 y, hasta donde sabemos, su paradero nunca fue aclarado oficialmente."
+          ],
+          "ideas": [
+            {
+              "t": "Teoría sintérgica",
+              "d": "La conciencia surge de la interacción entre el campo neuronal y una trama de información del espacio: de la síntesis y la energía viene el nombre “sintergia”."
+            },
+            {
+              "t": "Experiencia y percepción",
+              "d": "La realidad que percibimos se construye en la interacción entre el cerebro y esa trama."
+            },
+            {
+              "t": "Meditación como investigación",
+              "d": "Tomó en serio la meditación y los estados modificados de conciencia como objeto de estudio científico."
+            },
+            {
+              "t": "Saberes mexicanos",
+              "d": "Documentó a curanderos y chamanes de México y los consideró una fuente de conocimiento sobre la mente."
+            }
+          ],
+          "obras": [
+            {
+              "t": "El cerebro consciente",
+              "a": "años 80"
+            },
+            {
+              "t": "Pachita",
+              "a": "años 80"
+            },
+            {
+              "t": "Los chamanes de México (varios tomos)",
+              "a": "años 80 y 90"
+            },
+            {
+              "t": "La teoría sintérgica",
+              "a": "años 90"
+            },
+            {
+              "t": "The Einstein–Podolsky–Rosen paradox in the brain: the transferred potential (Physics Essays)",
+              "a": "1994"
+            }
+          ],
+          "porque": [
+            "Grinberg nos importa por ser un referente mexicano que se atrevió a poner la conciencia y la meditación en el centro de la ciencia. Eso conecta con la base de nuestra investigación: contemplación, atención y diseño como forma de experiencia.",
+            "También porque valora saberes de aquí, de México, y los trata con seriedad."
+          ],
+          "enfoque": [
+            "Lo abordamos como un referente inspirador y una hipótesis abierta. Nos interesa su pregunta (¿cómo se relacionan atención, cerebro y experiencia?) y la llevamos a la práctica de trāṭaka y a la experiencia de imprimir con atención.",
+            "Con distancia crítica: la teoría sintérgica no ha sido validada por la comunidad científica y sus experimentos no se han replicado ampliamente. La tratamos como propuesta que invita a investigar, no como verdad establecida."
+          ],
+          "practica": [
+            "Trāṭaka y atención sostenida como parte de la clase.",
+            "Registro de experiencia: qué se siente al diseñar, esperar e imprimir.",
+            "Conversación sobre ciencia, conciencia y cultura mexicana en las mentorías."
+          ]
         }
       ],
       "color_acento": "",
       "imagen_fondo": "",
       "color_texto": "oscuro",
-      "eyebrow": "Honrando su sabudiría",
+      "eyebrow": "Honrando su sabiduría",
       "fuente_titulo": "",
       "fondo": "ninguno",
       "icono": "corazon",
       "titulo": "Personajes y referentes",
       "type": "personajes",
-      "id": "personajes"
+      "id": "personajes",
+      "subtitulo": "Mentes que conectan ciencia, conciencia y filosofía"
     }
   ],
   "contacto": {
