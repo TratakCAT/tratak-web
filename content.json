@@ -54,17 +54,24 @@
   },
   "secciones": [
     {
-      "estilo_fuente": "fraunces_space",
-      "color_acento": "#89ff90",
-      "imagen_fondo": "/images/img_20221209_121249.jpg",
+      "color_acento": "#7de772",
+      "imagen_fondo": "/images/exp/deshidratador.jpg",
+      "estilo": "fondo",
       "color_texto": "claro",
-      "eyebrow": "Muy pronto, boletos ya a la venta",
+      "boton_texto": "Ver experiencias →",
+      "eyebrow": "Nuevo · El Capricho × Los Guayabos",
+      "layout": "fondo_completo",
+      "video_fondo": "",
+      "fuente_titulo": "",
+      "texto1": "Cerámica LDM, impresión 3D, láser, realidad virtual, biomateriales, hongos y contemplación en un espacio de bosque junto a una comunidad ecológica. Desde 2 horas, una tarde o un fin de semana, para quien quiere empezar sin comprometerse.",
       "fondo": "imagen",
+      "texto2": "Desde $450 por persona. Lo que pagas se abona a tu plan de estudios.",
+      "boton_link": "experiencias.html",
       "color_titulo": "#ffffff",
-      "icono": "montana",
-      "type": "evento_proximo",
-      "color_cuerpo": "#ffffff",
-      "id": "proximo-evento"
+      "icono": "ubicacion",
+      "titulo": "Una tarde en el bosque, con las manos en la materia",
+      "type": "destacado",
+      "id": "experiencias"
     },
     {
       "items": [
@@ -108,26 +115,6 @@
       "titulo": "C.A.T. Centro de Aprendizaje Tecno-ontológico",
       "type": "destacado",
       "id": "taller"
-    },
-    {
-      "color_acento": "#ef8d8d",
-      "imagen_fondo": "/images/exp/deshidratador.jpg",
-      "estilo": "fondo",
-      "color_texto": "claro",
-      "boton_texto": "Ver experiencias →",
-      "eyebrow": "Nuevo · El Capricho × Los Guayabos",
-      "layout": "fondo_completo",
-      "video_fondo": "",
-      "fuente_titulo": "",
-      "texto1": "Cerámica LDM, impresión 3D, láser, realidad virtual, biomateriales, hongos y contemplación en un espacio de bosque junto a una comunidad ecológica. Desde 2 horas, una tarde o un fin de semana, para quien quiere empezar sin comprometerse.",
-      "fondo": "imagen",
-      "texto2": "Desde $450 por persona. Lo que pagas se abona a tu plan de estudios.",
-      "boton_link": "experiencias.html",
-      "color_titulo": "#d946da",
-      "icono": "ubicacion",
-      "titulo": "Una tarde en el bosque, con las manos en la materia",
-      "type": "destacado",
-      "id": "experiencias"
     },
     {
       "items": [
