@@ -615,10 +615,16 @@ nav ul, nav .cta, nav .brand{ font-size:calc(15px + var(--fs-extra)); }
 .personajes-grid{ gap:20px; }
 .personaje-card{ border-radius:24px; overflow:hidden; background:color-mix(in srgb, currentColor 7%, transparent); border:1px solid color-mix(in srgb, currentColor 16%, transparent); padding-bottom:20px; }
 .personaje-card > *:not(.personaje-img):not(.fx-spec){ margin-left:20px; margin-right:20px; }
-.personaje-card .personaje-img img, .personaje-card .ph{ margin-bottom:16px !important; border-radius:0 !important; aspect-ratio:4/3 !important; }
+.personaje-card .personaje-img img, .personaje-card .ph{ margin-bottom:16px !important; border-radius:0 !important; aspect-ratio:4/5 !important; object-fit:cover; object-position:center 20%; }
 .personaje-card.con-pagina{ display:block; text-decoration:none; color:inherit; transition:transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s; }
 .personaje-card.con-pagina:hover{ box-shadow:0 18px 40px rgba(0,0,0,.25); }
 .personaje-mas{ display:inline-block; margin-top:12px; padding:8px 14px; border-radius:999px; font-weight:700; font-size:calc(14px + var(--fs-extra,0px)); border:1.5px solid currentColor; }
 .personaje-card.con-pagina:hover .personaje-mas{ background:color-mix(in srgb, currentColor 14%, transparent); }
 @media (max-width:820px){ .personajes-grid{ grid-template-columns:1fr 1fr; } }
 @media (max-width:560px){ .personajes-grid{ grid-template-columns:1fr; } }
+
+/* [PUNTO CIEGO] desborde horizontal en pantallas intermedias (paneles fuera de pantalla, lienzos anchos) */
+html, body{ overflow-x:clip; }
+canvas.teselado{ max-width:100%; }
+/* [PUNTO CIEGO] el foco con teclado debe verse en todos los controles */
+a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible{ outline:3px solid #7de772; outline-offset:3px; border-radius:6px; }
