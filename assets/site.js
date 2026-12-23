@@ -157,6 +157,7 @@
       '<li><a class="menu-item" href="' + esc(homeHref) + '">' + mi('casa') + 'Inicio</a></li>' +
       '<li><a class="menu-item" href="landing.html">' + mi('calendario') + 'Próximos eventos</a></li>' +
       '<li><a class="menu-item" href="plan-de-estudios.html">' + mi('libro') + 'Plan de estudios</a></li>' +
+      '<li><a class="menu-item" href="experiencias.html">' + mi('ubicacion') + 'Experiencias en la naturaleza</a></li>' +
       '<li><a class="menu-item" href="armar-plan.html">' + mi('libro') + 'Arma tu plan</a></li>' +
       '<li><a class="menu-item" href="actividades.html">' + mi('chispa') + 'Actividades</a></li>' +
       '<li><a class="menu-item" href="recursos.html">' + mi('libro') + 'Recursos</a></li>' +
@@ -269,6 +270,7 @@
     });
     // páginas del sitio que no son secciones de esta página
     var PAGINAS = [
+      { titulo: 'Experiencias en la naturaleza', snip: 'Talleres de una tarde o un fin de semana en El Capricho: cerámica LDM, biomateriales, hongos, VR y contemplación', href: 'experiencias.html', claves: 'experiencias naturaleza taller tarde fin de semana retiro capricho guayabos regalo grupo escuela empresa precio barato' },
       { titulo: 'Arma tu plan', snip: 'Configura tus clases y mentorías, fechas, modalidad y precio', href: 'armar-plan.html', claves: 'armar plan personalizado precio cotizar costo cuanto cuesta mentoria mentorías tarifa grupo' },
       { titulo: 'Plan de estudios', snip: '3 tópicos · 18 clases · 9 mentorías, clase por clase', href: 'plan-de-estudios.html', claves: 'plan estudios programa clases curso topicos tópicos mentorias mentorías ldm vr biomateriales pes curriculum temario' },
       { titulo: 'Heyokat · Oráculo', snip: 'Piloto en construcción · baraja y lee tus tres cartas', href: 'heyocat.html', claves: 'heyocat heyokat heyoka heyocard oraculo oráculo tarot cartas lectura baraja' },
