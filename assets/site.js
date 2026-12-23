@@ -1396,7 +1396,7 @@
 
 /* Capa de profundidad y movimiento (assets/fx.css + fx.js): no altera contenido */
 (function () {
-  var v = '1';
+  var v = '2';
   var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'assets/fx.css?v=' + v; document.head.appendChild(l);
   function cargar() { var sc = document.createElement('script'); sc.src = 'assets/fx.js?v=' + v; sc.defer = true; document.body.appendChild(sc); }
   if (document.body) cargar(); else document.addEventListener('DOMContentLoaded', cargar);

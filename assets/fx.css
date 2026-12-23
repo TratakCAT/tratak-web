@@ -46,34 +46,12 @@
 .seccion-bloque p a:not(.btn), .app p a:not(.btn), .app li a:not(.btn){ text-decoration:none; background-image:linear-gradient(currentColor,currentColor); background-size:100% 1.5px; background-repeat:no-repeat; background-position:0 100%; transition:background-size .45s var(--fx-ease); }
 .seccion-bloque p a:not(.btn):hover, .app p a:not(.btn):hover, .app li a:not(.btn):hover{ background-size:0 1.5px; background-position:100% 100%; }
 
-/* ---------- héroe: parallax y pieza 3D focal ---------- */
+/* ---------- héroe: parallax ---------- */
 .fx-par{ will-change:transform; }
-.fx-focal{ position:absolute; z-index:1; right:3%; top:50%; width:min(27vw,380px); aspect-ratio:1; margin-top:calc(min(27vw,380px) / -2); perspective:1000px; pointer-events:none; }
-.fx-focal .escena{ position:absolute; inset:0; transform-style:preserve-3d; will-change:transform; }
-.fx-focal .capa{ position:absolute; inset:0; transform-style:preserve-3d; }
-.fx-focal svg{ position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
-.fx-focal .c-fondo{ transform:translateZ(-70px) scale(1.15); }
-.fx-focal .c-brazos{ transform:translateZ(0); animation:fx-gira 46s linear infinite; }
-.fx-focal .c-luz{ transform:translateZ(46px); animation:fx-gira 46s linear infinite reverse; opacity:.85; }
-.fx-focal .c-nucleo{ transform:translateZ(92px); }
-.fx-focal .c-fondo, .fx-focal .c-nucleo{ filter:drop-shadow(0 30px 40px rgba(20,10,50,.35)); }
-@keyframes fx-gira{ to{ rotate:360deg; } }
-@keyframes fx-flota{ 0%,100%{ translate:0 -6px; } 50%{ translate:0 8px; } }
-.fx-focal .c-nucleo{ animation:fx-flota 6s ease-in-out infinite; }
-@media (max-width:899px){ .fx-focal{ display:none; } }
-
-/* ---------- cursor contextual (solo escritorio) ---------- */
-#fx-cursor{ position:fixed; left:0; top:0; z-index:99999; width:34px; height:34px; margin:-17px 0 0 -17px; border-radius:50%; pointer-events:none; opacity:0;
-  border:1.5px solid rgba(255,255,255,.9); mix-blend-mode:difference; transition:opacity .3s, width .35s var(--fx-spring), height .35s var(--fx-spring), margin .35s var(--fx-spring), background .3s; }
-#fx-cursor.on{ opacity:1; }
-#fx-cursor.sobre{ width:58px; height:58px; margin:-29px 0 0 -29px; background:rgba(255,255,255,.18); border-width:1px; }
-#fx-cursor.click{ width:22px; height:22px; margin:-11px 0 0 -11px; }
-@media (hover:none), (pointer:coarse){ #fx-cursor{ display:none; } }
 
 /* ---------- accesibilidad ---------- */
 @media (prefers-reduced-motion:reduce){
   .fx-reveal{ opacity:1 !important; transform:none !important; transition:none !important; }
-  .fx-focal .capa, .fx-focal .c-nucleo{ animation:none !important; }
-  .btn, .btn.primary{ transition:none; } #fx-cursor{ display:none; } #fx-grain{ display:none; }
+    .btn, .btn.primary{ transition:none; } #fx-grain{ display:none; }
 }
-@media print{ .fx-reveal{ opacity:1 !important; transform:none !important; } #fx-grain, #fx-cursor, .fx-focal{ display:none !important; } }
+@media print{ .fx-reveal{ opacity:1 !important; transform:none !important; } #fx-grain, #fx-cursor{ display:none !important; } }
