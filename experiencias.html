@@ -40,8 +40,11 @@
   .app .hero h1,.app .hero p{ color:#fff; } .app .hero h1 em{ color:#b6f5a3; } .hero .tag{ background:rgba(255,255,255,.92); color:var(--tk-ink); } .hero p{ max-width:560px; text-shadow:0 1px 8px rgba(0,0,0,.35); }
   .hero .btn{ background:#fff; color:var(--tk-ink) !important; } .app .hero .btn.ghost{ background:transparent !important; color:#fff !important; border-color:#fff !important; }
 
-  .galeria{ display:flex; gap:10px; overflow-x:auto; scroll-snap-type:x proximity; padding-bottom:8px; -webkit-overflow-scrolling:touch; }
-  .gt{ flex:0 0 min(200px,58vw); scroll-snap-align:start; border-radius:18px; overflow:hidden; background:#1c2b1e; position:relative; aspect-ratio:9/16; } .gt video,.gt img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .gal{ position:relative; } .gal .flecha{ position:absolute; top:50%; transform:translateY(-50%); z-index:3; width:46px; height:46px; border-radius:50%; border:0; background:rgba(255,255,255,.95); color:var(--tk-ink); font-size:24px; line-height:1; cursor:pointer; box-shadow:0 4px 16px rgba(0,0,0,.3); opacity:.0; transition:opacity .2s; } .gal:hover .flecha,.gal .flecha:focus-visible{ opacity:1; } .gal .flecha.izq{ left:-8px; } .gal .flecha.der{ right:-8px; } .gal .flecha[disabled]{ opacity:0 !important; pointer-events:none; }
+  @media (hover:none){ .gal .flecha{ display:none; } }
+  .galeria{ scrollbar-width:none; } .galeria::-webkit-scrollbar{ display:none; }
+  .galeria{ display:flex; gap:10px; overflow-x:auto; padding-bottom:8px; -webkit-overflow-scrolling:touch; }
+  .gt{ flex:0 0 min(200px,58vw); border-radius:18px; overflow:hidden; background:#1c2b1e; position:relative; aspect-ratio:9/16; } .gt video,.gt img{ width:100%; height:100%; object-fit:cover; display:block; }
   .gt figcaption{ position:absolute; left:0; right:0; bottom:0; padding:22px 10px 9px; font-size:12.5px; color:#fff; background:linear-gradient(180deg,transparent,rgba(0,0,0,.7)); }
   .galeria figure{ margin:0; }
 
@@ -55,8 +58,10 @@
 
   .mapa{ margin-top:12px; } .mapa iframe{ width:100%; height:300px; border:0; border-radius:18px; display:block; }
   .mapa-card{ display:flex; gap:14px; align-items:center; flex-wrap:wrap; background:linear-gradient(135deg,#e7f8e2,#dcecff); border-radius:18px; padding:16px; } .mapa-card .pin{ font-size:38px; line-height:1; } .mapa-card div{ flex:1 1 200px; } .mapa-card b{ display:block; font-family:Georgia,serif; font-weight:400; font-size:19px; } .mapa-card span{ font-size:14px; opacity:.8; }
-  .tecnicas{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin-top:10px; }
-  .tc{ background:#f1ecfa; border-radius:16px; padding:12px; } .tc b{ display:block; font-size:15px; } .tc span{ font-size:13px; opacity:.75; line-height:1.35; display:block; margin-top:3px; } .tc i{ font-style:normal; font-size:26px; display:block; margin-bottom:4px; }
+  .tecnicas{ display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; margin-top:12px; }
+  .tc{ background:#f1ecfa; border-radius:20px; overflow:hidden; display:flex; flex-direction:column; } .tc .foto{ aspect-ratio:4/3; background:linear-gradient(135deg,#c9a6ee,#a9d2f0,#bdeeb2); display:grid; place-items:center; font-size:64px; overflow:hidden; } .tc .foto img.sla{ object-position:80% 100%; } .tc .foto img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .tc .cuerpo{ padding:14px; } .tc b{ display:block; font-family:Georgia,serif; font-weight:400; font-size:20px; } .tc .d{ font-size:14px; opacity:.78; line-height:1.4; display:block; margin-top:3px; }
+  .tc h5{ margin:12px 0 4px; font-size:11.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--tk-verde); } .tc ul{ margin:0; padding-left:18px; font-size:14px; line-height:1.45; } .tc li{ margin-bottom:2px; }
 
   .linea{ list-style:none; padding:0; margin:10px 0 0; position:relative; } .linea::before{ content:''; position:absolute; left:19px; top:6px; bottom:6px; width:3px; background:repeating-linear-gradient(180deg,var(--tk-verde) 0 6px,transparent 6px 12px); }
   .linea li{ position:relative; padding:4px 0 14px 54px; } .linea li i{ position:absolute; left:0; top:0; width:40px; height:40px; border-radius:50%; background:#fff; border:3px solid var(--tk-verde); display:grid; place-items:center; font-style:normal; font-size:19px; } .linea b{ display:block; font-family:Georgia,serif; font-weight:400; font-size:18px; } .linea span{ font-size:14.5px; opacity:.8; }
@@ -110,7 +115,7 @@
   <section class="card" id="tecnicas">
     <span class="tag">Elige tu técnica</span>
     <h2>Un solo lugar, muchas maneras de hacer</h2>
-    <p class="suave">En cada experiencia eliges con qué quieres trabajar. Te confirmamos qué técnicas están disponibles en tu fecha y tu grupo.</p>
+    <p class="suave">En cada experiencia eliges con qué quieres trabajar. Estas son ideas solarpunk de lo que puedes crear; la lista crece contigo. Te confirmamos qué técnicas están disponibles en tu fecha y tu grupo.</p>
     <div class="tecnicas" id="tecnicas-g"></div>
   </section>
 
@@ -118,7 +123,7 @@
     <span class="tag">El lugar</span>
     <h2>El Capricho, junto a Los Guayabos</h2>
     <p>Un espacio abierto de bosque y campo, al lado de una comunidad ecológica. Aquí la tecnología se encuentra con la tierra: caminos de piedra, sombra de árboles, un deshidratador solar y mucho espacio para respirar.</p>
-    <div class="galeria" id="galeria"></div>
+    <div class="gal"><button class="flecha izq" type="button" aria-label="Anterior">‹</button><div class="galeria" id="galeria"></div><button class="flecha der" type="button" aria-label="Siguiente">›</button></div>
     <div class="mapa" id="mapa"></div>
     <p class="fine" style="margin-top:8px">Te enviamos indicaciones y qué esperar del camino al confirmar tu reserva.</p>
   </section>
@@ -193,35 +198,52 @@ var EXP=[
  { id:'finde', emoji:'🔥', nombre:'Retiro natural ontológico', dur:'Fin de semana · 2 días', precio:3800, color:'#b8603a', cinta:'Inmersión', lista:['Dos días de inmersión: contemplación, naturaleza y tecnología','Combinas técnicas: LDM, biomateriales, hongos, VR','Piezas, materiales y acompañamiento incluidos','Hospedaje y alimentos: los confirmamos al reservar','Grupos de 4 a 10 personas'] }
 ];
 var TEC=[
- ['🏺','Cerámica LDM','Imprime con arcilla y pastas, de la mezcla a la pieza.'],
- ['🖨️','Impresión 3D FDM','Del modelo digital al objeto, capa por capa.'],
- ['💧','Resina SLA','Detalle fino para piezas pequeñas y moldes.'],
- ['⚡','Corte y grabado láser','Madera, cartón y texturas con precisión.'],
- ['🥽','Realidad virtual','Dibuja y esculpe en el espacio, luego llévalo a objeto.'],
- ['🌾','Biomateriales','Formula materiales con residuos orgánicos.'],
- ['🍄','Hongos y micelio','Cultiva y moldea materia viva.'],
- ['🧘','Contemplación','Trāṭaka y atención: el corazón de cada experiencia.']
+ ['🏺','Cerámica LDM','Imprime con arcilla y pastas, de la mezcla a la pieza.','t-ceramica',['Maceta de autorriego que guarda agua de lluvia','Nido-refugio para polinizadores y colibríes','Azulejos con patrones de raíces y hongos']],
+ ['🖨️','Impresión 3D FDM','Del modelo digital al objeto, capa por capa.','t-fdm',['Bebederos y comederos para aves','Semilleros modulares y piezas de riego por goteo','Soportes para cargar tu celular con un panel solar']],
+ ['💧','Resina SLA','Detalle fino para piezas pequeñas y moldes.','t-sla',['Sellos para estampar semillas y papel','Dijes y joyería con forma de hoja','Moldes para fundir biomateriales con textura de corteza']],
+ ['⚡','Corte y grabado láser','Madera, cartón y texturas con precisión.','',['Tarjetas de papel sembrable con tu diseño','Mapa grabado del bosque en madera reciclada','Mini terrarios y mini invernaderos ensamblables']],
+ ['🥽','Realidad virtual','Dibuja y esculpe en el espacio, luego llévalo a objeto.','t-vr',['Diseña tu jardín comestible en 3D y camínalo','Esculpe una pieza en el aire y llévala a impresión','Imagina una ciudad-bosque con energía solar']],
+ ['🌾','Biomateriales','Formula materiales con residuos orgánicos.','t-bio',['Bioplástico de cáscaras, agar o gelatina','Macetas biodegradables de bagazo de agave o café','Tintas y pigmentos naturales de plantas']],
+ ['🍄','Hongos y micelio','Cultiva y moldea materia viva.','t-hongos',['Ladrillos y empaques de micelio compostables','Cultivo de setas para tu cocina','Lámpara que crece: micelio sobre una estructura']],
+ ['🧘','Contemplación','Trāṭaka y atención: el corazón de cada experiencia.','t-contem',['Caminata en silencio y mapa sonoro del bosque','Trāṭaka con una vela o una hoja','Cuaderno de atención para llevar a casa']]
 ];
 var GAL=[
  {t:'v',s:'images/exp/entrada',c:'La entrada a Los Guayabos'},
  {t:'v',s:'images/exp/sendero',c:'El sendero'},
- {t:'i',s:'images/exp/deshidratador.jpg',c:'Deshidratador solar con residuos'},
- {t:'v',s:'images/exp/campo',c:'El campo'},
- {t:'v',s:'images/exp/muro',c:'Muros de piedra'},
  {t:'i',s:'images/exp/estanque.jpg',c:'Un estanque junto al camino'},
- {t:'v',s:'images/exp/bienvenida',c:'Bienvenid@s'}
+ {t:'i',s:'images/exp/g-taller.jpg',c:'Taller en grupo'},
+ {t:'v',s:'images/exp/campo',c:'El campo'},
+ {t:'i',s:'images/exp/g-vasijas.jpg',c:'Piezas de arcilla impresas'},
+ {t:'v',s:'images/exp/muro',c:'Muros de piedra'},
+ {t:'i',s:'images/exp/deshidratador.jpg',c:'Deshidratador solar con residuos'},
+ {t:'i',s:'images/exp/g-mezcla.jpg',c:'Mezclando la materia'},
+ {t:'v',s:'images/exp/bienvenida',c:'Bienvenid@s'},
+ {t:'i',s:'images/exp/g-figura.jpg',c:'Cerámica impresa en 3D'},
+ {t:'i',s:'images/exp/g-tierra.jpg',c:'Probando materiales'},
+ {t:'i',s:'images/exp/g-polvo.jpg',c:'Residuos molidos listos para formular'},
+ {t:'i',s:'images/exp/g-colores.jpg',c:'Impresión FDM a todo color'}
 ];
 function $(id){ return document.getElementById(id); }
 function money(x){ return '$'+Math.round(x).toLocaleString('es-MX'); }
 function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 
 $('escalera').innerHTML=EXP.map(function(e){ return '<article class="ex" style="--ac:'+e.color+'">'+(e.cinta?'<span class="cinta">'+e.cinta+'</span>':'')+'<div class="ico">'+e.emoji+'</div><h3>'+esc(e.nombre)+'</h3><div class="dur">'+esc(e.dur)+'</div><div class="precio">'+(e.id==='micro'?'<small>desde </small>':'')+money(e.precio)+' <small>por persona</small></div><ul>'+e.lista.map(function(l){ return '<li>'+esc(l)+'</li>'; }).join('')+'</ul><a class="btn" href="#reservar" data-exp="'+e.id+'">Reservar →</a></article>'; }).join('');
-$('tecnicas-g').innerHTML=TEC.map(function(t){ return '<div class="tc"><i>'+t[0]+'</i><b>'+esc(t[1])+'</b><span>'+esc(t[2])+'</span></div>'; }).join('');
+$('tecnicas-g').innerHTML=TEC.map(function(t){ return '<div class="tc"><div class="foto">'+(t[3]?'<img'+(t[3]==='t-sla'?' class="sla"':'')+' src="images/exp/'+t[3]+'.jpg" alt="'+esc(t[1])+'" loading="lazy">':t[0])+'</div><div class="cuerpo"><b>'+t[0]+' '+esc(t[1])+'</b><span class="d">'+esc(t[2])+'</span><h5>Podrías crear</h5><ul>'+t[4].map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul></div></div>'; }).join('');
 $('galeria').innerHTML=GAL.map(function(g){ return '<figure class="gt">'+(g.t==='v'?'<video muted loop playsinline preload="none" poster="'+g.s+'.jpg" data-auto><source src="'+g.s+'.mp4" type="video/mp4"></video>':'<img src="'+g.s+'" alt="'+esc(g.c)+'" loading="lazy">')+'<figcaption>'+esc(g.c)+'</figcaption></figure>'; }).join('');
 
 // mapa: pega aquí el src del iframe de Google Maps (Compartir > Insertar un mapa) para ver el mapa incrustado
 var MAPA_EMBED='', MAPA_LINK='https://maps.app.goo.gl/y8Umvj2vc6DFHThW7';
 $('mapa').innerHTML=(MAPA_EMBED?'<iframe src="'+MAPA_EMBED+'" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa: entrada a Los Guayabos"></iframe><div class="btns"><a class="btn sm ghost" href="'+MAPA_LINK+'" target="_blank" rel="noopener">Abrir en Google Maps ↗</a></div>':'<div class="mapa-card"><div class="pin">📍</div><div><b>Entrada a Los Guayabos</b><span>Abre la ubicación y te lleva con tu app de mapas.</span></div><a class="btn" href="'+MAPA_LINK+'" target="_blank" rel="noopener">Cómo llegar →</a></div>');
+
+// galería: flechas por clic y deslizamiento al acercar el mouse
+(function(){ var g=$('galeria'), a=g.parentNode.querySelector('.izq'), d=g.parentNode.querySelector('.der'), dir=0, raf=0;
+ function est(){ a.disabled=g.scrollLeft<4; d.disabled=g.scrollLeft>g.scrollWidth-g.clientWidth-4; }
+ function paso(){ if(!dir){ raf=0; return; } g.scrollLeft+=dir*5; est(); raf=requestAnimationFrame(paso); }
+ [[a,-1],[d,1]].forEach(function(x){ var b=x[0],v=x[1];
+  b.addEventListener('mouseenter',function(){ dir=v; if(!raf) raf=requestAnimationFrame(paso); });
+  b.addEventListener('mouseleave',function(){ dir=0; });
+  b.addEventListener('click',function(){ g.scrollBy({left:v*Math.max(220,g.clientWidth*.8),behavior:'smooth'}); }); });
+ g.addEventListener('scroll',est); window.addEventListener('resize',est); est(); })();
 
 // videos: solo se reproducen cuando se ven
 var reducir=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
