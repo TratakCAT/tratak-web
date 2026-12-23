@@ -60,12 +60,18 @@
     raf(scrollLoop);
   }
 
+  /* ---- pieza hero LDM + trāṭaka (componente aparte, carga bajo demanda) ---- */
+  var ldmCola=[], ldmCargando=false;
+  function conLDM(fn){ if(window.TratakLDM) return fn(); ldmCola.push(fn); if(ldmCargando) return; ldmCargando=true;
+    var sc=d.createElement('script'); sc.src='assets/fx-ldm.js?v=3'; sc.onload=function(){ ldmCola.splice(0).forEach(function(f){ f(); }); }; d.body.appendChild(sc); }
+
   /* ---- escaneo (el contenido de la landing se pinta tras un fetch) ---- */
   var t=0;
   function escanear(){
     TARJETAS.forEach(function(p){ $$(p[0]).forEach(function(el){ if(el.closest('details.pilar')&&el.tagName==='DETAILS') return; marcar(el,p[1]); }); });
     $$('.fx-card, .seccion-bloque h2, .app h2, .app .tag, .seccion-bloque .eyebrow').forEach(function(el,i){ revelar(el,i); });
     parallax();
+    var hh=$$('header.hero-fondo'); if(hh.length) conLDM(function(){ hh.forEach(function(h){ window.TratakLDM.montar(h); }); });
   }
   function programar(){ clearTimeout(t); t=setTimeout(escanear,120); }
   escanear(); raf(scrollLoop);
