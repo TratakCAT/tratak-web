@@ -48,6 +48,8 @@
 
 /* ---------- héroe: parallax ---------- */
 .fx-par{ will-change:transform; }
+.ldm-pieza{ position:absolute; z-index:1; right:2%; top:50%; width:min(28vw,400px); aspect-ratio:1; margin-top:calc(min(28vw,400px) / -2); pointer-events:none; }
+@media (max-width:899px){ .ldm-pieza{ display:none; } }
 
 /* ---------- accesibilidad ---------- */
 @media (prefers-reduced-motion:reduce){
