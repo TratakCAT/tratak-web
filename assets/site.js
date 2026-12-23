@@ -158,6 +158,7 @@
       '<li><a class="menu-item" href="landing.html">' + mi('calendario') + 'Próximos eventos</a></li>' +
       '<li><a class="menu-item" href="plan-de-estudios.html">' + mi('libro') + 'Plan de estudios</a></li>' +
       '<li><a class="menu-item" href="experiencias.html">' + mi('ubicacion') + 'Experiencias en la naturaleza</a></li>' +
+      '<li><a class="menu-item" href="colaborar.html">' + mi('corazon') + 'Colaborar: becas y fondos</a></li>' +
       '<li><a class="menu-item" href="armar-plan.html">' + mi('libro') + 'Arma tu plan</a></li>' +
       '<li><a class="menu-item" href="actividades.html">' + mi('chispa') + 'Actividades</a></li>' +
       '<li><a class="menu-item" href="recursos.html">' + mi('libro') + 'Recursos</a></li>' +
@@ -270,6 +271,7 @@
     });
     // páginas del sitio que no son secciones de esta página
     var PAGINAS = [
+      { titulo: 'Colaborar: alianzas, becas y fondos', snip: 'Patrocina becas, financia proyectos piloto, fondos, Patreon y Buy Me a Coffee', href: 'colaborar.html', claves: 'colaborar alianza alianzas becas beca patrocinio donar donativo donacion fondo fondos patreon buy me a coffee techo empresa rse fundacion apoyar voluntariado' },
       { titulo: 'Experiencias en la naturaleza', snip: 'Talleres de una tarde o un fin de semana en El Capricho: cerámica LDM, biomateriales, hongos, VR y contemplación', href: 'experiencias.html', claves: 'experiencias naturaleza taller tarde fin de semana retiro capricho guayabos regalo grupo escuela empresa precio barato' },
       { titulo: "Rudolf Steiner", snip: "Escuelas Waldorf, Agricultura Biodinámica", href: 'personaje.html?slug=rudolf-steiner', claves: "rudolf steiner escuelas waldorf, agricultura biodinámica referente personaje" },
       { titulo: "Alan Watts", snip: "Filosofía oriental", href: 'personaje.html?slug=alan-watts', claves: "alan watts filosofía oriental referente personaje" },
@@ -1429,7 +1431,7 @@
 
 /* Capa de profundidad y movimiento (assets/fx.css + fx.js): no altera contenido */
 (function () {
-  var v = '5';
+  var v = '6';
   var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'assets/fx.css?v=' + v; document.head.appendChild(l);
   function cargar() { var sc = document.createElement('script'); sc.src = 'assets/fx.js?v=' + v; sc.defer = true; document.body.appendChild(sc); }
   if (document.body) cargar(); else document.addEventListener('DOMContentLoaded', cargar);

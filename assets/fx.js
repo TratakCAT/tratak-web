@@ -16,7 +16,7 @@
   /* ---- tarjetas: selector => inclinación máxima en grados [AJUSTABLE] ---- */
   var TARJETAS=[
     ['.plan-item',4],['.producto',8],['.evento-pasado-card',6],['.blog-card',6],['.stat',5],['.personaje-card',5],['.media-item',4],['.gk-tarjeta',5],
-    ['.ex',7],['.tc',6],['.valores div',5],['.mapa-card',3],['.badges span',8],
+    ['.ex',7],['.tier',7],['.fondo-c',6],['.pil',6],['.cifra',6],['.tc',6],['.valores div',5],['.mapa-card',3],['.badges span',8],
     ['.app .card',0]                                                    // tarjetas grandes: sin inclinación, solo luz y aparición
   ];
   var activos=[], corriendo=false;
@@ -48,9 +48,9 @@
 
   /* ---- cifras de impacto: cuentan hasta su valor al entrar en pantalla ---- */
   var ioN=('IntersectionObserver' in window)?new IntersectionObserver(function(es){ es.forEach(function(e){ if(!e.isIntersecting) return; var el=e.target; ioN.unobserve(el);
-    var fin=parseInt(el.getAttribute('data-fin'),10), t0=performance.now(), dur=1600;
-    (function f(now){ var p=Math.min(1,(now-t0)/dur), v=1-Math.pow(1-p,3); el.textContent=Math.round(fin*v); if(p<1) raf(f); else el.textContent=fin; })(t0); }); },{threshold:.5}):null;
-  function contar(){ if(reducir||!ioN) return; $$('.n-cifra[data-fin]').forEach(function(el){ if(el.__n) return; el.__n=1; el.textContent='0'; ioN.observe(el); }); }
+    var fin=parseFloat(el.getAttribute('data-fin')), dec=parseInt(el.getAttribute('data-dec')||'0',10), t0=performance.now(), dur=1600;
+    (function f(now){ var p=Math.min(1,(now-t0)/dur), v=1-Math.pow(1-p,3); el.textContent=(fin*v).toFixed(dec); if(p<1) raf(f); else el.textContent=fin.toFixed(dec); })(t0); }); },{threshold:.5}):null;
+  function contar(){ if(reducir||!ioN) return; $$('.n-cifra[data-fin]').forEach(function(el){ if(el.__n) return; el.__n=1; el.textContent=(0).toFixed(parseInt(el.getAttribute('data-dec')||'0',10)); ioN.observe(el); }); }
 
   /* ---- parallax de fondos ---- */
   var pars=[];
