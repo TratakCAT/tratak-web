@@ -295,7 +295,7 @@
           "titulo": "Exposición 5 biomateriales imprimibles en 3D",
           "fecha": "26/04/2023",
           "descripcion": "En el marco del 4to Congreso Internacional para el Hábitat y la Sostenibilidad en el ITESO, se realizó la exposición \"Materialis 2\" donde Tratak fue invitado para exponer biomateriales impresos en LDM como: hueso de aguacate, cascarón de huevo, borra de café, micelio ganoderma lúcidum y cáscara de naranja.",
-          "foto": "/images/captura-de-pantalla-2026-09-13-212508.png",
+          "foto": "/images/captura-de-pantalla-2026-09-13-212508.jpg",
           "mensaje_whatsapp": "Hola quisiera replicar la Exposición 5 biomateriales imprimibles en 3D"
         },
         {
@@ -458,14 +458,14 @@
           "num": "03 · Contemplación (Tratak)",
           "title": "Tratak ( त्राटक ) (mirar, observar o contemplar)",
           "text": "Contemplar es detenerse para observar con atención. La contemplación no es separarse de la acción, sino hacer consciente nuestra manera de percibir, crear y relacionarnos con la tecnología y la materia. Tratak viene del sánscrito y quiere decir contemplación.",
-          "imagen": "/images/chatgpt-image-18-may-2026-10_12_57-p.m..png",
+          "imagen": "/images/chatgpt-image-18-may-2026-10_12_57-p.m..jpg",
           "icono": "contemplacion"
         },
         {
           "num": "Diseño Tranpersonal",
           "title": "La liberación del tecno-estrés.",
           "text": "Materialidad y acción en contemplación forman una práctica: observar lo que existe, intervenir mediante la no-acción y permanecer atentos a lo que emerge. Sin prisas industriales, ofrecer soluciones para el bienestar de todos los seres sintientes.",
-          "imagen": "/images/gemini_generated_image_gu69h7gu69h7gu69.png",
+          "imagen": "/images/gemini_generated_image_gu69h7gu69h7gu69.jpg",
           "icono": "montana"
         }
       ],
@@ -486,7 +486,7 @@
     {
       "color_acento": "#ffe88d",
       "texto": "Vivimos rodeados de tecnología, es momento de también estar presentes en nuestra experiencia.\n\nDesde el diseño transpersonal, tratak.cat explora otras formas de relacionarnos con ella \nal ritmo presente, involucrando ejercicios de respiración, el cultivo de la atención con la fabricación digital y la introspección tecno-ontológica y aprendizaje kinestésico con el contacto biomaterial.\n\nLiberarnos de aquello que nos desconecta de nosotros mismos mientras creamos nuevos sistemas para el beneficio de todos los seres sintientes.\n\nEntre tierra y código, entre manos y pantallas, todos fermentamos la experiencia directa.\n",
-      "imagen_fondo": "/images/a50fcefa-ab61-445a-a920-d52c22835b30.png",
+      "imagen_fondo": "/images/a50fcefa-ab61-445a-a920-d52c22835b30.jpg",
       "color_texto": "claro",
       "eyebrow": "La Práctica",
       "fuente_titulo": "",
@@ -509,11 +509,11 @@
           "caption": "Logo de Tratak — La flor"
         },
         {
-          "image": "/images/captura-de-pantalla-2026-09-07-195521.png",
+          "image": "/images/captura-de-pantalla-2026-09-07-195521.jpg",
           "caption": "Recolecta de hongos — Ejemplar de la familia Boletaceae "
         },
         {
-          "image": "/images/galeria-vestigio.png",
+          "image": "/images/galeria-vestigio.jpg",
           "caption": "Vestigio Contemplativo - Animación digital en p5 proyecto final de la Maestría en Arte Digital y Nuevos Medios del ITESM."
         },
         {
@@ -521,11 +521,11 @@
           "caption": "Casa Marte - Impresión LDM de Aguacate"
         },
         {
-          "image": "/images/captura-de-pantalla-2026-09-07-195827.png",
+          "image": "/images/captura-de-pantalla-2026-09-07-195827.jpg",
           "caption": "Pieza central de PAT y TEC. En el Colegio de Arquitectos."
         },
         {
-          "image": "/images/captura-de-pantalla-2026-09-10-230017.png",
+          "image": "/images/captura-de-pantalla-2026-09-10-230017.jpg",
           "caption": "Impresión de loto de hueso de aguacate - Maker Faire 2023 ITERA"
         }
       ],
@@ -542,7 +542,7 @@
     {
       "color_acento": "",
       "video_caption": "Video de proceso",
-      "imagen_fondo": "/images/captura_vestigio-19-.png",
+      "imagen_fondo": "/images/captura_vestigio-19-.jpg",
       "color_texto": "oscuro",
       "eyebrow": "Proceso en movimiento",
       "video_url": "https://www.youtube.com/watch?v=qFo8yMZ-vzM",
@@ -561,7 +561,7 @@
           "titulo": "El despertar de un sueño",
           "fecha": "Octubre 2026",
           "resumen": "Habia una vez trus (proximamante)",
-          "imagen": "/images/image-fbcf6858-7deb-425d-8619-cfbc69fd543c.png",
+          "imagen": "/images/image-fbcf6858-7deb-425d-8619-cfbc69fd543c.jpg",
           "link": "https://tratakcat.com/blog"
         }
       ],
@@ -582,7 +582,7 @@
           "nombre": "Rudolf Steiner",
           "rol": "Escuelas Waldorf, Agricultura Biodinámica",
           "slug": "rudolf-steiner",
-          "imagen": "/images/personajes/steiner.svg",
+          "imagen": "/images/personajes/rudolf-steiner.jpg",
           "bio": "Pensador austriaco que fundó la antroposofía y la llevó a la práctica: pedagogía Waldorf, agricultura biodinámica, arte y arquitectura.",
           "datos": [
             [
@@ -668,7 +668,7 @@
           "nombre": "Alan Watts",
           "rol": "Filosofía oriental",
           "slug": "alan-watts",
-          "imagen": "/images/personajes/watts.svg",
+          "imagen": "/images/personajes/alan-watts.jpg",
           "bio": "Filósofo y divulgador que acercó el zen, el taoísmo y el vedanta al público occidental con humor, claridad y un profundo sentido del juego.",
           "datos": [
             [
@@ -758,7 +758,7 @@
           "nombre": "Marie Curie",
           "rol": "Ciencia y física",
           "slug": "marie-curie",
-          "imagen": "/images/personajes/curie.svg",
+          "imagen": "/images/personajes/marie-curie.jpg",
           "bio": "Física y química polaca radicada en Francia; pionera de la radiactividad y la única persona con Premio Nobel en dos ciencias distintas.",
           "datos": [
             [
@@ -840,7 +840,7 @@
           "nombre": "Terence McKenna",
           "rol": "Conciencia y etnobotánica",
           "slug": "terence-mckenna",
-          "imagen": "/images/personajes/mckenna.svg",
+          "imagen": "/images/personajes/terence-mckenna.jpg",
           "bio": "Etnobotánico, escritor y orador estadounidense que exploró la relación entre plantas, hongos, lenguaje, imaginación y conciencia.",
           "datos": [
             [
@@ -922,7 +922,7 @@
           "nombre": "Donna Haraway",
           "rol": "Tecnología y cultura",
           "slug": "donna-haraway",
-          "imagen": "/images/personajes/haraway.svg",
+          "imagen": "/images/personajes/donna-haraway.jpg",
           "bio": "Filósofa y bióloga estadounidense; autora del Manifiesto cyborg y voz clave del pensamiento sobre tecnología, cuerpo y especies compañeras.",
           "datos": [
             [
@@ -1012,7 +1012,7 @@
           "nombre": "Jacobo Grinberg",
           "rol": "Teoría sintérgica",
           "slug": "jacobo-grinberg",
-          "imagen": "/images/personajes/grinberg.svg",
+          "imagen": "/images/personajes/jacobo-grinberg.jpg",
           "bio": "Neurofisiólogo e investigador mexicano de la conciencia; creador de la teoría sintérgica y estudioso de la meditación y el chamanismo en México.",
           "datos": [
             [

@@ -1163,7 +1163,7 @@
     return (secciones || []).map(function (s) {
       var fn = RENDERERS[s.type];
       if (!fn) return '';
-      var out = fn(s, contacto, opts);
+      var out = fn(s, contacto, opts).replace(/<img (?![^>]*loading=)/g, '<img loading="lazy" decoding="async" ');
       if (s.icono && ICONOS[s.icono]) {
         var ic = '<div class="sec-icono">' + iconoSVG(s.icono) + '</div>';
         out = out.indexOf('<p class="eyebrow">') !== -1 ? out.replace('<p class="eyebrow">', ic + '<p class="eyebrow">') : out.replace('<h2', ic + '<h2');
@@ -1205,10 +1205,10 @@
       '</div></div>' +
       '<form class="form-contacto" data-destino="' + esc(contacto.formulario_url || ('https://formsubmit.co/ajax/' + (contacto.email || ''))) + '" data-email="' + esc(contacto.email) + '" onsubmit="return TratakRender.enviarContacto(event)">' +
       '<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">' +
-      '<div><label>Nombre *</label><input type="text" name="nombre" required></div>' +
-      '<div><label>Correo electrónico *</label><input type="email" name="correo" required></div>' +
-      '<div><label>Teléfono</label><input type="tel" name="telefono"></div>' +
-      '<div><label>Comentario</label><textarea name="comentario"></textarea></div>' +
+      '<div><label for="ct-nombre">Nombre *</label><input type="text" id="ct-nombre" name="nombre" required autocomplete="name"></div>' +
+      '<div><label for="ct-correo">Correo electrónico *</label><input type="email" id="ct-correo" name="correo" required autocomplete="email"></div>' +
+      '<div><label for="ct-tel">Teléfono</label><input type="tel" id="ct-tel" name="telefono" autocomplete="tel"></div>' +
+      '<div><label for="ct-comentario">Comentario</label><textarea id="ct-comentario" name="comentario"></textarea></div>' +
       '<button class="btn primary" type="submit">Enviar</button>' +
       '<p class="form-estado" role="status" aria-live="polite"></p>' +
       '</form></div></section>'
@@ -1429,8 +1429,23 @@
 
 /* Capa de profundidad y movimiento (assets/fx.css + fx.js): no altera contenido */
 (function () {
-  var v = '4';
+  var v = '5';
   var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'assets/fx.css?v=' + v; document.head.appendChild(l);
   function cargar() { var sc = document.createElement('script'); sc.src = 'assets/fx.js?v=' + v; sc.defer = true; document.body.appendChild(sc); }
   if (document.body) cargar(); else document.addEventListener('DOMContentLoaded', cargar);
+})();
+
+/* ARREGLOS-A11Y (auditoría 2026-12): landmark main, regiones desplazables con foco y selects sin nombre */
+(function () {
+  function arreglar() {
+    var m = document.querySelector('main, [role=main]');
+    if (!m) { var c = document.getElementById('app') || document.querySelector('.app'); if (c) { c.setAttribute('role', 'main'); c.querySelectorAll('header, footer').forEach(function (h) { h.setAttribute('role', 'region'); if (!h.getAttribute('aria-label')) h.setAttribute('aria-label', h.tagName === 'FOOTER' ? 'Pie de página' : 'Presentación'); }); } }
+    [['.carrusel-track', 'Carrusel de imágenes'], ['#galeria', 'Galería de imágenes y videos']].forEach(function (x) {
+      document.querySelectorAll(x[0]).forEach(function (el) { if (!el.hasAttribute('tabindex')) { el.setAttribute('tabindex', '0'); el.setAttribute('role', 'region'); el.setAttribute('aria-label', x[1]); } });
+    });
+    document.querySelectorAll('select:not([aria-label]):not([id])').forEach(function (el) { if (!el.labels || !el.labels.length) el.setAttribute('aria-label', 'Elegir opción'); });
+    document.querySelectorAll('select[id]').forEach(function (el) { if ((!el.labels || !el.labels.length) && !el.getAttribute('aria-label') && !el.getAttribute('aria-labelledby')) el.setAttribute('aria-label', (el.closest('label') ? '' : (el.previousElementSibling && el.previousElementSibling.textContent || 'Elegir opción')).trim().slice(0, 60) || 'Elegir opción'); });
+  }
+  [0, 600, 2000, 5000].forEach(function (ms) { setTimeout(arreglar, ms); });
+  document.addEventListener('DOMContentLoaded', arreglar);
 })();
