@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/icon_32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/icons/icon_16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/icons/icon_180.png">
+<link rel="manifest" href="/manifest.json">
+<link rel="stylesheet" href="styles.css?v=40">
+<link rel="stylesheet" href="assets/shishi.css?v=38">
+<meta name="theme-color" content="#b9edb2">
+<title>Personajes y referentes · TRATAK CAT</title>
+<meta name="description" content="Referentes de TRATAK CAT: quiénes son, por qué nos importan y desde dónde los abordamos.">
+<style>
+  :root{ --tk-ink:#241f18; --tk-mor:#6d49b8; --tk-verde:#3f8f57; }
+  *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body{ min-height:100vh; background:linear-gradient(160deg,#c9a6ee 0%,#a9d2f0 50%,#bdeeb2 100%) fixed !important; }
+  .app{ max-width:860px; margin:0 auto; padding:18px 16px 120px; color:var(--tk-ink); font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; }
+  body.con-nav .app{ padding-top:10px; }
+  .app .card{ background:rgba(255,255,255,.93); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); border-radius:26px; padding:26px 22px; box-shadow:0 12px 40px rgba(60,40,110,.16); margin-bottom:16px; }
+  .app h1,.app h2,.app h3{ font-family:Georgia,'Times New Roman',serif; font-weight:400; margin:0 0 10px; line-height:1.12; color:var(--tk-ink); max-width:none; }
+  .app h1{ font-size:clamp(34px,9vw,54px); } .app h2{ font-size:clamp(24px,6.2vw,31px); } .app h3{ font-size:20px; }
+  .app p{ margin:0 0 12px; font-size:16.5px; line-height:1.6; color:var(--tk-ink); } .suave{ opacity:.78; }
+  .tag{ display:inline-block; font-size:11.5px; letter-spacing:.14em; text-transform:uppercase; font-weight:700; background:var(--tk-ink); color:#fff; border-radius:999px; padding:6px 12px; margin-bottom:12px; }
+  .volver{ display:inline-block; margin:2px 0 12px; font-weight:700; font-size:14.5px; text-decoration:none; color:var(--tk-ink); background:rgba(255,255,255,.75); padding:8px 14px; border-radius:999px; }
+  .btns{ display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+  .btn{ display:inline-block; background:var(--tk-ink); color:#fff !important; text-decoration:none; font-weight:700; font-size:15.5px; padding:13px 20px; border-radius:999px; }
+  .app .btn.ghost{ background:transparent !important; color:var(--tk-ink) !important; border:1.5px solid var(--tk-ink) !important; }
+  .portada{ display:grid; gap:0; overflow:hidden; padding:0 !important; }
+  .portada .emb{ aspect-ratio:16/10; background-size:cover; background-position:center; }
+  .portada .txt{ padding:24px 22px 26px; }
+  @media (min-width:720px){ .portada{ grid-template-columns:.9fr 1.1fr; } .portada .emb{ aspect-ratio:auto; min-height:360px; } .portada .txt{ padding:34px 30px; } }
+  .rol{ font-size:17px !important; opacity:.8; margin-top:4px; }
+  .datos{ display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:10px; margin-top:16px; }
+  .datos div{ background:#f1ecfa; border-radius:14px; padding:10px 12px; } .datos b{ display:block; font-size:11.5px; letter-spacing:.1em; text-transform:uppercase; opacity:.6; margin-bottom:2px; } .datos span{ font-size:14.5px; line-height:1.35; }
+  .ideas{ display:grid; gap:12px; margin-top:12px; } @media (min-width:640px){ .ideas{ grid-template-columns:1fr 1fr; } }
+  .idea{ border-radius:18px; padding:16px; background:linear-gradient(135deg,#f1ecfa,#e7f8e2); } .idea b{ display:block; font-family:Georgia,serif; font-weight:400; font-size:19px; margin-bottom:5px; } .idea span{ font-size:15px; line-height:1.5; }
+  .obras{ list-style:none; padding:0; margin:10px 0 0; } .obras li{ display:flex; justify-content:space-between; gap:12px; padding:11px 0; border-top:1px solid rgba(36,31,24,.12); font-size:15.5px; } .obras li:first-child{ border-top:0; } .obras i{ font-style:normal; opacity:.6; white-space:nowrap; font-size:14px; }
+  .nuestro{ background:linear-gradient(135deg,#e7f8e2,#efe7fb) !important; border:2px dashed rgba(63,143,87,.5); }
+  .nuestro ul{ margin:8px 0 0; padding-left:20px; line-height:1.55; font-size:15.5px; } .nuestro li{ margin-bottom:5px; }
+  .otros{ display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; } .otros a{ text-decoration:none; color:var(--tk-ink); font-weight:700; font-size:14.5px; padding:9px 14px; border-radius:999px; background:#f1ecfa; } .otros a:hover{ background:var(--tk-ink); color:#fff; }
+  .nota-ed{ font-size:13px !important; opacity:.65; }
+</style>
+</head>
+<body>
+<div id="site-top"></div>
+<div id="site-floating"></div>
+<div class="app" id="app"><section class="card"><p>Cargando…</p></section></div>
+<script src="assets/site.js?v=54"></script>
+<script src="assets/shishi.js?v=38"></script>
+<script>
+(function(){
+function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+var slug=new URLSearchParams(location.search).get('slug');
+fetch('content.json?_='+Date.now()).then(function(r){ return r.json(); }).then(function(c){
+  var R=window.TratakRender; R.applyTheme(c.theme,document.documentElement.style);
+  document.getElementById('site-top').innerHTML=R.renderNav(c.theme);
+  document.getElementById('site-floating').innerHTML=R.renderFloatingButtons(c.contacto);
+  document.body.classList.add('con-nav');
+  var sec=(c.secciones||[]).filter(function(s){ return s.id==='personajes'; })[0]||{items:[]};
+  var items=sec.items||[], i=-1; items.forEach(function(p,k){ if(p.slug===slug) i=k; });
+  var app=document.getElementById('app');
+  if(i<0){ app.innerHTML='<section class="card"><h1>No encontramos este personaje</h1><p><a class="btn" href="index.html#personajes">Ver todos los referentes</a></p></section>'; }
+  else{
+    var p=items[i], ant=items[(i+items.length-1)%items.length], sig=items[(i+1)%items.length];
+    document.title=p.nombre+' · Personajes y referentes · TRATAK CAT';
+    var md=document.querySelector('meta[name=description]'); if(md) md.setAttribute('content',p.nombre+': '+p.bio);
+    app.innerHTML=
+      '<a class="volver" href="index.html#personajes">← Personajes y referentes</a>'+
+      '<header class="card portada"><div class="emb" role="img" aria-label="'+esc(p.nombre)+'" style="background-image:url('+esc(p.imagen)+')"></div><div class="txt"><span class="tag">'+esc(sec.eyebrow||'Referente')+'</span><h1>'+esc(p.nombre)+'</h1><p class="rol">'+esc(p.rol)+'</p><p>'+esc(p.bio)+'</p>'+
+      '<div class="datos">'+(p.datos||[]).map(function(d){ return '<div><b>'+esc(d[0])+'</b><span>'+esc(d[1])+'</span></div>'; }).join('')+'</div></div></header>'+
+      '<section class="card"><span class="tag">Quién es</span><h2>Su historia en breve</h2>'+(p.intro||[]).map(function(t){ return '<p>'+esc(t)+'</p>'; }).join('')+'</section>'+
+      '<section class="card"><span class="tag">Ideas clave</span><h2>Lo que propone</h2><div class="ideas">'+(p.ideas||[]).map(function(x){ return '<div class="idea"><b>'+esc(x.t)+'</b><span>'+esc(x.d)+'</span></div>'; }).join('')+'</div></section>'+
+      '<section class="card"><span class="tag">Referencias</span><h2>Para profundizar</h2><ul class="obras">'+(p.obras||[]).map(function(o){ return '<li><span>'+esc(o.t)+'</span><i>'+esc(o.a)+'</i></li>'; }).join('')+'</ul><p class="nota-ed" style="margin-top:12px">Títulos y años de referencia; las ediciones en español pueden variar según la editorial.</p></section>'+
+      '<section class="card nuestro"><span class="tag">Para nosotros</span><h2>Por qué es referente</h2>'+(p.porque||[]).map(function(t){ return '<p>'+esc(t)+'</p>'; }).join('')+
+      '<h2 style="margin-top:18px">Desde dónde lo abordamos</h2>'+(p.enfoque||[]).map(function(t){ return '<p>'+esc(t)+'</p>'; }).join('')+
+      ((p.practica&&p.practica.length)?'<h3 style="margin-top:14px">Cómo se vive en CAT</h3><ul>'+p.practica.map(function(t){ return '<li>'+esc(t)+'</li>'; }).join('')+'</ul>':'')+'</section>'+
+      '<section class="card"><h2>Más referentes</h2><div class="otros">'+items.map(function(o){ return o.slug===slug?'':'<a href="personaje.html?slug='+encodeURIComponent(o.slug)+'">'+esc(o.nombre)+'</a>'; }).join('')+'</div>'+
+      '<div class="btns"><a class="btn ghost" href="personaje.html?slug='+encodeURIComponent(ant.slug)+'">← '+esc(ant.nombre)+'</a><a class="btn" href="personaje.html?slug='+encodeURIComponent(sig.slug)+'">'+esc(sig.nombre)+' →</a></div>'+
+      '<p class="nota-ed" style="margin-top:14px">Estos perfiles son una introducción y una lectura propia desde CAT; no sustituyen las fuentes originales.</p>'+
+      '<div class="btns"><a class="btn ghost" href="plan-de-estudios.html">Conoce el plan de estudios</a><a class="btn ghost" href="experiencias.html">Experiencias en la naturaleza</a></div></section>';
+  }
+  R.bindGlobalInteractions(c.theme); if(window.Shishi) Shishi.montar(c);
+}).catch(function(){ document.getElementById('app').innerHTML='<section class="card"><p>No se pudo cargar el contenido. Intenta de nuevo.</p></section>'; });
+})();
+</script>
+</body>
+</html>

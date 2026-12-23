@@ -271,6 +271,13 @@
     // páginas del sitio que no son secciones de esta página
     var PAGINAS = [
       { titulo: 'Experiencias en la naturaleza', snip: 'Talleres de una tarde o un fin de semana en El Capricho: cerámica LDM, biomateriales, hongos, VR y contemplación', href: 'experiencias.html', claves: 'experiencias naturaleza taller tarde fin de semana retiro capricho guayabos regalo grupo escuela empresa precio barato' },
+      { titulo: "Rudolf Steiner", snip: "Escuelas Waldorf, Agricultura Biodinámica", href: 'personaje.html?slug=rudolf-steiner', claves: "rudolf steiner escuelas waldorf, agricultura biodinámica referente personaje" },
+      { titulo: "Alan Watts", snip: "Filosofía oriental", href: 'personaje.html?slug=alan-watts', claves: "alan watts filosofía oriental referente personaje" },
+      { titulo: "Marie Curie", snip: "Ciencia y física", href: 'personaje.html?slug=marie-curie', claves: "marie curie ciencia y física referente personaje" },
+      { titulo: "Terence McKenna", snip: "Conciencia y etnobotánica", href: 'personaje.html?slug=terence-mckenna', claves: "terence mckenna conciencia y etnobotánica referente personaje" },
+      { titulo: "Donna Haraway", snip: "Tecnología y cultura", href: 'personaje.html?slug=donna-haraway', claves: "donna haraway tecnología y cultura referente personaje" },
+      { titulo: "Jacobo Grinberg", snip: "Teoría sintérgica", href: 'personaje.html?slug=jacobo-grinberg', claves: "jacobo grinberg teoría sintérgica referente personaje" },
+      { titulo: 'Personajes y referentes', snip: 'Steiner, Watts, Curie, McKenna, Haraway y Grinberg: por qué son referentes y desde dónde los abordamos', href: 'index.html#personajes', claves: 'personajes referentes steiner watts curie mckenna haraway grinberg waldorf biodinamica zen sintergica cyborg' },
       { titulo: 'Arma tu plan', snip: 'Configura tus clases y mentorías, fechas, modalidad y precio', href: 'armar-plan.html', claves: 'armar plan personalizado precio cotizar costo cuanto cuesta mentoria mentorías tarifa grupo' },
       { titulo: 'Plan de estudios', snip: '3 tópicos · 18 clases · 9 mentorías, clase por clase', href: 'plan-de-estudios.html', claves: 'plan estudios programa clases curso topicos tópicos mentorias mentorías ldm vr biomateriales pes curriculum temario' },
       { titulo: 'Heyokat · Oráculo', snip: 'Piloto en construcción · baraja y lee tus tres cartas', href: 'heyocat.html', claves: 'heyocat heyokat heyoka heyocard oraculo oráculo tarot cartas lectura baraja' },
@@ -531,10 +538,14 @@
   }
 
   function renderEstadisticas(s) {
+    // cada cifra conserva su texto exacto; fx.js anima el número al entrar en pantalla
+    var ic = ['estrella', 'chispa', 'camara'];
     return wrapAbre(s) + mediaFondoHTML(s) +
       '<div class="bloque-contenido"><p class="eyebrow">' + esc(s.eyebrow) + '</p>' +
-      '<div class="stats">' + (s.stats || []).map(function (st) {
-        return '<div class="stat"><div class="n editable">' + esc(st.number) + '</div><div class="l">' + esc(st.label) + '</div></div>';
+      '<div class="stats stats-pro">' + (s.stats || []).map(function (st, i) {
+        var m = /^(\+?)(\d+)(.*)$/.exec(String(st.number || '').trim());
+        var num = m ? '<span class="n-pre">' + esc(m[1]) + '</span><span class="n-cifra" data-fin="' + m[2] + '">' + esc(m[2]) + '</span><span class="n-suf">' + esc(m[3]) + '</span>' : esc(st.number);
+        return '<div class="stat"><span class="stat-ico">' + (ICONOS[ic[i % ic.length]] ? iconoSVG(ic[i % ic.length]) : '') + '</span><div class="n editable" aria-label="' + esc(st.number) + '">' + num + '</div><div class="l">' + esc(st.label) + '</div><span class="stat-barra" aria-hidden="true"></span></div>';
       }).join('') + '</div></div></section>';
   }
 
@@ -740,34 +751,52 @@
     return true;
   }
 
+  // Convierte el texto "meta" en datos visuales sin perder información (el texto completo queda para lectores de pantalla)
+  function metaChips(meta) {
+    var t = String(meta || ''), partes = t.split(' · '), out = '', tiles = '', otros = '';
+    partes.forEach(function (p) {
+      var m1 = /(\d+)\s*sesiones\s*\+\s*(\d+)\s*mentor[ií]as\s*\(([\d.]+)\s*hrs?\)/i.exec(p);
+      var m2 = /(\d+)\s*sesiones\s*\+\s*exposici[oó]n final\s*\(([\d.]+)\s*hrs?\)/i.exec(p);
+      if (m1) tiles += tile(m1[1], 'sesiones') + tile(m1[2], 'mentorías') + tile(m1[3], 'horas');
+      else if (m2) tiles += tile(m2[1], 'sesiones') + tile('+', 'exposición final') + tile(m2[2], 'horas');
+      else if (/presencial|l[ií]nea|h[ií]brido/i.test(p)) otros += '<span class="chip chip-mod">' + esc(p.replace(/\s*\/\s*/g, ' · ')) + '</span>';
+      else otros += '<span class="chip">' + esc(p) + '</span>';
+    });
+    if (!tiles) return '<div class="meta">' + esc(t) + '</div>';
+    return '<div class="plan-chips">' + otros + '</div><div class="plan-tiles">' + tiles + '</div><div class="meta sr-only">' + esc(t) + '</div>';
+  }
+  function tile(n, l) { return '<span class="ptile"><b>' + esc(n) + '</b><small>' + esc(l) + '</small></span>'; }
+
   function renderListaPrecios(s, contacto) {
+    var wa = 'https://wa.me/' + esc(contacto ? contacto.whatsapp : '') + '?text=' + encodeURIComponent('Hola, quiero cotizar el plan de estudios de CAT. ¿Me compartes precio, fechas y modalidad (presencial, en línea o híbrido)?');
     return wrapAbre(s) + mediaFondoHTML(s) +
       '<div class="bloque-contenido"><p class="eyebrow">' + esc(s.eyebrow) + '</p><h2>' + esc(s.titulo) + '</h2>' + gankyilBloque(s) +
       '<div class="plan-list">' + (s.items || []).map(function (it) {
         var img = it.imagen ? '<div class="plan-item-img"><img src="' + esc(it.imagen) + '" alt=""></div>' : '';
-        var link, esExterno;
-        if (it.slug) {
-          link = 'programa.html?slug=' + encodeURIComponent(it.slug);
-        } else if (it.link) {
-          link = it.link;
-          esExterno = true;
-        } else {
-          var mensaje = /\d/.test(it.price || '')
-            ? 'Hola, me interesa el programa "' + it.title + '" (' + it.price + '), ¿me pueden dar más información?'
-            : 'Hola, me interesa "' + it.title + '". ¿Me compartes precio, fechas y modalidad (presencial, en línea o híbrido)?';
-          link = 'https://wa.me/' + esc(contacto ? contacto.whatsapp : '') + '?text=' + encodeURIComponent(mensaje);
-          esExterno = true;
+        var esPlan = /^(T[ÓO]PICO|P\.E\.S)/i.test(it.code || '');
+        var precioHTML = '';
+        if (!esPlan) {   // los tópicos y paquetes ya no llevan botón propio: hay uno solo al final de la sección
+          var link, esExterno;
+          if (it.slug) { link = 'programa.html?slug=' + encodeURIComponent(it.slug); }
+          else if (it.link) { link = it.link; esExterno = true; }
+          else {
+            var mensaje = /\d/.test(it.price || '')
+              ? 'Hola, me interesa el programa "' + it.title + '" (' + it.price + '), ¿me pueden dar más información?'
+              : 'Hola, me interesa "' + it.title + '". ¿Me compartes precio, fechas y modalidad (presencial, en línea o híbrido)?';
+            link = 'https://wa.me/' + esc(contacto ? contacto.whatsapp : '') + '?text=' + encodeURIComponent(mensaje);
+            esExterno = true;
+          }
+          var atributos = esExterno ? ' target="_blank" rel="noopener"' : '';
+          precioHTML = /\d/.test(it.price || '')
+            ? '<a class="price price-link" href="' + esc(link) + '"' + atributos + '>' + esc(it.price) + '</a>'
+            : '<a class="price price-link cotiza" href="' + esc(link) + '"' + atributos + '>Cotizar por WhatsApp →</a>';
         }
-        var atributos = esExterno ? ' target="_blank" rel="noopener"' : '';
-        var conPrecio = /\d/.test(it.price || '');
-        var precioHTML = conPrecio
-          ? '<a class="price price-link" href="' + esc(link) + '"' + atributos + '>' + esc(it.price) + '</a>'
-          : '<a class="price price-link cotiza" href="' + esc(link) + '"' + atributos + '>Cotizar por WhatsApp →</a>';
         var verClases = (it.clases && it.clases.length) ? '<details class="plan-clases"><summary>Ver las ' + it.clases.length + ' clases</summary>' + clasesLista(it.clases) + '<p class="plan-clases-nota">Después: 3 mentorías especializadas.</p></details>' : '';
-        return '<div class="plan-item">' + img +
-          '<div class="plan-item-main">' + (ICONOS[it.icono] ? '<span class="plan-ico">' + iconoSVG(it.icono) + '</span>' : '') + '<span class="code">' + esc(it.code) + '</span><h3>' + esc(it.title) + '</h3><div class="meta">' + esc(it.meta) + '</div>' + verClases + '</div>' +
+        return '<div class="plan-item' + (esPlan ? ' plan-tile' : '') + '">' + img +
+          '<div class="plan-item-main">' + (ICONOS[it.icono] ? '<span class="plan-ico">' + iconoSVG(it.icono) + '</span>' : '') + '<span class="code">' + esc(it.code) + '</span><h3>' + esc(it.title) + '</h3>' + (esPlan ? metaChips(it.meta) : '<div class="meta">' + esc(it.meta) + '</div>') + verClases + '</div>' +
           precioHTML + '</div>';
-      }).join('') + '</div>' + (s.nota ? '<p class="plan-nota">' + esc(s.nota) + '</p>' : '') + '</div></section>';
+      }).join('') + '</div>' + (s.nota ? '<p class="plan-nota">' + esc(s.nota) + '</p>' : '') +
+      '<div class="plan-cta"><a class="btn primary" href="plan-de-estudios.html">Saber más del plan de estudios →</a><a class="btn ghost" href="' + wa + '" target="_blank" rel="noopener">Cotizar por WhatsApp →</a></div></div></section>';
   }
 
   function productoCard(p, whatsapp) {
@@ -834,20 +863,24 @@
   }
 
   function personajeCard(p) {
-    var img = p.imagen ? '<img src="' + esc(p.imagen) + '" alt="' + esc(p.nombre) + '">' : ('<div class="ph">Foto: ' + esc(p.nombre) + '</div>');
-    return '<div class="personaje-card">' +
-      '<div class="personaje-img">' + img + '</div>' +
-      '<h3>' + esc(p.nombre) + '</h3><div class="personaje-rol">' + esc(p.rol) + '</div><p>' + esc(p.bio) + '</p></div>';
+    var img = p.imagen ? '<img src="' + esc(p.imagen) + '" alt="' + esc(p.nombre) + '" loading="lazy">' : ('<div class="ph">Foto: ' + esc(p.nombre) + '</div>');
+    var cuerpo = '<div class="personaje-img">' + img + '</div>' +
+      '<h3>' + esc(p.nombre) + '</h3><div class="personaje-rol">' + esc(p.rol) + '</div><p>' + esc(p.bio) + '</p>' +
+      (p.slug ? '<span class="personaje-mas">Conocer más →</span>' : '');
+    return p.slug
+      ? '<a class="personaje-card con-pagina" href="personaje.html?slug=' + encodeURIComponent(p.slug) + '">' + cuerpo + '</a>'
+      : '<div class="personaje-card">' + cuerpo + '</div>';
   }
 
   function renderPersonajes(s, _contacto, opts) {
     opts = opts || {};
     var items = s.items || [];
-    var mostrar = opts.todos ? items : items.slice(0, 3);
+    var mostrar = opts.todos ? items : items.slice(0, 6);
     return wrapAbre(s) + mediaFondoHTML(s) +
       '<div class="bloque-contenido"><p class="eyebrow">' + esc(s.eyebrow) + '</p><h2>' + esc(s.titulo) + '</h2>' +
+      (s.subtitulo ? '<p class="seccion-sub">' + esc(s.subtitulo) + '</p>' : '') +
       '<div class="personajes-grid">' + mostrar.map(personajeCard).join('') + '</div>' +
-      (!opts.todos ? verTodoLink(s.id, 'Ver todos') : '') +
+      (!opts.todos && items.length > 6 ? verTodoLink(s.id, 'Ver todos') : '') +
       '</div></section>';
   }
 
@@ -1396,7 +1429,7 @@
 
 /* Capa de profundidad y movimiento (assets/fx.css + fx.js): no altera contenido */
 (function () {
-  var v = '3';
+  var v = '4';
   var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'assets/fx.css?v=' + v; document.head.appendChild(l);
   function cargar() { var sc = document.createElement('script'); sc.src = 'assets/fx.js?v=' + v; sc.defer = true; document.body.appendChild(sc); }
   if (document.body) cargar(); else document.addEventListener('DOMContentLoaded', cargar);
