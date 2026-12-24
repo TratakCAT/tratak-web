@@ -74,26 +74,6 @@
       "id": "experiencias"
     },
     {
-      "id": "colaborar",
-      "type": "destacado",
-      "eyebrow": "Alianzas · becas · fondos",
-      "titulo": "Colabora: becas, proyectos piloto y fondos",
-      "texto1": "Empresas, institutos, fundaciones y personas pueden financiar becas del plan de estudios, impulsar un piloto de bioconstrucción con materiales locales o apoyar cada mes con recompensas.",
-      "texto2": "Becas desde $9,000. Apoyo mensual desde $120.",
-      "boton_texto": "Ver cómo colaborar →",
-      "boton_link": "colaborar.html",
-      "imagen_fondo": "/images/exp/muro.jpg",
-      "estilo": "fondo",
-      "layout": "fondo_completo",
-      "fondo": "imagen",
-      "color_texto": "claro",
-      "color_titulo": "#ffffff",
-      "color_acento": "#ffd58a",
-      "icono": "corazon",
-      "video_fondo": "",
-      "fuente_titulo": ""
-    },
-    {
       "items": [
         {
           "imagen": "/images/whatsapp-image-2026-10-08-at-1.05.03-pm1.jpeg",
@@ -122,19 +102,64 @@
       "estilo": "fondo",
       "color_texto": "claro",
       "boton_texto": "Agendar visita →",
-      "eyebrow": "El taller",
+      "eyebrow": "El taller y sus valores",
       "layout": "fondo_completo",
       "video_fondo": "",
       "fuente_titulo": "",
-      "texto1": "Laboratorio escuela donde se exploran nuevas relaciones entre biomateriales, técnicas de vanguardia y ancestrales así como el entrenamiento de la atención. Un espacio para aprender haciendo, experimentar y crear a través de cursos, talleres y proyectos que integra biofabricación, cerámica, impresión 3D, micelio, realidad virtual y fabricación digital.",
+      "texto1": "Un laboratorio-escuela para aprender haciendo: biomateriales, cerámica, impresión 3D, micelio, realidad virtual y fabricación digital, con técnicas de vanguardia y ancestrales. Lo sostienen tres valores: la materia como origen, la técnica como oficio y la contemplación como manera de estar presentes.",
       "fondo": "imagen",
-      "texto2": "Entre tierra y código, entre manos y pantallas, te invitamos a la realización de la experiencia directa.",
+      "texto2": "Entre tierra y código, entre manos y pantallas: experiencia directa, para liberarnos del tecno-estrés y crear en beneficio de todos los seres sintientes.",
       "boton_link": "#contacto",
       "color_titulo": "#d946da",
       "icono": "ubicacion",
       "titulo": "C.A.T. Centro de Aprendizaje Tecno-ontológico",
       "type": "destacado",
       "id": "taller"
+    },
+    {
+      "items": [
+        {
+          "num": "01 · Materia",
+          "title": "Mater: el origen",
+          "text": "Empezamos por observar la materia: de dónde viene, cómo se comporta y con qué se relaciona. Diseñar es dialogar con lo que nos da forma.",
+          "imagen": "/images/013862e4ea2b2a2a8e0266252d140c4e.jpg",
+          "icono": "ceramica"
+        },
+        {
+          "num": "02 · Técnica",
+          "title": "Téchnē: el oficio",
+          "text": "El conocimiento nace del hacer: la mano que prueba, la herramienta que transforma, el material que responde. Aprendemos experimentando, fallando y volviendo a intentar.",
+          "imagen": "/images/img_2291.jpg",
+          "icono": "vr"
+        },
+        {
+          "num": "03 · Contemplación",
+          "title": "Tratak: mirar con atención",
+          "text": "Contemplar no nos separa de la acción: hace consciente cómo percibimos, creamos y nos relacionamos con la tecnología y la materia. Tratak viene del sánscrito y significa contemplación.",
+          "imagen": "/images/chatgpt-image-18-may-2026-10_12_57-p.m..jpg",
+          "icono": "contemplacion"
+        },
+        {
+          "num": "Diseño Transpersonal",
+          "title": "Liberar el tecno-estrés",
+          "text": "Observar lo que existe, intervenir con no-acción y atender lo que emerge, sin prisas industriales y con bienestar para todos los seres.",
+          "imagen": "/images/gemini_generated_image_gu69h7gu69h7gu69.jpg",
+          "icono": "montana"
+        }
+      ],
+      "color_acento": "#ffffff",
+      "color_texto": "oscuro",
+      "eyebrow": "Materia · Técnica · Contemplación",
+      "fuente_titulo": "",
+      "fondo": "ninguno",
+      "color_etiqueta": "",
+      "color_fondo": "#71b7dc",
+      "color_titulo": "#000000",
+      "icono": "atomo",
+      "titulo": "Los valores de CAT",
+      "type": "pilares",
+      "color_cuerpo": "",
+      "id": "Nuestra filosofía"
     },
     {
       "items": [
@@ -310,6 +335,26 @@
       ]
     },
     {
+      "id": "colaborar",
+      "type": "destacado",
+      "eyebrow": "Alianzas · becas · fondos",
+      "titulo": "Colabora: becas, proyectos piloto y fondos",
+      "texto1": "Empresas, institutos, fundaciones y personas pueden financiar becas del plan de estudios, impulsar un piloto de bioconstrucción con materiales locales o apoyar cada mes con recompensas.",
+      "texto2": "Becas desde $9,000. Apoyo mensual desde $120.",
+      "boton_texto": "Ver cómo colaborar →",
+      "boton_link": "colaborar.html",
+      "imagen_fondo": "/images/exp/muro.jpg",
+      "estilo": "fondo",
+      "layout": "fondo_completo",
+      "fondo": "imagen",
+      "color_texto": "claro",
+      "color_titulo": "#ffffff",
+      "color_acento": "#ffd58a",
+      "icono": "corazon",
+      "video_fondo": "",
+      "fuente_titulo": ""
+    },
+    {
       "items": [
         {
           "titulo": "Exposición 5 biomateriales imprimibles en 3D",
@@ -457,66 +502,6 @@
       "titulo": "Materializaciones bajo pedido",
       "type": "productos",
       "id": "tienda bajo pedido"
-    },
-    {
-      "items": [
-        {
-          "num": "01 · Materialidad",
-          "title": "Mater (madre, la fuente o el origen de donde proviene algo)",
-          "text": "La materia es nuestro punto de partida. Antes de transformarla, aprendemos a observarla: su origen, sus propiedades, sus comportamientos y las relaciones que establece con el entorno. Diseñar es entrar en diálogo con aquello que nos da forma.",
-          "imagen": "/images/013862e4ea2b2a2a8e0266252d140c4e.jpg",
-          "icono": "ceramica"
-        },
-        {
-          "num": "02 · Tecnología",
-          "title": "Téchnē (τέχνη) (arte u oficio)",
-          "text": "El conocimiento que emerge del hacer: de la mano que prueba, de la herramienta que transforma y del material que responde.  Aprendemos experimentando, construyendo, fallando y volviendo a intentar.",
-          "imagen": "/images/img_2291.jpg",
-          "icono": "vr"
-        },
-        {
-          "num": "03 · Contemplación (Tratak)",
-          "title": "Tratak ( त्राटक ) (mirar, observar o contemplar)",
-          "text": "Contemplar es detenerse para observar con atención. La contemplación no es separarse de la acción, sino hacer consciente nuestra manera de percibir, crear y relacionarnos con la tecnología y la materia. Tratak viene del sánscrito y quiere decir contemplación.",
-          "imagen": "/images/chatgpt-image-18-may-2026-10_12_57-p.m..jpg",
-          "icono": "contemplacion"
-        },
-        {
-          "num": "Diseño Tranpersonal",
-          "title": "La liberación del tecno-estrés.",
-          "text": "Materialidad y acción en contemplación forman una práctica: observar lo que existe, intervenir mediante la no-acción y permanecer atentos a lo que emerge. Sin prisas industriales, ofrecer soluciones para el bienestar de todos los seres sintientes.",
-          "imagen": "/images/gemini_generated_image_gu69h7gu69h7gu69.jpg",
-          "icono": "montana"
-        }
-      ],
-      "color_acento": "#ffffff",
-      "color_texto": "oscuro",
-      "eyebrow": "Fundamentos",
-      "fuente_titulo": "",
-      "fondo": "ninguno",
-      "color_etiqueta": "",
-      "color_fondo": "#71b7dc",
-      "color_titulo": "#000000",
-      "icono": "atomo",
-      "titulo": "Nuestra Filosofía",
-      "type": "pilares",
-      "color_cuerpo": "",
-      "id": "Nuestra filosofía"
-    },
-    {
-      "color_acento": "#ffe88d",
-      "texto": "Vivimos rodeados de tecnología, es momento de también estar presentes en nuestra experiencia.\n\nDesde el diseño transpersonal, tratak.cat explora otras formas de relacionarnos con ella \nal ritmo presente, involucrando ejercicios de respiración, el cultivo de la atención con la fabricación digital y la introspección tecno-ontológica y aprendizaje kinestésico con el contacto biomaterial.\n\nLiberarnos de aquello que nos desconecta de nosotros mismos mientras creamos nuevos sistemas para el beneficio de todos los seres sintientes.\n\nEntre tierra y código, entre manos y pantallas, todos fermentamos la experiencia directa.\n",
-      "imagen_fondo": "/images/a50fcefa-ab61-445a-a920-d52c22835b30.jpg",
-      "color_texto": "claro",
-      "eyebrow": "La Práctica",
-      "fuente_titulo": "",
-      "fondo": "imagen",
-      "imagen": "",
-      "color_fondo": "#b71b1b",
-      "icono": "estrella",
-      "titulo": "",
-      "type": "texto_destacado",
-      "id": "manifiesto"
     },
     {
       "items": [
