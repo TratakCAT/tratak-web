@@ -271,7 +271,7 @@
     });
     // páginas del sitio que no son secciones de esta página
     var PAGINAS = [
-      { titulo: 'Colaborar: alianzas, becas y fondos', snip: 'Patrocina becas, financia proyectos piloto, fondos, Patreon y Buy Me a Coffee', href: 'colaborar.html', claves: 'colaborar alianza alianzas becas beca patrocinio donar donativo donacion fondo fondos patreon buy me a coffee techo empresa rse fundacion apoyar voluntariado' },
+      { titulo: 'Colaborar: alianzas, becas y fondos', snip: 'Patrocina becas, financia proyectos piloto, fondos, Patreon y Buy Me a Coffee', href: 'colaborar.html', claves: 'colaborar alianza alianzas becas beca patrocinio donar donativo donacion fondo fondos patreon buy me a coffee organizaciones empresa rse fundacion apoyar voluntariado' },
       { titulo: 'Experiencias en la naturaleza', snip: 'Talleres de una tarde o un fin de semana en El Capricho: cerámica LDM, biomateriales, hongos, VR y contemplación', href: 'experiencias.html', claves: 'experiencias naturaleza taller tarde fin de semana retiro capricho guayabos regalo grupo escuela empresa precio barato' },
       { titulo: "Rudolf Steiner", snip: "Escuelas Waldorf, Agricultura Biodinámica", href: 'personaje.html?slug=rudolf-steiner', claves: "rudolf steiner escuelas waldorf, agricultura biodinámica referente personaje" },
       { titulo: "Alan Watts", snip: "Filosofía oriental", href: 'personaje.html?slug=alan-watts', claves: "alan watts filosofía oriental referente personaje" },
