@@ -25,6 +25,7 @@
     setInterval(function () { var h = $('mascota'); if (!h || document.hidden) return; if (h.classList.contains('oculta')) return; h.classList.add('esconde'); setTimeout(function () { h.classList.remove('esconde'); dice(azar(m.frases)); }, 2600); }, 38000);
     $('m-av').addEventListener('click', function () { dice(azar(m.frases)); if (window.HeyoAudio) { HeyoAudio.arrancar(); HeyoAudio.sfx('elegir'); } });
     setInterval(function () { if (!document.hidden && escena && (escena.estado() === 'idle' || escena.estado() === 'done')) dice(azar(m.frases)); }, 21000);
+    setInterval(function () { var st = escena && escena.estado && escena.estado(); if (!document.hidden && st && st !== 'idle' && st !== 'done') dice(azar(m.frases)); }, 9000);
     $('mantra').innerHTML = (m.mantra || []).map(function (x) { return '<p><b>' + esc(x.letra) + '</b>' + esc(x.texto) + '</p>'; }).join('');
   }
 
@@ -61,14 +62,15 @@
     var enEscena = false, enLectura = false;
     function aplica() {
       var iching = $('iching') && !$('iching').hidden;
-      var oculta = iching || (!enLectura && !enEscena);
+      var fin = window.__hy && window.__hy.estado && window.__hy.estado() === 'done';
+      var oculta = iching || !enEscena || fin;
       h.classList.toggle('oculta', oculta); h.classList.toggle('lectura', !oculta);
       if (oculta) { var b = $('m-burbuja'); if (b) b.classList.remove('on'); }
     }
     var ioE = new IntersectionObserver(function (es) { enEscena = es[0].isIntersecting && es[0].intersectionRatio > .12; aplica(); }, { threshold: [0, .12, .5] });
-    var ioL = new IntersectionObserver(function (es) { enLectura = es[0].isIntersecting; aplica(); if (enLectura && !h.classList.contains('oculta')) setTimeout(function () { dichoDe('alTerminar'); }, 900); }, { threshold: [0, .1] });
+    var ioL = new IntersectionObserver(function (es) { enLectura = es[0].isIntersecting; aplica(); }, { threshold: [0, .1] });
     var e = document.querySelector('.escena-wrap'), l = $('lectura'); if (e) ioE.observe(e); if (l) ioL.observe(l);
-    h.classList.add('oculta');
+    h.classList.add('oculta'); setInterval(aplica, 500);
     ['t-cartas', 't-iching'].forEach(function (id) { var b = $(id); if (b) b.addEventListener('click', function () { setTimeout(aplica, 60); }); });
   })();
 
