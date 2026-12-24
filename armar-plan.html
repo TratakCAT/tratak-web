@@ -50,6 +50,13 @@
 
   /* tablero */
   .tablero{ display:flex; gap:12px; overflow-x:auto; padding:4px 2px 16px; scroll-snap-type:x proximity; align-items:flex-start; -webkit-overflow-scrolling:touch; }
+  /* [PUNTO CIEGO] en celular la columna "Agregar un tópico" quedaba al final, fuera de vista: barra fija de atajos */
+  .tab-nav{ display:flex; gap:8px; overflow-x:auto; padding:2px 2px 10px; scrollbar-width:none; position:sticky; top:82px; z-index:4; background:rgba(255,255,255,.88); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); border-radius:999px; padding:6px; margin:14px 0 8px; }
+  .tab-nav::-webkit-scrollbar{ display:none; }
+  .tab-nav button{ flex:none; border:2px solid var(--ac,#999); background:#fff; color:var(--tk-ink); font:inherit; font-size:14px; font-weight:700; padding:10px 14px; border-radius:999px; cursor:pointer; min-height:44px; white-space:nowrap; }
+  .tab-nav button.on{ background:var(--ac,#333); color:#fff; }
+  .tab-nav button.agregar{ background:var(--tk-ink); border-color:var(--tk-ink); color:#fff; box-shadow:0 4px 14px rgba(0,0,0,.25); }
+  .tab-nav button.agregar.on{ outline:3px solid #7de772; outline-offset:2px; }
   .col{ flex:0 0 min(310px,84vw); background:rgba(255,255,255,.78); border-radius:22px; border:2px solid var(--ac,#999); scroll-snap-align:start; overflow:hidden; }
   .col.nuevo{ --ac:#8e8e9a; border-style:dashed; background:rgba(255,255,255,.55); }
   .col.quieta,.kt.quieta{ opacity:.35; }
@@ -198,7 +205,7 @@
       <h2>2 · Tu plan</h2>
       <div class="seg" id="vista-g"><button type="button" data-v="tablero" class="on">▦ Tablero</button><button type="button" data-v="ruta">🗺 Ruta</button><button type="button" data-v="cal">📅 Calendario</button></div>
     </div>
-    <div id="vista-tablero"><div class="tablero" id="tablero"></div></div>
+    <div id="vista-tablero"><nav class="tab-nav no-print" id="tab-nav" aria-label="Ir a una columna del tablero"></nav><div class="tablero" id="tablero"></div></div>
     <div id="vista-ruta" hidden><div class="ruta" id="ruta"></div></div>
     <div id="vista-cal" hidden><div id="cal"></div></div>
   </section>
@@ -447,8 +454,27 @@ function renderTablero(C){
     (faltan.length>1?'<button type="button" class="btn sm" data-addtop="todos">Plan completo (3 tópicos)</button>':'')+
     '<div class="sem" style="font-size:13px"><span class="lbl" style="margin:6px 0 4px">O una sesión suelta</span><select id="suelta" style="width:100%"><option value="">Elegir clase o mentoría…</option>'+TOP.map(function(t){ return '<optgroup label="'+t.emoji+' '+esc(t.titulo)+'">'+t.clases.map(function(c){ var ya=bloque(t.id)&&bloque(t.id).ses.some(function(s){ return s.k==='c'&&s.n===c.n; }); return ya?'':'<option value="'+t.id+':c:'+c.n+'">Clase '+c.n+' · '+esc(c.t)+'</option>'; }).join('')+'<option value="'+t.id+':m:0">Mentoría (tema a elegir)</option></optgroup>'; }).join('')+'</select></div>'+
     '</div></div>';
-  host.innerHTML=h; host.scrollLeft=sx;
+  host.innerHTML=h; host.scrollLeft=sx; navTablero();
 }
+function navTablero(){
+  var nav=$('tab-nav'), host=$('tablero'); if(!nav) return;
+  var cols=host.querySelectorAll(':scope > .col'), h='';
+  cols.forEach(function(c,i){
+    var cab=c.querySelector('h3'), nuevo=c.classList.contains('nuevo');
+    var txt=nuevo?'＋ Agregar tópico':(cab?cab.textContent:'Columna '+(i+1));
+    h+='<button type="button" data-ir="'+i+'" class="'+(nuevo?'agregar':'')+'" style="--ac:'+(c.style.getPropertyValue('--ac')||'#999')+'">'+esc(txt.length>26?txt.slice(0,25)+'…':txt)+'</button>';
+  });
+  nav.innerHTML=h; marcaNav();
+}
+function marcaNav(){
+  var nav=$('tab-nav'), host=$('tablero'); if(!nav) return;
+  var cols=host.querySelectorAll(':scope > .col'), x=host.scrollLeft+host.clientWidth/2, act=0;
+  cols.forEach(function(c,i){ if(c.offsetLeft-host.offsetLeft<=x) act=i; });
+  if(host.scrollLeft+host.clientWidth>=host.scrollWidth-4) act=cols.length-1;
+  nav.querySelectorAll('button').forEach(function(b,i){ b.classList.toggle('on',i===act); });
+}
+$('tab-nav').addEventListener('click',function(e){ var b=e.target.closest('[data-ir]'); if(!b) return; var c=$('tablero').querySelectorAll(':scope > .col')[+b.getAttribute('data-ir')]; if(c) $('tablero').scrollTo({left:c.offsetLeft-$('tablero').offsetLeft-2,behavior:'smooth'}); });
+$('tablero').addEventListener('scroll',function(){ clearTimeout(window.__nv); window.__nv=setTimeout(marcaNav,60); },{passive:true});
 
 function renderRuta(C){
   var r=$('ruta'), h='', k=0;
