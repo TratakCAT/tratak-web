@@ -197,9 +197,16 @@
     return out;
   }
 
+  // Secciones plegadas de la portada: se abren solas cuando un enlace o el buscador lleva a ellas
+  function abrirPlegada(el) {
+    if (!el) return;
+    var propia = el.matches && el.matches('.sec-plegada') ? el.querySelector('.sec-det') : null;
+    if (propia) propia.open = true;
+    for (var d = el.closest && el.closest('details'); d; d = d.parentElement && d.parentElement.closest('details')) d.open = true;
+  }
+
   function irA(el) {
-    var det = el.closest ? el.closest('details') : null;
-    if (det) det.open = true;
+    abrirPlegada(el);
     el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     el.classList.add('menu-resaltado');
     setTimeout(function () { el.classList.remove('menu-resaltado'); }, 1700);
@@ -771,10 +778,12 @@
   }
   function tile(n, l) { return '<span class="ptile"><b>' + esc(n) + '</b><small>' + esc(l) + '</small></span>'; }
 
-  function renderListaPrecios(s, contacto) {
+  function renderListaPrecios(s, contacto, opts) {
+    var plega = !!(opts && opts.portada);
     var wa = 'https://wa.me/' + esc(contacto ? contacto.whatsapp : '') + '?text=' + encodeURIComponent('Hola, quiero cotizar el plan de estudios de CAT. ¿Me compartes precio, fechas y modalidad (presencial, en línea o híbrido)?');
     return wrapAbre(s) + mediaFondoHTML(s) +
       '<div class="bloque-contenido"><p class="eyebrow">' + esc(s.eyebrow) + '</p><h2>' + esc(s.titulo) + '</h2>' + gankyilBloque(s) +
+      (plega ? '<details class="plan-todos"><summary>Ver programas, clases y asesoría</summary>' : '') +
       '<div class="plan-list">' + (s.items || []).map(function (it) {
         var img = it.imagen ? '<div class="plan-item-img"><img src="' + esc(it.imagen) + '" alt=""></div>' : '';
         var esPlan = /^(T[ÓO]PICO|P\.E\.S)/i.test(it.code || '');
@@ -799,7 +808,7 @@
         return '<div class="plan-item' + (esPlan ? ' plan-tile' : '') + '">' + img +
           '<div class="plan-item-main">' + (ICONOS[it.icono] ? '<span class="plan-ico">' + iconoSVG(it.icono) + '</span>' : '') + '<span class="code">' + esc(it.code) + '</span><h3>' + esc(it.title) + '</h3>' + (esPlan ? metaChips(it.meta) : '<div class="meta">' + esc(it.meta) + '</div>') + verClases + '</div>' +
           precioHTML + '</div>';
-      }).join('') + '</div>' + (s.nota ? '<p class="plan-nota">' + esc(s.nota) + '</p>' : '') +
+      }).join('') + '</div>' + (s.nota ? '<p class="plan-nota">' + esc(s.nota) + '</p>' : '') + (plega ? '</details>' : '') +
       '<div class="plan-cta"><a class="btn primary" href="plan-de-estudios.html">Saber más del plan de estudios →</a><a class="btn ghost" href="' + wa + '" target="_blank" rel="noopener">Cotizar por WhatsApp →</a></div></div></section>';
   }
 
@@ -842,8 +851,8 @@
     return wrapAbre(s) + mediaFondoHTML(s) +
       '<div class="bloque-contenido"><p class="eyebrow">' + esc(s.eyebrow) + '</p><h2>' + esc(s.titulo) + '</h2>' +
       '<div class="media-grid">' +
-      '<div class="media-item"><div class="media-frame"><iframe src="https://www.youtube.com/embed/' + ytId + '" title="video" frameborder="0" allowfullscreen></iframe></div><p class="media-caption">' + esc(s.video_caption) + '</p></div>' +
-      '<div class="media-item"><div class="media-frame"><iframe src="' + esc(s.p5_url) + '" title="p5" frameborder="0"></iframe></div><p class="media-caption">' + esc(s.p5_caption) + '</p></div>' +
+      '<div class="media-item"><div class="media-frame"><iframe src="https://www.youtube.com/embed/' + ytId + '" title="video" loading="lazy" frameborder="0" allowfullscreen></iframe></div><p class="media-caption">' + esc(s.video_caption) + '</p></div>' +
+      '<div class="media-item"><div class="media-frame"><iframe src="' + esc(s.p5_url) + '" title="p5" loading="lazy" frameborder="0"></iframe></div><p class="media-caption">' + esc(s.p5_caption) + '</p></div>' +
       '</div></div></section>';
   }
 
@@ -876,6 +885,11 @@
       : '<div class="personaje-card">' + cuerpo + '</div>';
   }
 
+  function personajeMini(p) {
+    var cont = (p.imagen ? '<img src="' + esc(p.imagen) + '" alt="" loading="lazy">' : '<span class="ph"></span>') + '<strong>' + esc(p.nombre) + '</strong><small>' + esc(p.rol) + '</small>';
+    return p.slug ? '<a class="personaje-mini" href="personaje.html?slug=' + encodeURIComponent(p.slug) + '">' + cont + '</a>' : '<div class="personaje-mini">' + cont + '</div>';
+  }
+
   function renderPersonajes(s, _contacto, opts) {
     opts = opts || {};
     var items = s.items || [];
@@ -883,8 +897,8 @@
     return wrapAbre(s) + mediaFondoHTML(s) +
       '<div class="bloque-contenido"><p class="eyebrow">' + esc(s.eyebrow) + '</p><h2>' + esc(s.titulo) + '</h2>' +
       (s.subtitulo ? '<p class="seccion-sub">' + esc(s.subtitulo) + '</p>' : '') +
-      '<div class="personajes-grid">' + mostrar.map(personajeCard).join('') + '</div>' +
-      (!opts.todos && items.length > 6 ? verTodoLink(s.id, 'Ver todos') : '') +
+      (opts.portada ? '<div class="personajes-mini">' + items.map(personajeMini).join('') + '</div>' : '<div class="personajes-grid">' + mostrar.map(personajeCard).join('') + '</div>') +
+      (!opts.todos && !opts.portada && items.length > 6 ? verTodoLink(s.id, 'Ver todos') : '') +
       '</div></section>';
   }
 
@@ -1162,6 +1176,15 @@
   // Tipos de bloque que soportan "página dedicada" (listado completo)
   var TIPOS_CON_PAGINA_DEDICADA = { galeria: true, blog: true, personajes: true, productos: true, eventos_pasados: true };
 
+  // "plegada": true en content.json deja solo el título de la sección; el resto se abre al tocarlo
+  function plegar(html) {
+    var m = /((?:<div class="sec-icono">[\s\S]*?<\/div>)?)(<p class="eyebrow">[\s\S]*?<\/p>)(<h2>[\s\S]*?<\/h2>)/.exec(html);
+    if (!m || !/<\/div><\/section>$/.test(html)) return html;
+    return html.replace('class="wrap seccion-bloque ', 'class="wrap seccion-bloque sec-plegada ')
+      .replace(m[0], function () { return '<details class="sec-det"><summary>' + m[1] + '<div class="sec-tit">' + m[2] + m[3] + '</div><span class="pilar-mas" aria-hidden="true"></span></summary><div class="sec-cuerpo">'; })
+      .replace(/<\/div><\/section>$/, '</div></details></div></section>');
+  }
+
   function renderSecciones(secciones, contacto, opts) {
     opts = opts || {};
     return (secciones || []).map(function (s) {
@@ -1172,7 +1195,7 @@
         var ic = '<div class="sec-icono">' + iconoSVG(s.icono) + '</div>';
         out = out.indexOf('<p class="eyebrow">') !== -1 ? out.replace('<p class="eyebrow">', ic + '<p class="eyebrow">') : out.replace('<h2', ic + '<h2');
       }
-      return out;
+      return s.plegada && opts.portada ? plegar(out) : out;
     }).join('');
   }
 
@@ -1290,7 +1313,7 @@
     html += themeStyleTag(content.theme);
     html += renderNav(content.theme);
     html += renderHero(content.hero);
-    html += '<div id="main-sections">' + renderSecciones(content.secciones, content.contacto, { eventosProximos: eventosProximos || [], eventos: todosLosEventos || [] }) + '</div>';
+    html += '<div id="main-sections">' + renderSecciones(content.secciones, content.contacto, { portada: true, eventosProximos: eventosProximos || [], eventos: todosLosEventos || [] }) + '</div>';
     html += renderContacto(content.contacto);
     html += renderFooter();
     html += renderLightbox();
@@ -1343,14 +1366,20 @@
       var el = buscarAncla(a.getAttribute('data-ancla'));
       if (!el) return; // otra página: navega normal
       e.preventDefault();
+      abrirPlegada(el);
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
       if (history.replaceState) history.replaceState(null, '', '#' + a.getAttribute('data-ancla'));
     });
-    var h = (location.hash || '').replace('#', '');
-    if (h && !document.getElementById(h)) {
-      var el = buscarAncla(h);
-      if (el) setTimeout(function () { el.scrollIntoView({ block: 'start' }); }, 50);
+    // al abrir una sección plegada los carruseles y videos vuelven a medirse
+    document.addEventListener('toggle', function (e) { if (e.target.open && e.target.matches('.sec-det')) window.dispatchEvent(new Event('resize')); }, true);
+    function irAlHash() {
+      var h = (location.hash || '').replace('#', '');
+      try { h = decodeURIComponent(h); } catch (e) {}
+      var el = h && buscarAncla(h);
+      if (el) { abrirPlegada(el); setTimeout(function () { el.scrollIntoView({ block: 'start' }); }, 50); }
     }
+    window.addEventListener('hashchange', irAlHash);
+    irAlHash();
   }
 
   function bindGlobalInteractions(theme) {

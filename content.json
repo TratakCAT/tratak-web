@@ -63,7 +63,7 @@
       "layout": "fondo_completo",
       "video_fondo": "",
       "fuente_titulo": "",
-      "texto1": "Cerámica LDM, impresión 3D, láser, realidad virtual, biomateriales, hongos y contemplación en un espacio de bosque junto a una comunidad ecológica. Desde 2 horas, una tarde o un fin de semana, para quien quiere empezar sin comprometerse.",
+      "texto1": "Cerámica, impresión 3D, realidad virtual, biomateriales y hongos en El Capricho. Desde 2 horas hasta un fin de semana, sin experiencia previa.",
       "fondo": "imagen",
       "texto2": "Desde $450 por persona. Lo que pagas se abona a tu plan de estudios.",
       "boton_link": "experiencias.html",
@@ -72,94 +72,6 @@
       "titulo": "Una tarde en el bosque, con las manos en la materia",
       "type": "destacado",
       "id": "experiencias"
-    },
-    {
-      "items": [
-        {
-          "imagen": "/images/whatsapp-image-2026-10-08-at-1.05.03-pm1.jpeg",
-          "pie": "Galardón categoría emprendimiento promesa 3er lugar"
-        },
-        {
-          "imagen": "/images/whatsapp-image-2026-10-08-at-1.05.03-pm.jpeg",
-          "pie": "El Gobernador de Jalisco otorgando el galardón"
-        }
-      ],
-      "color_acento": "#ed8b66",
-      "texto": "La máxima distinción otorgada por el Gobierno del Estado de Jalisco para reconocer a personas, empresas e instituciones que impulsan la innovación, el empleo y la competitividad.",
-      "color_texto": "oscuro",
-      "eyebrow": "Galardón",
-      "fondo": "color",
-      "color_fondo": "#5e56d7",
-      "color_titulo": "#000000",
-      "icono": "llama",
-      "titulo": "Premio Emprendimiento Jalisco 2026 - Categoría Promesa",
-      "type": "carrusel",
-      "id": "Carrusel"
-    },
-    {
-      "color_acento": "#ef8d8d",
-      "imagen_fondo": "/images/taller-ldm.jpg",
-      "estilo": "fondo",
-      "color_texto": "claro",
-      "boton_texto": "Agendar visita →",
-      "eyebrow": "El taller y sus valores",
-      "layout": "fondo_completo",
-      "video_fondo": "",
-      "fuente_titulo": "",
-      "texto1": "Un laboratorio-escuela para aprender haciendo: biomateriales, cerámica, impresión 3D, micelio, realidad virtual y fabricación digital, con técnicas de vanguardia y ancestrales. Lo sostienen tres valores: la materia como origen, la técnica como oficio y la contemplación como manera de estar presentes.",
-      "fondo": "imagen",
-      "texto2": "Entre tierra y código, entre manos y pantallas: experiencia directa, para liberarnos del tecno-estrés y crear en beneficio de todos los seres sintientes.",
-      "boton_link": "#contacto",
-      "color_titulo": "#d946da",
-      "icono": "ubicacion",
-      "titulo": "C.A.T. Centro de Aprendizaje Tecno-ontológico",
-      "type": "destacado",
-      "id": "taller"
-    },
-    {
-      "items": [
-        {
-          "num": "01 · Materia",
-          "title": "Mater: el origen",
-          "text": "Empezamos por observar la materia: de dónde viene, cómo se comporta y con qué se relaciona. Diseñar es dialogar con lo que nos da forma.",
-          "imagen": "/images/013862e4ea2b2a2a8e0266252d140c4e.jpg",
-          "icono": "ceramica"
-        },
-        {
-          "num": "02 · Técnica",
-          "title": "Téchnē: el oficio",
-          "text": "El conocimiento nace del hacer: la mano que prueba, la herramienta que transforma, el material que responde. Aprendemos experimentando, fallando y volviendo a intentar.",
-          "imagen": "/images/img_2291.jpg",
-          "icono": "vr"
-        },
-        {
-          "num": "03 · Contemplación",
-          "title": "Tratak: mirar con atención",
-          "text": "Contemplar no nos separa de la acción: hace consciente cómo percibimos, creamos y nos relacionamos con la tecnología y la materia. Tratak viene del sánscrito y significa contemplación.",
-          "imagen": "/images/chatgpt-image-18-may-2026-10_12_57-p.m..jpg",
-          "icono": "contemplacion"
-        },
-        {
-          "num": "Diseño Transpersonal",
-          "title": "Liberar el tecno-estrés",
-          "text": "Observar lo que existe, intervenir con no-acción y atender lo que emerge, sin prisas industriales y con bienestar para todos los seres.",
-          "imagen": "/images/gemini_generated_image_gu69h7gu69h7gu69.jpg",
-          "icono": "montana"
-        }
-      ],
-      "color_acento": "#ffffff",
-      "color_texto": "oscuro",
-      "eyebrow": "Materia · Técnica · Contemplación",
-      "fuente_titulo": "",
-      "fondo": "ninguno",
-      "color_etiqueta": "",
-      "color_fondo": "#71b7dc",
-      "color_titulo": "#000000",
-      "icono": "atomo",
-      "titulo": "Los valores de CAT",
-      "type": "pilares",
-      "color_cuerpo": "",
-      "id": "Nuestra filosofía"
     },
     {
       "items": [
@@ -311,8 +223,8 @@
       "type": "destacado",
       "eyebrow": "Nuevo · Tarjeta Nueve Vidas",
       "titulo": "Cada día que vienes a aprender deja huella",
-      "texto1": "Suma una huella por cada clase, mentoría o taller. Cada tres ganas un premio: un corte láser en madera, un acompañante gratis y, con nueve, un hotel de insectos o un guardián de semillas.",
-      "texto2": "La tarjeta es gratis y vive en tu teléfono, sin descargar nada.",
+      "texto1": "Suma una huella por cada clase, mentoría o taller. Cada tres ganas un premio.",
+      "texto2": "",
       "boton_texto": "Ver mi tarjeta →",
       "boton_link": "nueve-vidas.html",
       "imagen_fondo": "/images/lealtad/portada.png",
@@ -323,6 +235,110 @@
       "color_titulo": "#ffffff",
       "color_acento": "#7de772",
       "icono": "estrella"
+    },
+    {
+      "items": [
+        {
+          "name": "Hábitat de insectos",
+          "cat": "Cerámica",
+          "price": "$600 MXN",
+          "image": "/images/whatsapp-image-2026-05-27-at-12.52.08-pm.jpeg"
+        },
+        {
+          "name": "Gestos Materiales",
+          "cat": "Escultura de pared",
+          "price": "$300 MXN",
+          "image": "/images/whatsapp-image-2026-05-27-at-12.53.11-pm.jpeg"
+        },
+        {
+          "name": "Bio-Kits",
+          "cat": "Decoración",
+          "price": "$950 MXN",
+          "image": "/images/whatsapp-image-2026-09-07-at-7.43.51-pm.jpeg"
+        },
+        {
+          "name": "Proyectos Especiales",
+          "cat": "Personalizado",
+          "price": "A Cotizar",
+          "image": "/images/whatsapp-image-2026-09-07-at-7.44.03-pm.jpeg"
+        }
+      ],
+      "color_acento": "",
+      "color_texto": "oscuro",
+      "eyebrow": "Neo-Artesanías",
+      "fuente_titulo": "",
+      "fondo": "color",
+      "color_fondo": "#6ebe6e",
+      "icono": "semilla",
+      "titulo": "Materializaciones bajo pedido",
+      "type": "productos",
+      "id": "tienda bajo pedido"
+    },
+    {
+      "color_acento": "#ef8d8d",
+      "imagen_fondo": "/images/taller-ldm.jpg",
+      "estilo": "fondo",
+      "color_texto": "claro",
+      "boton_texto": "Agendar visita →",
+      "eyebrow": "Quiénes somos",
+      "layout": "fondo_completo",
+      "video_fondo": "",
+      "fuente_titulo": "",
+      "texto1": "Un laboratorio-escuela para aprender haciendo, entre técnicas ancestrales y de vanguardia: la materia como origen, la técnica como oficio y la contemplación como manera de estar presentes.",
+      "fondo": "imagen",
+      "texto2": "",
+      "boton_link": "#contacto",
+      "color_titulo": "#d946da",
+      "icono": "ubicacion",
+      "titulo": "C.A.T. Centro de Aprendizaje Tecno-ontológico",
+      "type": "destacado",
+      "id": "taller"
+    },
+    {
+      "items": [
+        {
+          "num": "01 · Materia",
+          "title": "Mater: el origen",
+          "text": "Empezamos por observar la materia: de dónde viene, cómo se comporta y con qué se relaciona. Diseñar es dialogar con lo que nos da forma.",
+          "imagen": "/images/013862e4ea2b2a2a8e0266252d140c4e.jpg",
+          "icono": "ceramica"
+        },
+        {
+          "num": "02 · Técnica",
+          "title": "Téchnē: el oficio",
+          "text": "El conocimiento nace del hacer: la mano que prueba, la herramienta que transforma, el material que responde. Aprendemos experimentando, fallando y volviendo a intentar.",
+          "imagen": "/images/img_2291.jpg",
+          "icono": "vr"
+        },
+        {
+          "num": "03 · Contemplación",
+          "title": "Tratak: mirar con atención",
+          "text": "Contemplar no nos separa de la acción: hace consciente cómo percibimos, creamos y nos relacionamos con la tecnología y la materia. Tratak viene del sánscrito y significa contemplación.",
+          "imagen": "/images/chatgpt-image-18-may-2026-10_12_57-p.m..jpg",
+          "icono": "contemplacion"
+        },
+        {
+          "num": "Diseño Transpersonal",
+          "title": "Liberar el tecno-estrés",
+          "text": "Observar lo que existe, intervenir con no-acción y atender lo que emerge, sin prisas industriales y con bienestar para todos los seres.",
+          "imagen": "/images/gemini_generated_image_gu69h7gu69h7gu69.jpg",
+          "icono": "montana"
+        }
+      ],
+      "color_acento": "#ffffff",
+      "color_texto": "oscuro",
+      "eyebrow": "Materia · Técnica · Contemplación",
+      "fuente_titulo": "",
+      "fondo": "ninguno",
+      "color_etiqueta": "",
+      "color_fondo": "#71b7dc",
+      "color_titulo": "#000000",
+      "icono": "atomo",
+      "titulo": "Los valores de CAT",
+      "type": "pilares",
+      "color_cuerpo": "",
+      "id": "Nuestra filosofía",
+      "plegada": true
     },
     {
       "estilo_fuente": null,
@@ -353,24 +369,28 @@
       ]
     },
     {
-      "id": "colaborar",
-      "type": "destacado",
-      "eyebrow": "Alianzas · becas · fondos",
-      "titulo": "Colabora: becas, proyectos piloto y fondos",
-      "texto1": "Empresas, institutos, fundaciones y personas pueden financiar becas del plan de estudios, impulsar un piloto de bioconstrucción con materiales locales o apoyar cada mes con recompensas.",
-      "texto2": "Becas desde $9,000. Apoyo mensual desde $120.",
-      "boton_texto": "Ver cómo colaborar →",
-      "boton_link": "colaborar.html",
-      "imagen_fondo": "/images/exp/muro.jpg",
-      "estilo": "fondo",
-      "layout": "fondo_completo",
-      "fondo": "imagen",
-      "color_texto": "claro",
+      "items": [
+        {
+          "imagen": "/images/whatsapp-image-2026-10-08-at-1.05.03-pm1.jpeg",
+          "pie": "Galardón categoría emprendimiento promesa 3er lugar"
+        },
+        {
+          "imagen": "/images/whatsapp-image-2026-10-08-at-1.05.03-pm.jpeg",
+          "pie": "El Gobernador de Jalisco otorgando el galardón"
+        }
+      ],
+      "color_acento": "#ed8b66",
+      "texto": "La máxima distinción otorgada por el Gobierno del Estado de Jalisco para reconocer a personas, empresas e instituciones que impulsan la innovación, el empleo y la competitividad.",
+      "color_texto": "oscuro",
+      "eyebrow": "Galardón",
+      "fondo": "color",
+      "color_fondo": "#5e56d7",
       "color_titulo": "#ffffff",
-      "color_acento": "#ffd58a",
-      "icono": "corazon",
-      "video_fondo": "",
-      "fuente_titulo": ""
+      "icono": "llama",
+      "titulo": "Premio Emprendimiento Jalisco 2026 - Categoría Promesa",
+      "type": "carrusel",
+      "id": "Carrusel",
+      "plegada": true
     },
     {
       "items": [
@@ -486,44 +506,6 @@
     {
       "items": [
         {
-          "name": "Hábitat de insectos",
-          "cat": "Cerámica",
-          "price": "$600 MXN",
-          "image": "/images/whatsapp-image-2026-05-27-at-12.52.08-pm.jpeg"
-        },
-        {
-          "name": "Gestos Materiales",
-          "cat": "Escultura de pared",
-          "price": "$300 MXN",
-          "image": "/images/whatsapp-image-2026-05-27-at-12.53.11-pm.jpeg"
-        },
-        {
-          "name": "Bio-Kits",
-          "cat": "Decoración",
-          "price": "$950 MXN",
-          "image": "/images/whatsapp-image-2026-09-07-at-7.43.51-pm.jpeg"
-        },
-        {
-          "name": "Proyectos Especiales",
-          "cat": "Personalizado",
-          "price": "A Cotizar",
-          "image": "/images/whatsapp-image-2026-09-07-at-7.44.03-pm.jpeg"
-        }
-      ],
-      "color_acento": "",
-      "color_texto": "oscuro",
-      "eyebrow": "Neo-Artesanías",
-      "fuente_titulo": "",
-      "fondo": "color",
-      "color_fondo": "#6ebe6e",
-      "icono": "semilla",
-      "titulo": "Materializaciones bajo pedido",
-      "type": "productos",
-      "id": "tienda bajo pedido"
-    },
-    {
-      "items": [
-        {
           "image": "/images/img_20230109_224809.jpg",
           "caption": "El primer biomaterial — Biopasta de hueso de aguacate"
         },
@@ -560,13 +542,14 @@
       "icono": "ojo",
       "titulo": "Memoria Digital",
       "type": "galeria",
-      "id": "Memoria Digital"
+      "id": "Memoria Digital",
+      "plegada": true
     },
     {
       "color_acento": "",
       "video_caption": "Video de proceso",
       "imagen_fondo": "/images/captura_vestigio-19-.jpg",
-      "color_texto": "oscuro",
+      "color_texto": "claro",
       "eyebrow": "Proceso en movimiento",
       "video_url": "https://www.youtube.com/watch?v=qFo8yMZ-vzM",
       "p5_caption": "Animación generativa (p5.js) — interactiva",
@@ -576,7 +559,8 @@
       "icono": "ondas",
       "titulo": "Video y animación en vivo",
       "type": "media",
-      "id": "multimedia"
+      "id": "multimedia",
+      "plegada": true
     },
     {
       "items": [
@@ -597,7 +581,8 @@
       "icono": "libro",
       "titulo": "Historias, narrativas y sueños",
       "type": "blog",
-      "id": "blog"
+      "id": "blog",
+      "plegada": true
     },
     {
       "items": [
@@ -1125,6 +1110,26 @@
       "type": "personajes",
       "id": "personajes",
       "subtitulo": "Mentes que conectan ciencia, conciencia y filosofía"
+    },
+    {
+      "id": "colaborar",
+      "type": "destacado",
+      "eyebrow": "Alianzas · becas · fondos",
+      "titulo": "Colabora: becas, proyectos piloto y fondos",
+      "texto1": "Empresas, institutos, fundaciones y personas pueden financiar becas, impulsar un piloto de bioconstrucción o apoyar cada mes.",
+      "texto2": "Becas desde $9,000. Apoyo mensual desde $120.",
+      "boton_texto": "Ver cómo colaborar →",
+      "boton_link": "colaborar.html",
+      "imagen_fondo": "/images/exp/muro.jpg",
+      "estilo": "fondo",
+      "layout": "fondo_completo",
+      "fondo": "imagen",
+      "color_texto": "claro",
+      "color_titulo": "#ffffff",
+      "color_acento": "#ffd58a",
+      "icono": "corazon",
+      "video_fondo": "",
+      "fuente_titulo": ""
     }
   ],
   "contacto": {
