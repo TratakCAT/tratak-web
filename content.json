@@ -307,6 +307,24 @@
       "nota": "El precio depende de la modalidad (presencial, en línea o híbrido) y de si vas solo/a o en grupo de 2 a 4 personas. Escríbenos y te cotizamos el mismo día."
     },
     {
+      "id": "nueve-vidas",
+      "type": "destacado",
+      "eyebrow": "Nuevo · Tarjeta Nueve Vidas",
+      "titulo": "Cada día que vienes a aprender deja huella",
+      "texto1": "Suma una huella por cada clase, mentoría o taller. Cada tres ganas un premio: un corte láser en madera, un acompañante gratis y, con nueve, un hotel de insectos o un guardián de semillas.",
+      "texto2": "La tarjeta es gratis y vive en tu teléfono, sin descargar nada.",
+      "boton_texto": "Ver mi tarjeta →",
+      "boton_link": "nueve-vidas.html",
+      "imagen_fondo": "/images/lealtad/portada.png",
+      "estilo": "fondo",
+      "layout": "fondo_completo",
+      "fondo": "imagen",
+      "color_texto": "claro",
+      "color_titulo": "#ffffff",
+      "color_acento": "#7de772",
+      "icono": "estrella"
+    },
+    {
       "estilo_fuente": null,
       "color_acento": "#5e9dff",
       "color_texto": "oscuro",
