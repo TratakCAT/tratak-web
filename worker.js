@@ -14,11 +14,14 @@ import { BosquePlan, handleBosque } from './bosque-api.js';
 export { BosquePlan };
 import { LealtadDB, handleLealtad } from './lealtad-api.js';
 export { LealtadDB };
+import { RecetasDB, handleRecetas } from './recetas-api.js';
+export { RecetasDB };
 
 export default {
   async fetch(request, env) {
     if (new URL(request.url).pathname.startsWith('/api/bosque/')) return handleBosque(request, env);
     if (new URL(request.url).pathname.startsWith('/api/lealtad/')) return handleLealtad(request, env);
+    if (/^\/api\/recetas(\/|$)/.test(new URL(request.url).pathname)) return handleRecetas(request, env);
     const res = await env.ASSETS.fetch(request);
     try {
       const ct = res.headers.get('content-type') || '';

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/icon_32.png">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#ece6f7">
+<title>Panel de recetas · TRATAK CAT</title>
+<style>
+  :root{ --ink:#241f18; --mor:#6d49b8; --lin:rgba(36,31,24,.16); }
+  *{ box-sizing:border-box; }
+  body{ margin:0; min-height:100vh; background:#ece6f7; color:var(--ink); font:16px/1.45 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; }
+  .w{ max-width:720px; margin:0 auto; padding:24px 16px 110px; }
+  h1,h2{ font-family:Georgia,serif; font-weight:400; line-height:1.15; margin:0 0 8px; } h1{ font-size:27px; } h2{ font-size:22px; margin-top:32px; }
+  p{ margin:0 0 12px; } .s{ color:#5b5367; font-size:14.5px; }
+  label.c{ display:block; font-weight:700; margin:14px 0 6px; }
+  input{ width:100%; font:inherit; font-size:16.5px; padding:11px 13px; border-radius:12px; border:1.5px solid rgba(36,31,24,.4); background:#fff; color:var(--ink); }
+  .btn{ display:inline-block; border:0; border-radius:12px; padding:13px 18px; font:inherit; font-weight:700; background:var(--ink); color:#fff; cursor:pointer; } .btn.sec{ background:#fff; color:var(--ink); border:1.5px solid var(--ink); } .btn:disabled{ opacity:.5; }
+  ul{ list-style:none; margin:0; padding:0; } li{ display:grid; grid-template-columns:1fr minmax(0,230px); gap:6px 14px; align-items:center; border-top:1px solid var(--lin); padding:11px 0; } li small{ display:block; color:#5b5367; }
+  @media (max-width:520px){ li{ grid-template-columns:1fr; } }
+  .fila{ display:flex; flex-wrap:wrap; gap:10px; } .pie{ position:sticky; bottom:0; background:#ece6f7; padding:12px 0; border-top:1px solid var(--lin); }
+  #av{ border-radius:12px; padding:12px 14px; margin:12px 0; background:#d9f7d3; } #av.mal{ background:#fbe1dd; }
+  :focus-visible{ outline:3px solid var(--mor); outline-offset:2px; } [hidden]{ display:none !important; }
+</style>
+</head>
+<body>
+<div class="w">
+  <h1>Panel de recetas</h1>
+  <div id="av" role="status" hidden></div>
+  <form id="entrar" style="max-width:400px">
+    <label class="c" for="pw">Contraseña</label><input id="pw" type="password" autocomplete="current-password" required>
+    <p style="margin-top:14px"><button class="btn">Entrar</button></p>
+  </form>
+  <div id="panel" hidden>
+    <h2>Claves</h2>
+    <p class="s">Escribe una clave nueva solo en las recetas que quieras cambiar (6 caracteres o más; no importan mayúsculas ni acentos). No se pueden volver a ver, así que anótalas.</p>
+    <form id="claves"><ul id="lista"></ul><div class="pie"><button class="btn">Guardar claves nuevas</button></div></form>
+    <h2>Fórmulas</h2>
+    <p class="s">Descarga el respaldo, edítalo y vuelve a cargarlo. Guárdalo en un lugar privado, nunca en el repositorio del sitio. Al cargar, el archivo reemplaza la lista completa.</p>
+    <div class="fila"><button class="btn sec" id="bajar" type="button">Descargar respaldo</button><button class="btn sec" id="subir" type="button">Cargar archivo</button></div>
+    <input type="file" id="archivo" accept=".json,application/json" hidden>
+  </div>
+</div>
+<script>
+(function () {
+  'use strict';
+  var $ = function (i) { return document.getElementById(i); }, pw = '';
+  function aviso(t, mal) { $('av').textContent = t; $('av').className = mal ? 'mal' : ''; $('av').hidden = false; $('av').scrollIntoView({ block: 'nearest' }); }
+  function api(op, d) {
+    return fetch('/api/recetas/admin/' + op, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(Object.assign({ password: pw }, d)) })
+      .then(function (r) { return r.json().then(function (x) { if (!r.ok) throw new Error(x.error); return x; }); });
+  }
+  var mal = function (e) { aviso(e.message || 'No hay conexión.', true); };
+  function pintar() {
+    return api('lista').then(function (d) {
+      $('lista').innerHTML = '';
+      d.recetas.forEach(function (r) {
+        var li = document.createElement('li'), l = document.createElement('label'), s = document.createElement('small'), i = document.createElement('input');
+        l.htmlFor = i.id = 'c' + r.n; i.name = r.n; i.autocomplete = 'off'; i.placeholder = 'Clave nueva';
+        l.textContent = r.n + ' · ' + r.nombre; s.textContent = r.sin ? 'Sin clave: nadie puede abrirla' : r.nueva ? 'Clave renovada' : 'Clave anterior: cámbiala'; l.appendChild(s);
+        li.appendChild(l); li.appendChild(i); $('lista').appendChild(li);
+      });
+      $('entrar').hidden = true; $('panel').hidden = false;
+    });
+  }
+  $('entrar').onsubmit = function (e) { e.preventDefault(); pw = $('pw').value; $('av').hidden = true; pintar().then(function () { $('pw').value = ''; }).catch(mal); };
+  $('claves').onsubmit = function (e) {
+    e.preventDefault(); var c = {};
+    [].forEach.call($('lista').querySelectorAll('input'), function (i) { if (i.value.trim()) c[i.name] = i.value; });
+    api('claves', { claves: c }).then(function (d) { return pintar().then(function () { aviso(d.cambiadas === 1 ? 'Se cambió 1 clave.' : 'Se cambiaron ' + d.cambiadas + ' claves.'); }); }).catch(mal);
+  };
+  $('bajar').onclick = function () {
+    api('respaldo').then(function (d) {
+      var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(d.recetas, null, 2)], { type: 'application/json' }));
+      a.download = 'recetas-privado.json'; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 1500);
+    }).catch(mal);
+  };
+  $('subir').onclick = function () { $('archivo').click(); };
+  $('archivo').onchange = function () {
+    var f = this.files[0]; this.value = ''; if (!f) return;
+    f.text().then(function (t) {
+      var l; try { l = JSON.parse(t); } catch (e) { throw new Error('Ese archivo no es un JSON válido.'); }
+      if (!Array.isArray(l) || !confirm('Se reemplazará la lista completa por las ' + l.length + ' recetas del archivo. ¿Continuar?')) return;
+      return api('cargar', { recetas: l }).then(function (d) { return pintar().then(function () { aviso('Listo: ' + d.total + ' recetas guardadas.'); }); });
+    }).catch(mal);
+  };
+})();
+</script>
+</body>
+</html>
