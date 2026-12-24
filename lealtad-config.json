@@ -12,8 +12,8 @@
     {"id": "retiro", "nombre": "Retiro de fin de semana", "huellas": 2}
   ],
   "topicos": [
-    {"id": "ldm", "nombre": "Impresión 3D LDM", "color": "#b8603a"},
-    {"id": "vr", "nombre": "Realidad Virtual", "color": "#6d49b8"},
+    {"id": "ldm", "nombre": "Impresión 3D LDM", "color": "#6d49b8"},
+    {"id": "vr", "nombre": "Realidad Virtual", "color": "#2f6f9f"},
     {"id": "bio", "nombre": "Cultura Biomaterial", "color": "#3f8f57"},
     {"id": "nat", "nombre": "Naturaleza", "color": "#c98a12"}
   ],
