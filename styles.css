@@ -650,3 +650,17 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 @keyframes fabHint{ 0%{ opacity:0; transform:translateX(10px); } 10%,85%{ opacity:1; transform:none; } 100%{ opacity:0; } }
 @keyframes fabPulso{ 0%,100%{ box-shadow:0 4px 14px rgba(0,0,0,.35), 0 0 0 0 rgba(125,231,114,.7); } 50%{ box-shadow:0 4px 14px rgba(0,0,0,.35), 0 0 0 12px rgba(125,231,114,0); } }
 @media (prefers-reduced-motion:reduce){ .fab-hint,.fab-toggle.fab-pulso{ animation:none; } }
+
+/* [PUNTO CIEGO] Hero en celular: demasiado vacío arriba y botones apilados que aplastaban el pie de pantalla */
+@media (max-width:700px){
+  .hero.hero-fondo{ padding:34px 0 40px; }
+  .hero-fondo-contenido .kicker{ margin-bottom:8px; }
+  .hero-fondo-contenido h1{ font-size:clamp(36px,10.4vw,48px); line-height:1.04; }
+  .hero-fondo-contenido .lede{ font-size:17px; line-height:1.45; margin:12px 0 16px; }
+  .hero-fondo-contenido .hero-ctas, .hero-fondo-contenido .cta-row{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+}
+@media (max-width:700px){
+  .hero-fondo-contenido .cta-row .btn{ font-size:14.5px; padding:13px 10px; text-align:center; justify-content:center; line-height:1.25; margin:0; }
+  .hero-fondo-contenido .cta-row .btn.primary{ grid-column:1/-1; font-size:16px; padding:15px 14px; }
+  .hero-fondo-contenido .cta-row .btn:last-child:nth-child(even){ grid-column:1/-1; }
+}

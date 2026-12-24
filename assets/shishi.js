@@ -58,6 +58,7 @@
       '<span class="sh-zzz" aria-hidden="true">z z z</span>' +
       '<div class="sh-bubble" role="status" aria-live="polite"></div>';
     document.body.appendChild(d);
+    (function () { var umbral = 140; function ve() { d.classList.toggle('sh-oculto', (window.scrollY || 0) < umbral); } if ((window.scrollY || 0) < umbral) d.classList.add('sh-oculto'); window.addEventListener('scroll', ve, { passive: true }); })();
     el = d;
 
     var p = document.createElement('section');
