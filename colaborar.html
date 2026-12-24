@@ -70,6 +70,15 @@
   .ruta li{ counter-increment:p; background:var(--tk-sub); border-radius:20px; padding:16px; position:relative; } .ruta li::before{ content:counter(p); position:absolute; top:-12px; left:14px; width:32px; height:32px; border-radius:50%; background:var(--tk-mor); color:#fff; font-weight:700; display:grid; place-items:center; } body.modo-noche .ruta li::before{ color:#14091f; }
   .ruta b{ display:block; font-family:Georgia,serif; font-weight:400; font-size:19px; margin:6px 0 4px; }
   .chips{ display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; } .chips span{ background:var(--tk-sub); border-radius:999px; padding:9px 14px; font-size:14.5px; }
+  .galeria-obra{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px; }
+  .galeria-obra .foto{ margin:0; border-radius:16px; overflow:hidden; background:var(--tk-card); box-shadow:0 6px 18px rgba(60,40,110,.14); }
+  .galeria-obra .foto.grande{ grid-column:1 / -1; }
+  .galeria-obra img{ display:block; width:100%; height:200px; object-fit:cover; }
+  .galeria-obra .grande img{ height:min(62vw,380px); }
+  .galeria-obra figcaption{ font-size:13px; line-height:1.4; padding:8px 11px 10px; color:var(--tk-ink); }
+  .galeria-obra.tres{ grid-template-columns:repeat(3,1fr); } .galeria-obra.tres img{ height:150px; }
+  @media(max-width:620px){ .galeria-obra.tres{ grid-template-columns:1fr; } .galeria-obra.tres img{ height:190px; } .galeria-obra img{ height:150px; } }
+  body.kit-print .galeria-obra{ display:none; }
   .puente{ border:2px dashed var(--tk-mor); }
   details.faq{ border-top:1px solid var(--tk-linea); padding:10px 0; } details.faq summary{ cursor:pointer; font-weight:700; min-height:32px; }
   body.modo-noche .tier,body.modo-noche .fondo-c{ --ac:#c9a6ff !important; }
@@ -102,7 +111,7 @@
   </header>
 
   <nav class="anclas" aria-label="Secciones">
-    <a href="#puente">Propuesta</a><a href="#becas">Becas</a><a href="#fondos">Fondos</a><a href="#pilotos">Pilotos</a><a href="#personas">Personas</a><a href="#transparencia">Transparencia</a><a href="#ruta">Ruta</a><a href="#kit">Kit</a><a href="#contacto">Contacto</a>
+    <a href="#puente">Propuesta</a><a href="#obra">Obra</a><a href="#becas">Becas</a><a href="#fondos">Fondos</a><a href="#pilotos">Pilotos</a><a href="#personas">Personas</a><a href="#transparencia">Transparencia</a><a href="#ruta">Ruta</a><a href="#kit">Kit</a><a href="#contacto">Contacto</a>
   </nav>
 
   <section class="card puente" id="puente">
@@ -118,10 +127,27 @@
     <p class="fine" style="margin-top:12px">Cifras de nuestro plan de estudios. No incluimos cifras de impacto que aún no hemos medido: el primer informe trimestral las reportará.</p>
   </section>
 
+  <section class="card" id="obra">
+    <span class="tag">Obra y prototipos reales</span>
+    <h2>Ya hemos construido arquitectura con barro impreso.</h2>
+    <p>Módulos de cerámica impresos en 3D, ladrillo de barro local, horno, esmaltes y montaje en feria. Estas fotos son de nuestro trabajo en laboratorio y taller.</p>
+    <div class="galeria-obra">
+      <figure class="foto grande"><a href="images/arquitectura/muro-vegetal-fil.jpg" target="_blank" rel="noopener"><img src="images/arquitectura/muro-vegetal-fil.jpg" alt="Muro vegetal armado con módulos blancos impresos en 3D y ladrillo de barro cocido, con plantas trepadoras" loading="lazy" decoding="async"></a><figcaption>Muro vegetal: módulos impresos en 3D alternados con ladrillo de barro, montado en feria.</figcaption></figure>
+      <figure class="foto "><a href="images/arquitectura/modulos-blancos-fila.jpg" target="_blank" rel="noopener"><img src="images/arquitectura/modulos-blancos-fila.jpg" alt="Módulos de cerámica blanca impresos en 3D, con capas visibles, y uno azul al centro" loading="lazy" decoding="async"></a><figcaption>Módulos de cerámica impresos en capas, listos para ensamblarse.</figcaption></figure>
+      <figure class="foto "><a href="images/arquitectura/piezas-ceramica-piso.jpg" target="_blank" rel="noopener"><img src="images/arquitectura/piezas-ceramica-piso.jpg" alt="Piezas de cerámica impresas en 3D sobre un piso de madera" loading="lazy" decoding="async"></a><figcaption>Producción de piezas para el montaje.</figcaption></figure>
+      <figure class="foto "><a href="images/arquitectura/ladrillero-tejas-barro.jpg" target="_blank" rel="noopener"><img src="images/arquitectura/ladrillero-tejas-barro.jpg" alt="Artesano ladrillero junto a ladrillos de barro secándose y tejas apiladas" loading="lazy" decoding="async"></a><figcaption>Trabajo con ladrilleros locales: el barro de la región es el punto de partida.</figcaption></figure>
+    </div>
+  </section>
+
   <section class="card" id="becas">
     <span class="tag">Para empresas, institutos y fundaciones</span>
     <h2>Patrocina becas del plan de estudios <span class="borrador">Montos en borrador</span></h2>
     <p>Compras becas completas o parciales a un precio justo y las asignamos, con criterios acordados contigo, a personas de comunidades. Recibes informe de impacto y reconocimiento.</p>
+    <div class="galeria-obra tres" style="margin:14px 0 4px">
+      <figure class="foto "><a href="images/arquitectura/impresora-ldm-taller.jpg" target="_blank" rel="noopener"><img src="images/arquitectura/impresora-ldm-taller.jpg" alt="Impresora de barro LDM imprimiendo dos piezas en un taller de cerámica" loading="lazy" decoding="async"></a><figcaption>Aprenderías en máquina real: impresión LDM con barro.</figcaption></figure>
+      <figure class="foto "><a href="images/arquitectura/horno-modulos.jpg" target="_blank" rel="noopener"><img src="images/arquitectura/horno-modulos.jpg" alt="Vista desde arriba de un horno cerámico con módulos blancos acomodados dentro" loading="lazy" decoding="async"></a><figcaption>Horneado: del barro crudo a pieza cerámica.</figcaption></figure>
+      <figure class="foto "><a href="images/arquitectura/mesa-modulos-equipo.jpg" target="_blank" rel="noopener"><img src="images/arquitectura/mesa-modulos-equipo.jpg" alt="Dos personas del equipo acomodando decenas de módulos cerámicos sobre una mesa" loading="lazy" decoding="async"></a><figcaption>Trabajo en equipo: ensamblar, revisar y probar cada módulo.</figcaption></figure>
+    </div>
     <div class="grid g4">
       <article class="tier" style="--ac:#2f7a47"><div class="ico">🌱</div><h3>Beca Semilla</h3><span class="sub">1 tópico · 13.5 h</span><p class="precio">$9,000 <small>MXN · cada tópico</small></p><p class="ahorro">Tres tópicos por separado: $27,000</p><ul><li>6 sesiones + 3 mentorías</li><li>Informe de la persona becada</li></ul><a class="btn" href="#calc">Cotizar →</a></article>
       <article class="tier" style="--ac:#5b3aa8"><span class="cinta">Más elegida</span><div class="ico">🌳</div><h3>Beca Raíz</h3><span class="sub">Formación completa · 3 tópicos · 40.5 h</span><p class="precio">$25,000 <small>MXN · juntos</small></p><p class="ahorro"><s>$27,000 por separado</s> · ahorras $2,000 (7 %)</p><div class="resultado">🎯 <b>El resultado:</b> una persona termina con su propio proyecto construido y presentado.</div><ul><li>Exposición final de su proyecto</li><li>Seguimiento personal del proyecto</li><li>27 sesiones en total</li></ul><a class="btn" href="#calc">Cotizar →</a></article>
