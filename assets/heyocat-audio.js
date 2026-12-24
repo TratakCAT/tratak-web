@@ -12,11 +12,11 @@
     var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false;
     ctx = new AC();
     var comp = ctx.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 4; comp.connect(ctx.destination);
-    master = ctx.createGain(); master.gain.value = activo ? 3 : 0; master.connect(comp);
+    master = ctx.createGain(); master.gain.value = activo ? 2 : 0; master.connect(comp);
     // “reverb” sencilla: dos delays con retroalimentación y filtro
     wet = ctx.createGain(); wet.gain.value = 0.55;
     var d1 = ctx.createDelay(1.5), d2 = ctx.createDelay(1.5), fb = ctx.createGain(), lp = ctx.createBiquadFilter();
-    d1.delayTime.value = 0.37; d2.delayTime.value = 0.53; fb.gain.value = 0.42; lp.type = 'lowpass'; lp.frequency.value = 2400;
+    d1.delayTime.value = 0.37; d2.delayTime.value = 0.53; fb.gain.value = 0.26; lp.type = 'lowpass'; lp.frequency.value = 1500;
     wet.connect(d1); wet.connect(d2); d1.connect(lp); d2.connect(lp); lp.connect(fb); fb.connect(d1); fb.connect(d2); lp.connect(master);
     busM = ctx.createGain(); busM.gain.value = 0.3; busM.connect(master);
     wetM = ctx.createGain(); wetM.gain.value = 0.3; wetM.connect(wet);
@@ -168,14 +168,6 @@
         siguiente(dur * 1000 + 3500 + Math.random() * 4500);
       }, espera);
     })(2500);
-    // destellos cósmicos: campanitas muy espaciadas (la capa digital, sin estorbar)
-    (function destello() {
-      setTimeout(function () {
-        if (!ctx) return;
-        if (activo && !document.hidden) { var f = [N_.D5, N_.A5, N_.G5, N_.F5, N_.C5][Math.floor(Math.random() * 5)]; campana(f, ctx.currentTime + 0.05, 0.028, 3.6); }
-        destello();
-      }, 5000 + Math.random() * 6000);
-    })();
   }
   function pararMusica() { if (timer) clearInterval(timer); timer = null; if (audioEl) audioEl.pause(); }
 
@@ -217,7 +209,7 @@
       activo = !activo;
       try { localStorage.setItem(KEY, activo ? 'on' : 'off'); } catch (e) {}
       if (audioEl) { if (activo) audioEl.play().catch(function () {}); else audioEl.pause(); }
-      if (activo) { if (!init()) return activo; ctx.resume(); master.gain.cancelScheduledValues(ctx.currentTime); master.gain.setTargetAtTime(3, ctx.currentTime, 0.3); if (!arrancado) { arrancado = true; arrancarMusica(); } }
+      if (activo) { if (!init()) return activo; ctx.resume(); master.gain.cancelScheduledValues(ctx.currentTime); master.gain.setTargetAtTime(2, ctx.currentTime, 0.3); if (!arrancado) { arrancado = true; arrancarMusica(); } }
       else if (ctx) { master.gain.cancelScheduledValues(ctx.currentTime); master.gain.setTargetAtTime(0, ctx.currentTime, 0.15); }
       return activo;
     }
