@@ -9,7 +9,14 @@
   },
   // Plan Maestro TRATAK Bosque: los datos viven aquí, no en el repo.
   "durable_objects": {
-    "bindings": [{ "name": "BOSQUE", "class_name": "BosquePlan" }]
+    "bindings": [
+      { "name": "BOSQUE", "class_name": "BosquePlan" },
+      // Siete Vidas: tarjetas de lealtad (caja.html, siete-vidas.html).
+      { "name": "LEALTAD", "class_name": "LealtadDB" }
+    ]
   },
-  "migrations": [{ "tag": "bosque-v1", "new_sqlite_classes": ["BosquePlan"] }]
+  "migrations": [
+    { "tag": "bosque-v1", "new_sqlite_classes": ["BosquePlan"] },
+    { "tag": "lealtad-v1", "new_sqlite_classes": ["LealtadDB"] }
+  ]
 }
