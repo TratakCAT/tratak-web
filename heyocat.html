@@ -119,6 +119,9 @@
   .ic-pasos b{ color:var(--oro); font-weight:600; }
   .ic-lineas{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin-top:16px; }
   .ic-l{ background:rgba(255,255,255,.05); border:1px solid rgba(232,199,106,.25); border-radius:16px; padding:12px; text-align:center; font-size:14px; line-height:1.4; } .ic-l b{ display:block; font-family:'Fraunces',Georgia,serif; font-weight:400; font-size:26px; color:var(--oro); } .ic-l .tr{ display:block; margin:6px auto 4px; width:56px; height:8px; } .ic-l .tr i{ display:inline-block; height:8px; background:var(--luz); border-radius:2px; } .ic-l .tr.y i{ width:100%; } .ic-l .tr.n i{ width:44%; } .ic-l .tr.n i+i{ margin-left:12%; } .ic-l .cam{ color:var(--rosa); }
+  .ic-l .d{ display:block; font-weight:600; } .ic-l .cam{ display:block; font-size:13px; margin-top:2px; }
+  .hy section#iching{ background:rgba(13,10,20,.78); border:1px solid rgba(232,199,106,.18) !important; border-radius:26px; padding:20px 16px 30px !important; backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px); margin-bottom:24px !important; }
+  #iching p,#iching li{ text-shadow:0 1px 6px rgba(0,0,0,.6); }
   .ic-nota{ font-size:13.5px; opacity:.8; line-height:1.5; margin-top:14px; }
   .ic-sec h3{ font-size:clamp(22px,5.4vw,28px); margin:26px 0 4px; }
   .zoom-b{ position:absolute; right:10px; top:10px; z-index:3; width:44px; height:44px; border-radius:50%; border:1px solid rgba(232,199,106,.6); background:rgba(13,10,20,.78); color:var(--luz); font-size:19px; cursor:pointer; display:grid; place-items:center; }
@@ -178,11 +181,11 @@
 
   <div class="piloto" role="note"><b class="t">🚨⚠️ PILOTO EN PRUEBAS ⚠️🚨</b>Esta tirada aún <b>no funciona como lectura</b>: por ahora las tres cartas se repiten y la interpretación <b>no es veraz</b>. 🛠️ Te invitamos a probarla y jugar con ella, pero <b>no la tomes como una lectura real</b>. Para una lectura de verdad, escríbenos. 💜</div>
   <div class="modos" role="tablist" aria-label="Elige tu lectura">
-    <button class="modo" id="t-cartas" role="tab" aria-selected="true" aria-controls="p-cartas" type="button"><b>✦ Tirada de Heyokards</b><small>Baraja y elige tres cartas</small></button>
-    <button class="modo" id="t-iching" role="tab" aria-selected="false" aria-controls="iching" type="button"><b>☯ Lectura de I Ching</b><small>Método de milenrama · $650 MXN</small></button>
+    <button class="modo" id="t-iching" role="tab" aria-selected="true" aria-controls="iching" type="button"><b>☯ Lectura de I Ching</b><small>Método de milenrama · $650 MXN</small></button>
+    <button class="modo" id="t-cartas" role="tab" aria-selected="false" aria-controls="p-cartas" type="button"><b>✦ Tirada de Heyokards</b><small>Piloto · en pruebas</small></button>
   </div>
 
-  <div id="p-cartas" role="tabpanel" aria-labelledby="t-cartas">
+  <div id="p-cartas" role="tabpanel" aria-labelledby="t-cartas" hidden>
   <section class="envolt escena-wrap">
     <canvas id="escena" aria-label="Mazo de cartas del oráculo Heyokat"></canvas>
     <div class="guia" id="guia" aria-live="polite">Respira hondo. Piensa en lo que quieres ver con más claridad…<small>Toca el mazo para barajar</small></div>
@@ -203,7 +206,7 @@
 
   </div>
 
-  <section id="iching" class="envolt ic-sec" role="tabpanel" aria-labelledby="t-iching" hidden>
+  <section id="iching" class="envolt ic-sec" role="tabpanel" aria-labelledby="t-iching">
     <div class="ic-hero">
       <img src="images/heyocat/iching-milenrama.jpg" alt="Cartel: lectura de I Ching para año nuevo con ramas de milenrama, presencial y en línea, $650 MXN" loading="lazy" data-zoom="images/heyocat/iching-milenrama.jpg" data-tit="Lectura de I Ching · Ramas de milenrama">
       <div class="ic-t">
@@ -229,10 +232,10 @@
       <li><b>Se escribe una línea.</b> Las tres rondas juntas dan 6, 7, 8 o 9. Se repite seis veces, de abajo hacia arriba, y aparece el hexagrama.</li>
     </ol>
     <div class="ic-lineas" aria-label="Valores de las líneas">
-      <div class="ic-l"><b>6</b><span class="tr n"><i></i><i></i></span>Yin que cambia<span class="cam">se transforma en yang</span></div>
-      <div class="ic-l"><b>7</b><span class="tr y"><i></i></span>Yang estable<span class="cam">no cambia</span></div>
-      <div class="ic-l"><b>8</b><span class="tr n"><i></i><i></i></span>Yin estable<span class="cam">no cambia</span></div>
-      <div class="ic-l"><b>9</b><span class="tr y"><i></i></span>Yang que cambia<span class="cam">se transforma en yin</span></div>
+      <div class="ic-l"><b>6</b><span class="tr n"><i></i><i></i></span><span class="d">Yin que cambia</span><span class="cam">se transforma en yang</span></div>
+      <div class="ic-l"><b>7</b><span class="tr y"><i></i></span><span class="d">Yang estable</span><span class="cam">no cambia</span></div>
+      <div class="ic-l"><b>8</b><span class="tr n"><i></i><i></i></span><span class="d">Yin estable</span><span class="cam">no cambia</span></div>
+      <div class="ic-l"><b>9</b><span class="tr y"><i></i></span><span class="d">Yang que cambia</span><span class="cam">se transforma en yin</span></div>
     </div>
     <p class="ic-nota">Las líneas que cambian (6 y 9) forman un segundo hexagrama: el primero muestra el momento presente y el segundo, hacia dónde se mueve. Con milenrama, las probabilidades de cada valor son 1/16 para el 6, 5/16 para el 7, 7/16 para el 8 y 3/16 para el 9. Con monedas son más parejas, y por eso se dice que la milenrama es más fiel al carácter del libro.</p>
 
@@ -241,7 +244,7 @@
     <p class="ic-nota">También puedes regalarla: se la mandamos a quien quieras con una nota de tu parte.</p>
   </section>
 
-  <section id="que" class="envolt">
+  <section id="que" class="envolt" hidden>
     <div class="que">
       <h2>¿Qué es Heyokat?</h2>
       <p>Son cartas que Gibrán dibuja desde hace años con realidad virtual, medios digitales, lápiz, color y acrílico. Cada una es un arquetipo cósmico: una figura que te devuelve una pregunta en lugar de una respuesta.</p>
@@ -257,6 +260,6 @@
 <script src="assets/site.js?v=57"></script>
 <script src="assets/heyocat3d.js?v=4"></script>
 <script src="assets/heyocat-audio.js?v=7"></script>
-<script src="assets/heyocat.js?v=8"></script>
+<script src="assets/heyocat.js?v=9"></script>
 </body>
 </html>
