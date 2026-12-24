@@ -52,6 +52,8 @@
   .tier .precio,.fondo-c .precio{ font-family:Georgia,serif; font-size:32px; margin:8px 0 0; color:var(--ac,var(--mor)); } .precio small{ display:block; font-family:system-ui,sans-serif; font-size:13px; opacity:.8; color:var(--ink); }
   .tier ul,.fondo-c ul,.pil ul{ margin:10px 0; padding-left:18px; font-size:14.5px; line-height:1.5; } li{ margin-bottom:3px; }
   .tier .btn,.fondo-c .btn{ margin-top:auto; text-align:center; background:var(--ac,var(--mor)); } body.modo-noche .tier .btn,body.modo-noche .fondo-c .btn{ color:#14091f !important; }
+  .ahorro{ font-size:14px !important; margin:4px 0 8px !important; opacity:.9; } .ahorro s{ opacity:.75; }
+  .resultado{ background:var(--sub); border-left:4px solid var(--ac,var(--mor)); border-radius:12px; padding:10px 12px; font-size:15px; line-height:1.45; margin:6px 0; }
   .cinta{ position:absolute; top:-12px; right:14px; background:var(--ac,var(--mor)); color:#fff; font-size:11.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; padding:4px 10px; border-radius:999px; } body.modo-noche .cinta{ color:#14091f; }
 
   .calc label.lbl{ font-size:12px; letter-spacing:.1em; text-transform:uppercase; font-weight:700; opacity:.8; display:block; margin:12px 0 6px; }
@@ -120,8 +122,8 @@
     <h2>Patrocina becas del plan de estudios <span class="borrador">Montos en borrador</span></h2>
     <p>Compras becas completas o parciales a un precio justo y las asignamos, con criterios acordados contigo, a personas de comunidades. Recibes informe de impacto y reconocimiento.</p>
     <div class="grid g4">
-      <article class="tier" style="--ac:#2f7a47"><div class="ico">🌱</div><h3>Beca Semilla</h3><span class="sub">1 tópico · 13.5 h</span><p class="precio">$9,000 <small>MXN</small></p><ul><li>6 sesiones + 3 mentorías</li><li>Informe de la persona becada</li></ul><a class="btn" href="#calc">Cotizar →</a></article>
-      <article class="tier" style="--ac:#5b3aa8"><span class="cinta">Más elegida</span><div class="ico">🌳</div><h3>Beca Raíz</h3><span class="sub">P.E.S. · 3 tópicos · 40.5 h</span><p class="precio">$25,000 <small>MXN</small></p><ul><li>27 sesiones + exposición final</li><li>Seguimiento de proyecto</li></ul><a class="btn" href="#calc">Cotizar →</a></article>
+      <article class="tier" style="--ac:#2f7a47"><div class="ico">🌱</div><h3>Beca Semilla</h3><span class="sub">1 tópico · 13.5 h</span><p class="precio">$9,000 <small>MXN · cada tópico</small></p><p class="ahorro">Tres tópicos por separado: $27,000</p><ul><li>6 sesiones + 3 mentorías</li><li>Informe de la persona becada</li></ul><a class="btn" href="#calc">Cotizar →</a></article>
+      <article class="tier" style="--ac:#5b3aa8"><span class="cinta">Más elegida</span><div class="ico">🌳</div><h3>Beca Raíz</h3><span class="sub">Formación completa · 3 tópicos · 40.5 h</span><p class="precio">$25,000 <small>MXN · juntos</small></p><p class="ahorro"><s>$27,000 por separado</s> · ahorras $2,000 (7 %)</p><div class="resultado">🎯 <b>El resultado:</b> una persona termina con su propio proyecto construido y presentado.</div><ul><li>Exposición final de su proyecto</li><li>Seguimiento personal del proyecto</li><li>27 sesiones en total</li></ul><a class="btn" href="#calc">Cotizar →</a></article>
       <article class="tier" style="--ac:#9c4a1f"><div class="ico">🤝</div><h3>Cohorte 5</h3><span class="sub">5 becas Semilla</span><p class="precio">$40,500 <small>MXN · 10 % menos</small></p><ul><li>Taller de 2 h para tu equipo</li><li>Informe de cohorte</li></ul><a class="btn" href="#calc">Cotizar →</a></article>
       <article class="tier" style="--ac:#a3338a"><span class="cinta">Alto impacto</span><div class="ico">🏗️</div><h3>Cohorte 10 / 20</h3><span class="sub">10 % y 15 % menos</span><p class="precio">desde $81,000 <small>MXN</small></p><ul><li>Residencia de 1 día en el laboratorio</li><li>Reconocimiento público y reporte</li></ul><a class="btn" href="#calc">Cotizar →</a></article>
     </div>
@@ -129,7 +131,7 @@
     <div class="calc" id="calc" style="margin-top:18px">
       <h3>Calculadora de patrocinio</h3>
       <label class="lbl" for="c-tipo">Tipo de beca</label>
-      <select id="c-tipo"><option value="9000">Beca Semilla · 1 tópico · $9,000</option><option value="25000">Beca Raíz · P.E.S. · $25,000</option></select>
+      <select id="c-tipo"><option value="9000">Beca Semilla · 1 tópico · $9,000</option><option value="25000">Beca Raíz · formación completa · $25,000</option></select>
       <label class="lbl" id="c-lbl">Cantidad de becas</label>
       <div class="step" role="group" aria-labelledby="c-lbl"><button type="button" id="c-menos" aria-label="Una beca menos">−</button><output id="c-n" aria-live="polite">1</output><button type="button" id="c-mas" aria-label="Una beca más">+</button></div>
       <div class="total"><b id="c-total">$9,000</b><small id="c-det">1 beca · sin descuento</small></div>
@@ -211,7 +213,7 @@
     <div class="kit-print-only">
       <h2>TRATAK CAT · Resumen para aliados</h2>
       <p>Formación en biomateriales, impresión 3D LDM y bioconstrucción con materia local. Plan de estudios por tópicos (13.5 h) o completo (40.5 h).</p>
-      <p><b>Becas:</b> Semilla $9,000 · Raíz $25,000 · Cohorte 5 $40,500 · Cohorte 10 desde $81,000 · Cohorte 20 con 15 % menos (montos de referencia, MXN).</p>
+      <p><b>Becas:</b> Semilla $9,000 por tópico · Raíz $25,000 (3 tópicos juntos; por separado $27,000), con exposición final y seguimiento de proyecto · Cohorte 5 $40,500 · Cohorte 10 desde $81,000 · Cohorte 20 con 15 % menos (montos de referencia, MXN).</p>
       <p><b>Fondos:</b> libre desde $500 · con proyecto desde $50,000 · investigación desde $150,000 · bolsa de becas desde $9,000.</p>
       <p><b>Pilotos propuestos:</b> muro prototipo, escuela de oficios, materioteca comunitaria.</p>
       <p><b>Reporte:</b> trimestral, con cifras y evidencias. <b>Contacto:</b> WhatsApp +52 33 3248 0289 · tratakcat.com/colaborar</p>
@@ -244,7 +246,8 @@ function pesos(n){ return '$'+Math.round(n).toLocaleString('es-MX'); }
 var n=1, tipo=$('#c-tipo'), out=$('#c-n');
 function calc(){ var p=+tipo.value, d=n>=20?.15:(n>=5?.10:0), sub=p*n, tot=sub*(1-d);
   out.textContent=n; $('#c-total').textContent=pesos(tot);
-  $('#c-det').textContent=n+(n===1?' beca':' becas')+' · '+(d?('descuento del '+(d*100)+' % (ahorras '+pesos(sub-tot)+')'):'sin descuento');
+  var extra=(p===25000)?(' · Raíz incluye 3 tópicos: por separado serían '+pesos(27000*n)+' (ahorras '+pesos(2000*n)+' más)'):'';
+  $('#c-det').textContent=n+(n===1?' beca':' becas')+' · '+(d?('descuento del '+(d*100)+' % (ahorras '+pesos(sub-tot)+')'):'sin descuento')+extra;
   $('#c-wa').href=wa('Hola, quiero patrocinar '+n+(n===1?' beca ':' becas ')+(p===9000?'Semilla (1 tópico)':'Raíz (P.E.S.)')+'. Total de referencia: '+pesos(tot)+' MXN. ¿Me comparten fechas y siguientes pasos?'); }
 $('#c-menos').onclick=function(){ n=Math.max(1,n-1); calc(); }; $('#c-mas').onclick=function(){ n=Math.min(100,n+1); calc(); }; tipo.onchange=calc; calc();
 // botones con mensaje de WhatsApp
