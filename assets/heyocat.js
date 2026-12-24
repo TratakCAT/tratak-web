@@ -74,6 +74,15 @@
     ['t-cartas', 't-iching'].forEach(function (id) { var b = $(id); if (b) b.addEventListener('click', function () { setTimeout(aplica, 60); }); });
   })();
 
+  // ---------- viento suave cuando algo aparece ----------
+  (function () {
+    var ult = 0;
+    document.addEventListener('fx-aparece', function () {
+      var n = Date.now(); if (n - ult < 1600) return; ult = n;
+      if (window.HeyoAudio && HeyoAudio.activo()) HeyoAudio.sfx('viento');
+    });
+  })();
+
   // ---------- selector: Heyokards / I Ching ----------
   (function modos() {
     var tc = $('t-cartas'), ti = $('t-iching'); if (!tc || !ti) return;
