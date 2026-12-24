@@ -42,7 +42,7 @@
   }
 
   /* ---- aparición al hacer scroll ---- */
-  var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('fx-in'); io.unobserve(e.target); } }); },{threshold:.12,rootMargin:'0px 0px -6% 0px'}):null;
+  var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('fx-in'); io.unobserve(e.target); try{ d.dispatchEvent(new CustomEvent('fx-aparece')); }catch(_){} } }); },{threshold:.12,rootMargin:'0px 0px -6% 0px'}):null;
   function revelar(el,i){ if(reducir||!io||el.__rv) return; el.__rv=1; var r=el.getBoundingClientRect(); if(r.top<innerHeight*.92&&r.bottom>0) return; // ya visible: no se oculta
     el.classList.add('fx-reveal'); el.style.setProperty('--fx-d',Math.min(i%6,5)*.07+'s'); io.observe(el); }
 
@@ -75,7 +75,10 @@
   var t=0;
   function escanear(){
     TARJETAS.forEach(function(p){ $$(p[0]).forEach(function(el){ if(el.closest('details.pilar')&&el.tagName==='DETAILS') return; marcar(el,p[1]); }); });
-    $$('.fx-card, .seccion-bloque h2, .app h2, .app .tag, .seccion-bloque .eyebrow').forEach(function(el,i){ revelar(el,i); });
+    $$('.fx-card, .seccion-bloque, .seccion-bloque h2, .app h2, .app .tag, .seccion-bloque .eyebrow, .hy .cab, .hy .piloto, .hy .modos, .hy .ic-hero, .hy .ic-sec h3, .hy .ic-pasos li, .hy .ic-l, .hy .galeria, .hy .que > *').forEach(function(el,i){ revelar(el,i); });
+    $$('.seccion-bloque img, .hero-image, .media-item img, .galeria img, .app img, .hy img, main img').forEach(function(im,i){   // cada imagen aparece difuminada
+      if(im.closest('nav, #site-top, #shishi, .hk, .sh-box, .hero-fondo, .fx-reveal, .hk-burbuja, .lb, .ldm-pieza')) return;
+      var r=im.getBoundingClientRect(); if(r.width<110&&im.naturalWidth<110) return; revelar(im,i); });
     parallax(); contar();
     var hh=$$('header.hero-fondo'); if(hh.length) conLDM(function(){ hh.forEach(function(h){ window.TratakLDM.montar(h); }); });
   }

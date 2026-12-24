@@ -173,6 +173,7 @@
 
   // ---------- efectos ----------
   var SFX = {
+    viento: function (t) { soplo(t, 2.2, 240, 760, 0.04, 0.55); soplo(t + 0.25, 1.8, 420, 1100, 0.018, 0.9); },
     // Todo en re menor pentatónica, campanas suaves y soplos; sin truenos ni chasquidos
     baraja: function (t) {
       soplo(t, 2.2, 400, 1500, 0.05, 0.7);
