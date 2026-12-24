@@ -79,7 +79,7 @@
       tc.setAttribute('aria-selected', ic ? 'false' : 'true'); ti.setAttribute('aria-selected', ic ? 'true' : 'false');
       $('p-cartas').hidden = ic; $('iching').hidden = !ic; var q = $('que'); if (q) q.hidden = ic;
       if (!ic) setTimeout(function () { window.dispatchEvent(new Event('resize')); }, 30);
-      if (hash !== false) { try { history.replaceState(null, '', ic ? '#iching' : location.pathname + location.search); } catch (e) {} }
+      if (hash !== false) { try { history.replaceState(null, '', ic ? '#iching' : location.pathname + location.search + '#cartas'); } catch (e) {} }
     }
     tc.addEventListener('click', function () { ir(false); }); ti.addEventListener('click', function () { ir(true); setTimeout(function () { ti.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 40); });
     [tc, ti].forEach(function (b) { b.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { var o = b === tc ? ti : tc; o.focus(); o.click(); } }); });
@@ -87,7 +87,7 @@
     function wa(t) { return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(t); }
     $('ic-wa').href = wa('Hola, quiero una lectura de I Ching con ramas de milenrama ($650 MXN). ¿Qué fechas hay y cómo agendamos (presencial o en línea)?');
     $('ic-regalo').href = wa('Hola, quiero regalar una lectura de I Ching con ramas de milenrama ($650 MXN). ¿Cómo lo hacemos?');
-    if (location.hash === '#iching') ir(true, false);
+    var quiereCartas = location.hash === '#cartas' || /(^|[?&])c=/.test(location.search); ir(!quiereCartas, false);
   })();
 
   function guia(texto, pequeno) { $('guia').innerHTML = esc(texto) + (pequeno ? '<small>' + esc(pequeno) + '</small>' : ''); }
