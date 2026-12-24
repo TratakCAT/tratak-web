@@ -18,8 +18,8 @@
     {"id": "nat", "nombre": "Naturaleza", "color": "#c98a12"}
   ],
   "premios": [
-    {"n": 3, "titulo": "Stickers de Shishi", "detalle": "Una hoja de stickers del guardián del CAT. Te la damos en tu siguiente visita."},
-    {"n": 6, "titulo": "Trae a alguien a mitad de precio", "detalle": "Tu acompañante paga la mitad en un micro-taller de 2 horas al que vayan juntos."},
-    {"n": 9, "titulo": "Micro-taller gratis en el bosque", "detalle": "Dos horas en El Capricho con la técnica que elijas. Si prefieres, son $450 menos en un tópico del plan de estudios."}
+    {"n": 3, "titulo": "Corte láser en madera", "detalle": "Un diseño ya hecho del taller o uno personalizado con tu idea. Acordamos contigo la medida."},
+    {"n": 6, "titulo": "Trae a un acompañante gratis", "detalle": "Vas a un micro-taller de 2 horas y tu acompañante no paga su lugar."},
+    {"n": 9, "titulo": "Hotel de insectos o guardián de semillas", "detalle": "Elige tu pieza impresa en barro: un hotel para insectos o un guardián con semillas en peligro de extinción."}
   ]
 }
