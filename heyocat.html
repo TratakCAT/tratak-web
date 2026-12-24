@@ -98,6 +98,43 @@
   .logo-hy{ display:block; margin:0 auto 6px; width:64px; height:auto; filter:drop-shadow(0 0 14px rgba(192,162,236,.55)); }
   .teselado{ position:fixed; left:50%; top:50%; z-index:-1; pointer-events:none; transform:translate(-50%,-50%); animation:deriva 70s linear infinite; }
   @keyframes deriva{ to{ transform:translate(calc(-50% + var(--dx,0px)), calc(-50% + var(--dy,0px))); } }
+
+  /* ---- selector de modo, I Ching y zoom ---- */
+  .modos{ display:flex; justify-content:center; gap:12px; flex-wrap:wrap; padding:6px 16px 18px; }
+  .modo{ flex:1 1 230px; max-width:340px; display:flex; flex-direction:column; align-items:center; gap:2px; text-align:center; cursor:pointer; font:inherit; color:var(--luz); background:rgba(255,255,255,.05); border:1.5px solid rgba(232,199,106,.35); border-radius:22px; padding:14px 16px; min-height:64px; transition:background .25s,border-color .25s,transform .25s; }
+  .modo b{ font-family:'Fraunces',Georgia,serif; font-weight:400; font-size:clamp(19px,4.6vw,23px); } .modo small{ font-size:13px; opacity:.8; }
+  .modo:hover{ transform:translateY(-2px); border-color:var(--oro); }
+  .modo[aria-selected="true"]{ background:linear-gradient(180deg,rgba(232,199,106,.22),rgba(232,199,106,.08)); border-color:var(--oro); box-shadow:0 0 28px rgba(232,199,106,.18); }
+  .modo:focus-visible,.zoom-b:focus-visible,.lb button:focus-visible{ outline:3px solid #7de772; outline-offset:3px; }
+  #iching{ padding-bottom:30px !important; }
+  .ic-hero{ display:grid; gap:20px; align-items:center; margin-top:6px; } @media (min-width:820px){ .ic-hero{ grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); } }
+  .ic-hero img{ width:100%; max-height:620px; object-fit:cover; border-radius:22px; border:1px solid rgba(232,199,106,.35); box-shadow:0 18px 50px rgba(0,0,0,.45); cursor:zoom-in; }
+  .ic-t .eyebrow{ font-size:12px; letter-spacing:.3em; text-transform:uppercase; color:var(--oro); font-weight:600; } .ic-t h2{ font-size:clamp(28px,7vw,42px); margin:6px 0 10px; line-height:1.1; } .ic-t p{ line-height:1.6; margin-bottom:10px; opacity:.92; }
+  .ic-precio{ display:inline-flex; align-items:baseline; gap:10px; flex-wrap:wrap; background:rgba(232,199,106,.12); border:1px solid rgba(232,199,106,.4); border-radius:16px; padding:10px 16px; margin:4px 0 14px; } .ic-precio b{ font-family:'Fraunces',Georgia,serif; font-weight:400; font-size:32px; color:var(--oro); } .ic-precio span{ font-size:14px; opacity:.85; }
+  .ic-pasos{ list-style:none; padding:0; margin:22px 0 0; display:grid; gap:12px; counter-reset:q; } @media (min-width:760px){ .ic-pasos{ grid-template-columns:repeat(2,1fr); } }
+  .ic-pasos li{ counter-increment:q; position:relative; background:rgba(255,255,255,.05); border:1px solid rgba(232,199,106,.25); border-radius:18px; padding:14px 14px 14px 56px; line-height:1.5; font-size:15.5px; }
+  .ic-pasos li::before{ content:counter(q); position:absolute; left:14px; top:14px; width:30px; height:30px; border-radius:50%; background:var(--oro); color:#1c1408; font-weight:700; display:grid; place-items:center; }
+  .ic-pasos b{ color:var(--oro); font-weight:600; }
+  .ic-lineas{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin-top:16px; }
+  .ic-l{ background:rgba(255,255,255,.05); border:1px solid rgba(232,199,106,.25); border-radius:16px; padding:12px; text-align:center; font-size:14px; line-height:1.4; } .ic-l b{ display:block; font-family:'Fraunces',Georgia,serif; font-weight:400; font-size:26px; color:var(--oro); } .ic-l .tr{ display:block; margin:6px auto 4px; width:56px; height:8px; } .ic-l .tr i{ display:inline-block; height:8px; background:var(--luz); border-radius:2px; } .ic-l .tr.y i{ width:100%; } .ic-l .tr.n i{ width:44%; } .ic-l .tr.n i+i{ margin-left:12%; } .ic-l .cam{ color:var(--rosa); }
+  .ic-nota{ font-size:13.5px; opacity:.8; line-height:1.5; margin-top:14px; }
+  .ic-sec h3{ font-size:clamp(22px,5.4vw,28px); margin:26px 0 4px; }
+  .zoom-b{ position:absolute; right:10px; top:10px; z-index:3; width:44px; height:44px; border-radius:50%; border:1px solid rgba(232,199,106,.6); background:rgba(13,10,20,.78); color:var(--luz); font-size:19px; cursor:pointer; display:grid; place-items:center; }
+  .cl-vis{ position:relative; }
+  .lb{ position:fixed; inset:0; z-index:9999; background:rgba(6,4,12,.94); display:flex; align-items:center; justify-content:center; touch-action:none; overflow:hidden; }
+  .lb img{ max-width:92vw; max-height:84vh; user-select:none; -webkit-user-drag:none; transform-origin:center; will-change:transform; cursor:grab; border-radius:12px; }
+  .lb .lb-barra{ position:absolute; left:0; right:0; bottom:16px; display:flex; justify-content:center; gap:10px; z-index:2; } .lb .lb-barra button,.lb .lb-x{ min-width:48px; height:48px; border-radius:24px; border:1px solid rgba(232,199,106,.6); background:rgba(13,10,20,.85); color:var(--luz); font:inherit; font-size:20px; cursor:pointer; padding:0 16px; }
+  .lb .lb-x{ position:absolute; right:14px; top:14px; z-index:2; padding:0; width:48px; } .lb .lb-tit{ position:absolute; left:0; right:70px; top:20px; padding-left:18px; font-family:'Fraunces',Georgia,serif; font-size:19px; color:var(--luz); z-index:2; }
+
+  .galeria{ margin:6px auto 0; max-width:min(100%,420px); } .galeria img{ display:block; width:100%; max-height:46vh; object-fit:cover; border-radius:22px; border:1px solid rgba(232,199,106,.35); cursor:zoom-in; } .galeria figcaption{ text-align:center; font-size:13.5px; opacity:.75; margin-top:8px; }
+  .hy, .que{ max-width:100%; overflow-x:clip; }
+  .b-sonido{ margin-bottom:env(safe-area-inset-bottom,0px); }
+  /* Heyokat acompaña solo durante la lectura: pequeña, asomada, sin tapar texto */
+  .hk{ transition:transform .9s cubic-bezier(.6,-.2,.3,1.2), width .5s; }
+  .hk.oculta{ transform:translateY(135%); } .hk.oculta .hk-burbuja{ opacity:0 !important; }
+  .hk.lectura{ width:clamp(60px,14vw,92px); left:4px; transform:translateY(34%); }
+  .hk.lectura .hk-burbuja{ left:52%; bottom:92%; width:min(66vw,250px); font-size:14px; padding:10px 14px; }
+  #lectura{ padding-bottom:110px !important; }
   .hk{ position:fixed; left:6px; bottom:0; z-index:80; width:clamp(88px,22vw,190px); transition:transform .9s cubic-bezier(.6,-.2,.3,1.2); pointer-events:none; }
   .hk.esconde{ transform:translateY(112%); }
   .hk-cuerpo{ pointer-events:auto; display:block; width:100%; padding:0; border:0; background:none; cursor:pointer; animation:flota 5.5s ease-in-out infinite; filter:drop-shadow(0 6px 16px rgba(0,0,0,.55)) drop-shadow(0 0 18px rgba(192,162,236,.35)); -webkit-tap-highlight-color:transparent; }
@@ -137,6 +174,12 @@
     <p>Dibujado a mano a lo largo de los años. Baraja, elige tres cartas y mira qué te quiere decir el contrario.</p>
   </header>
 
+  <div class="modos" role="tablist" aria-label="Elige tu lectura">
+    <button class="modo" id="t-cartas" role="tab" aria-selected="true" aria-controls="p-cartas" type="button"><b>✦ Tirada de Heyokards</b><small>Baraja y elige tres cartas</small></button>
+    <button class="modo" id="t-iching" role="tab" aria-selected="false" aria-controls="iching" type="button"><b>☯ Lectura de I Ching</b><small>Método de milenrama · $650 MXN</small></button>
+  </div>
+
+  <div id="p-cartas" role="tabpanel" aria-labelledby="t-cartas">
   <section class="envolt escena-wrap">
     <canvas id="escena" aria-label="Mazo de cartas del oráculo Heyokat"></canvas>
     <div class="guia" id="guia" aria-live="polite">Respira hondo. Piensa en lo que quieres ver con más claridad…<small>Toca el mazo para barajar</small></div>
@@ -155,12 +198,52 @@
     <p class="nota">Heyoka es una figura sagrada del pueblo Lakota, asociada al principio del contrario: decir y hacer las cosas al revés para revelar la verdad. Heyokat es una interpretación personal e inspirada en ese principio; no representa ni sustituye la tradición Lakota. Las lecturas son una herramienta de reflexión y juego, no predicen el futuro ni sustituyen consejo profesional.</p>
   </section>
 
+  </div>
+
+  <section id="iching" class="envolt ic-sec" role="tabpanel" aria-labelledby="t-iching" hidden>
+    <div class="ic-hero">
+      <img src="images/heyocat/iching-milenrama.jpg" alt="Cartel: lectura de I Ching para año nuevo con ramas de milenrama, presencial y en línea, $650 MXN" loading="lazy" data-zoom="images/heyocat/iching-milenrama.jpg" data-tit="Lectura de I Ching · Ramas de milenrama">
+      <div class="ic-t">
+        <div class="eyebrow">Año nuevo · Regala o regálate</div>
+        <h2>Lectura de I Ching con ramas de milenrama</h2>
+        <p>Un método tradicional de conteo y azar para leer hexagramas y el momento presente. No se predice el futuro: se mira con calma qué está en movimiento ahora y desde dónde conviene responder.</p>
+        <div class="ic-precio"><b>$650</b><span>MXN · presencial y en línea</span></div>
+        <div class="acciones" style="justify-content:flex-start"><a class="btn" id="ic-wa" href="#" target="_blank" rel="noopener">Quiero mi lectura →</a><a class="btn sec" id="ic-regalo" href="#" target="_blank" rel="noopener">Regalar una lectura</a></div>
+      </div>
+    </div>
+
+    <h3>¿Qué es el I Ching?</h3>
+    <p style="line-height:1.6;opacity:.92">El <i>I Ching</i> o «Libro de las mutaciones» es un texto chino milenario hecho de 64 hexagramas, figuras de seis líneas que combinan trazos enteros (yang) y partidos (yin). Cada hexagrama describe una situación y su movimiento. Al consultarlo, el azar elige el hexagrama y las líneas que están cambiando, y la lectura los interpreta para el momento de quien pregunta.</p>
+
+    <h3>El método de la milenrama</h3>
+    <p style="line-height:1.6;opacity:.92">Es la forma más antigua de consulta: se usan 50 varitas de milenrama (<i>Achillea</i>) en lugar de monedas. Es lenta y ritual a propósito, porque el conteo mismo ayuda a asentar la pregunta. Así se obtiene cada línea:</p>
+    <ol class="ic-pasos">
+      <li><b>La pregunta.</b> Se formula con calma. Una pregunta abierta («¿qué necesito ver?») funciona mejor que un sí o no.</li>
+      <li><b>Se aparta una vara.</b> De las 50 se deja una a un lado; quedan 49 para el conteo.</li>
+      <li><b>Dos montones.</b> Se divide el manojo al azar en dos partes (cielo y tierra). De la de la tierra se toma una vara y se sostiene entre los dedos.</li>
+      <li><b>Se cuenta de cuatro en cuatro.</b> Cada montón se cuenta en grupos de cuatro; lo que sobra de cada uno (entre 1 y 4), con la vara sostenida, se aparta. Esa suma da 5 o 9.</li>
+      <li><b>Dos rondas más.</b> Con las varas restantes se repite el proceso dos veces. La suma de cada ronda será 4 u 8.</li>
+      <li><b>Se escribe una línea.</b> Las tres rondas juntas dan 6, 7, 8 o 9. Se repite seis veces, de abajo hacia arriba, y aparece el hexagrama.</li>
+    </ol>
+    <div class="ic-lineas" aria-label="Valores de las líneas">
+      <div class="ic-l"><b>6</b><span class="tr n"><i></i><i></i></span>Yin que cambia<span class="cam">se transforma en yang</span></div>
+      <div class="ic-l"><b>7</b><span class="tr y"><i></i></span>Yang estable<span class="cam">no cambia</span></div>
+      <div class="ic-l"><b>8</b><span class="tr n"><i></i><i></i></span>Yin estable<span class="cam">no cambia</span></div>
+      <div class="ic-l"><b>9</b><span class="tr y"><i></i></span>Yang que cambia<span class="cam">se transforma en yin</span></div>
+    </div>
+    <p class="ic-nota">Las líneas que cambian (6 y 9) forman un segundo hexagrama: el primero muestra el momento presente y el segundo, hacia dónde se mueve. Con milenrama, las probabilidades de cada valor son 1/16 para el 6, 5/16 para el 7, 7/16 para el 8 y 3/16 para el 9. Con monedas son más parejas, y por eso se dice que la milenrama es más fiel al carácter del libro.</p>
+
+    <h3>¿Cómo es tu lectura?</h3>
+    <p style="line-height:1.6;opacity:.92">Se hace de forma presencial o en línea, con ramas de milenrama y el método tradicional de conteo y azar, para leer los hexagramas y el momento presente. Agenda por WhatsApp y te contamos fechas y horarios.</p>
+    <p class="ic-nota">También puedes regalarla: se la mandamos a quien quieras con una nota de tu parte.</p>
+  </section>
+
   <section id="que" class="envolt">
     <div class="que">
       <h2>¿Qué es Heyokat?</h2>
       <p>Son cartas que Gibrán dibuja desde hace años con realidad virtual, medios digitales, lápiz, color y acrílico. Cada una es un arquetipo cósmico: una figura que te devuelve una pregunta en lugar de una respuesta.</p>
       <p>Aquí puedes hacer una lectura rápida de tres cartas. Si alguna te habla fuerte, puedes llevártela como print, o reservar una lectura en vivo.</p>
-      <div class="galeria" id="galeria"><img src="heyocat/mascota/ilustracion-3.webp" alt="Heyokat en el cosmos" loading="lazy"><img src="heyocat/mascota/ilustracion-2.webp" alt="Heyokat" loading="lazy"><img src="heyocat/mascota/ilustracion-1.webp" alt="Heyokat, boceto" loading="lazy"></div>
+      <figure class="galeria" id="galeria"><img src="heyocat/mascota/ilustracion-3.webp" alt="Heyokat en el cosmos" loading="lazy" data-zoom="heyocat/mascota/ilustracion-3.webp" data-tit="Heyokat en el cosmos" tabindex="0"><figcaption>Heyokat, la guía del oráculo, en el cosmos. Toca la imagen para ampliarla.</figcaption></figure>
       <h2>Su mantra</h2>
       <div class="mantra" id="mantra"></div>
       <a class="btn sec" id="b-vivo" href="#" target="_blank" rel="noopener" style="justify-self:start">Quiero una lectura en vivo</a>
@@ -168,9 +251,9 @@
   </section>
 </div>
 
-<script src="assets/site.js?v=56"></script>
-<script src="assets/heyocat3d.js?v=3"></script>
-<script src="assets/heyocat-audio.js?v=5"></script>
-<script src="assets/heyocat.js?v=7"></script>
+<script src="assets/site.js?v=57"></script>
+<script src="assets/heyocat3d.js?v=4"></script>
+<script src="assets/heyocat-audio.js?v=6"></script>
+<script src="assets/heyocat.js?v=8"></script>
 </body>
 </html>
