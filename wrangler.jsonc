@@ -12,11 +12,14 @@
     "bindings": [
       { "name": "BOSQUE", "class_name": "BosquePlan" },
       // Nueve Vidas: tarjetas de lealtad (caja.html, nueve-vidas.html).
-      { "name": "LEALTAD", "class_name": "LealtadDB" }
+      { "name": "LEALTAD", "class_name": "LealtadDB" },
+      // Recetas con clave (recetas.html, recetas-admin.html).
+      { "name": "RECETAS", "class_name": "RecetasDB" }
     ]
   },
   "migrations": [
     { "tag": "bosque-v1", "new_sqlite_classes": ["BosquePlan"] },
-    { "tag": "lealtad-v1", "new_sqlite_classes": ["LealtadDB"] }
+    { "tag": "lealtad-v1", "new_sqlite_classes": ["LealtadDB"] },
+    { "tag": "recetas-v1", "new_sqlite_classes": ["RecetasDB"] }
   ]
 }
