@@ -3,9 +3,6 @@
 // Durable Object de Cloudflare y solo salen, de una en una, con la clave correcta.
 // El panel (recetas-admin.html) se activa con el secreto RECETAS_PASSWORD.
 
-// Carga inicial: la primera vez que arranca vacío, copia las recetas de la última
-// versión pública anterior a este cambio. Después ya no se usa.
-const ORIGEN = 'https://raw.githubusercontent.com/TratakCAT/tratak-web/22e7d9e96f7ab0cd75ae54b138b57a7cf012ff5d/recetas.html';
 const VENTANA = 15 * 60e3, MAX_IP = 20, MAX_RECETA = 60, MAX_ADMIN = 10;
 const enc = new TextEncoder();
 const json = (d, status = 200) => new Response(JSON.stringify(d), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } });
@@ -59,20 +56,8 @@ export class RecetasDB {
   }
 
   async lista() {
-    let l = [...(await this.st.list({ prefix: 'r:' })).values()];
-    if (!l.length) {
-      this.siembra = this.siembra || this.sembrar().finally(() => { this.siembra = null; });
-      await this.siembra;
-      l = [...(await this.st.list({ prefix: 'r:' })).values()];
-    }
+    const l = [...(await this.st.list({ prefix: 'r:' })).values()];
     return l.sort((a, b) => a.n - b.n);
-  }
-  async sembrar() {
-    const r = await fetch(ORIGEN);
-    if (!r.ok) throw falla('Las recetas aún no están cargadas. Intenta en unos minutos.', 503);
-    const m = (await r.text()).match(/var RECETAS = (\[.*\]);\s*$/m);
-    if (!m) throw falla('Las recetas aún no están cargadas.', 503);
-    await this.guardar(limpiar(JSON.parse(m[1])));
   }
   async guardar(l) { for (let i = 0; i < l.length; i += 100) await this.st.put(Object.fromEntries(l.slice(i, i + 100).map((r) => ['r:' + r.n, r]))); }
 
