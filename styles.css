@@ -628,3 +628,16 @@ html, body{ overflow-x:clip; }
 canvas.teselado{ max-width:100%; }
 /* [PUNTO CIEGO] el foco con teclado debe verse en todos los controles */
 a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible{ outline:3px solid #7de772; outline-offset:3px; border-radius:6px; }
+
+/* [PUNTO CIEGO] En celular los 4 botones flotantes tapaban el contenido: se agrupan en un solo botón que los despliega */
+.fab-toggle{ display:none; }
+@media (max-width:780px){
+  .fab-toggle{ display:flex; position:fixed; right:14px; bottom:14px; margin-bottom:env(safe-area-inset-bottom,0px); width:46px; height:46px; border-radius:50%; border:0; cursor:pointer; z-index:95; align-items:center; justify-content:center; font-size:22px; line-height:1; color:#fff; background:#2a1b55; box-shadow:0 4px 14px rgba(0,0,0,.35); opacity:.78; transition:opacity .25s, transform .25s; -webkit-tap-highlight-color:transparent; }
+  .fab-toggle:focus-visible{ outline:3px solid #7de772; outline-offset:3px; }
+  body.fab-abierto .fab-toggle{ opacity:1; transform:rotate(90deg); }
+  body.fab-scroll:not(.fab-abierto) .fab-toggle{ opacity:.35; }
+  body.fab-ready .whatsapp-flotante, body.fab-ready .instagram-flotante, body.fab-ready .modo-noche-toggle, body.fab-ready .b-sonido{ right:14px !important; width:46px !important; height:46px !important; transition:opacity .22s, transform .22s !important; opacity:0; transform:translateY(16px) scale(.6); pointer-events:none; }
+  body.fab-ready .whatsapp-flotante{ bottom:70px !important; } body.fab-ready .instagram-flotante{ bottom:124px !important; } body.fab-ready .modo-noche-toggle{ bottom:178px !important; } body.fab-ready .b-sonido{ bottom:232px !important; }
+  body.fab-abierto .whatsapp-flotante, body.fab-abierto .instagram-flotante, body.fab-abierto .modo-noche-toggle, body.fab-abierto .b-sonido{ opacity:1 !important; transform:none !important; pointer-events:auto !important; }
+}
+@media (prefers-reduced-motion:reduce){ .fab-toggle, body.fab-ready .whatsapp-flotante, body.fab-ready .instagram-flotante, body.fab-ready .modo-noche-toggle, body.fab-ready .b-sonido{ transition:none !important; } }

@@ -12,7 +12,7 @@
 <link rel="icon" href="icon_32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=40">
+<link rel="stylesheet" href="styles.css?v=43">
 <style>
   .hy{ --oro:#e8c76a; --oro2:#b8923a; --tinta:#0d0a14; --luz:#f3ecdc; --lila:#c0a2ec; --rosa:#f08bd1;
     color:var(--luz); font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; }
@@ -102,6 +102,7 @@
   /* ---- selector de modo, I Ching y zoom ---- */
   .piloto{ width:calc(100% - 32px); max-width:760px; margin:6px auto 14px; padding:14px 16px; border-radius:20px; border:2px solid #ffb347; background:linear-gradient(180deg,rgba(255,120,60,.18),rgba(255,179,71,.08)); text-align:center; line-height:1.5; font-size:15px; color:var(--luz); }
   .piloto-b{ margin-top:12px; display:flex; justify-content:center; } .piloto-b .btn{ padding:13px 22px; font-size:15.5px; text-align:center; }
+  .piloto-b .btn-wa{ background:#1f9d4d !important; color:#fff !important; display:inline-flex; align-items:center; gap:12px; text-align:left; box-shadow:0 8px 22px rgba(31,157,77,.4); } .piloto-b .btn-wa span{ display:flex; flex-direction:column; line-height:1.2; } .piloto-b .btn-wa small{ font-size:15px; font-weight:700; opacity:.95; letter-spacing:.02em; } .piloto-b .btn-wa:hover{ background:#198a42 !important; }
   .piloto b.t{ display:block; font-size:clamp(17px,4.6vw,21px); letter-spacing:.06em; color:#ffc66b; margin-bottom:4px; }
   .modos{ display:flex; justify-content:center; gap:12px; flex-wrap:wrap; padding:6px 16px 18px; }
   .modo{ flex:1 1 230px; max-width:340px; display:flex; flex-direction:column; align-items:center; gap:2px; text-align:center; cursor:pointer; font:inherit; color:var(--luz); background:rgba(255,255,255,.05); border:1.5px solid rgba(232,199,106,.35); border-radius:22px; padding:14px 16px; min-height:64px; transition:background .25s,border-color .25s,transform .25s; }
@@ -182,7 +183,7 @@
     <p>Dibujado a mano a lo largo de los años. Baraja, elige tres cartas y mira qué te quiere decir el contrario.</p>
   </header>
 
-  <div class="piloto" role="note"><b class="t">🚨⚠️ PILOTO EN PRUEBAS ⚠️🚨</b>Esta tirada aún <b>no funciona como lectura</b>: por ahora las tres cartas se repiten y la interpretación <b>no es veraz</b>. 🛠️ Te invitamos a probarla y jugar con ella, pero <b>no la tomes como una lectura real</b>. Para una lectura de verdad, escríbenos. 💜<div class="piloto-b"><a class="btn" id="hk-pedir" href="#" target="_blank" rel="noopener">✦ Pedir una lectura de Heyokards</a></div></div>
+  <div class="piloto" role="note"><b class="t">🚨⚠️ PILOTO EN PRUEBAS ⚠️🚨</b>Esta tirada aún <b>no funciona como lectura</b>: por ahora las tres cartas se repiten y la interpretación <b>no es veraz</b>. 🛠️ Te invitamos a probarla y jugar con ella, pero <b>no la tomes como una lectura real</b>. Para una lectura de verdad, escríbenos. 💜<div class="piloto-b"><a class="btn btn-wa" id="hk-pedir" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor"><path d="M20.5 3.5A11.8 11.8 0 0 0 12 0C5.4 0 .1 5.3.1 11.9c0 2.1.6 4.1 1.6 5.9L0 24l6.4-1.7a11.9 11.9 0 0 0 5.6 1.4c6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.4-8.3zM12 21.7c-1.8 0-3.6-.5-5.1-1.4l-.4-.2-3.8 1 1-3.7-.2-.4a9.8 9.8 0 0 1-1.5-5.2C2.1 6.5 6.5 2.1 12 2.1c2.6 0 5.1 1 6.9 2.9a9.7 9.7 0 0 1 2.9 6.9c0 5.4-4.4 9.8-9.8 9.8zm5.4-7.3c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-1 1.2-.4.2-.7.1a8 8 0 0 1-2.4-1.5 9 9 0 0 1-1.7-2.1c-.2-.3 0-.5.1-.6l.5-.5.3-.5a.6.6 0 0 0 0-.5c-.1-.1-.7-1.7-.9-2.3s-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7c0 1.6 1.2 3.2 1.3 3.4s2.3 3.6 5.6 5c.8.3 1.4.5 1.9.6.8.3 1.5.2 2.1.1.6-.1 1.8-.7 2-1.4s.3-1.3.2-1.4-.3-.2-.6-.3z"/></svg><span>Pedir una lectura de Heyokards<small>$333 MXN</small></span></a></div></div>
   <div class="modos" role="tablist" aria-label="Elige tu lectura">
     <button class="modo" id="t-iching" role="tab" aria-selected="true" aria-controls="iching" type="button"><b>☯ Lectura de I Ching</b><small>Método de milenrama · $650 MXN</small></button>
     <button class="modo" id="t-cartas" role="tab" aria-selected="false" aria-controls="p-cartas" type="button"><b>✦ Tirada de Heyokards</b><small>Piloto · en pruebas</small></button>
@@ -260,9 +261,9 @@
   </section>
 </div>
 
-<script src="assets/site.js?v=57"></script>
+<script src="assets/site.js?v=58"></script>
 <script src="assets/heyocat3d.js?v=4"></script>
 <script src="assets/heyocat-audio.js?v=7"></script>
-<script src="assets/heyocat.js?v=11"></script>
+<script src="assets/heyocat.js?v=12"></script>
 </body>
 </html>
