@@ -66,7 +66,7 @@
     p.innerHTML =
       '<header><span class="sh-avatar">' + (R() ? R().gankyilSVG({ id: 'shav' }) : '') + '</span><div><strong>Shishi</strong><small>guardián del CAT</small></div><button type="button" class="sh-cerrar" aria-label="Cerrar">✕</button></header>' +
       '<div class="sh-msgs"></div><div class="sh-chips"></div>' +
-      '<form class="sh-form" autocomplete="off"><input type="text" name="q" placeholder="Pregúntame algo…" aria-label="Pregúntale a Shishi"><button type="submit" aria-label="Enviar">➤</button></form>';
+      '<form class="sh-form" autocomplete="off"><input type="text" name="q" placeholder="Pregúntame: precios, clases, cómo llegar…" aria-label="Pregúntale a Shishi"><button type="submit" aria-label="Enviar">➤</button></form>';
     document.body.appendChild(p);
   }
 
@@ -180,8 +180,10 @@
   function inicioChips() {
     var hayPlan = R() && R().buscarAncla && R().buscarAncla('plan');
     chips([
-      { t: 'Ver el plan de estudios', fn: accionPlan },
-      { t: 'Próximo evento', fn: accionEvento },
+      { t: 'Experiencias desde $450', fn: function () { contesta(saber('experiencias')); } },
+      { t: 'Plan de estudios', fn: function () { contesta(saber('plan')); } },
+      { t: '¿Cuánto cuesta?', fn: function () { contesta(saber('precio')); } },
+      { t: 'Colaborar', fn: function () { contesta(saber('colaborar')); } },
       { t: '¿Qué es el gankyil?', fn: accionGankyil },
       { t: 'Hablar por WhatsApp', fn: accionContacto }
     ]);
@@ -239,17 +241,81 @@
       var txt = norm(sc.el.textContent);
       if (txt.indexOf(t) !== -1 || norm(sc.titulo).indexOf(t) !== -1) hall.push(sc);
     });
-    if (!hall.length) { agrega('sh', 'No encontré «' + esc(q) + '» en esta página. Puedes preguntarme por el plan, los eventos o el contacto.'); inicioChips(); return; }
+    if (!hall.length) { agrega('sh', 'Mmm, de «' + esc(q) + '» no tengo una respuesta clara. Puedo contarte de experiencias, plan de estudios, precios, productos o cómo colaborar; o si prefieres, una persona te responde por WhatsApp.'); chips([{ t: 'Experiencias', fn: function () { contesta(saber('experiencias')); } }, { t: 'Plan de estudios', fn: function () { contesta(saber('plan')); } }, { t: 'Precios', fn: function () { contesta(saber('precio')); } }, { t: 'Hablar con una persona', href: waLink('Hola, tengo una pregunta: ' + q) }]); return; }
     agrega('sh', 'Encontré esto:');
     chips(hall.map(function (sc) { return { t: sc.titulo.slice(0, 40), fn: function () { cerrarPanel(); R().irA(sc.el); } }; }));
   }
+  // ---------- conocimiento: respuestas cortas con datos reales del sitio ----------
+  var SABER = [
+    { id: 'experiencias', k: 'experiencia experiencias bosque capricho guayabos tarde retiro finde fin de semana naturaleza micro regalo grupo escuela empresa barato empezar probar',
+      r: 'Las <strong>experiencias en la naturaleza</strong> son para empezar sin compromiso, en El Capricho × Los Guayabos: <strong>Micro-taller</strong> de 2 h desde $450, <strong>Tarde</strong> de 5 h desde $950 y <strong>Retiro de fin de semana</strong> de 2 días desde $3,800 por persona. Lo que pagas se abona a tu plan de estudios, y hay opción para grupos.',
+      c: [{ t: 'Ver experiencias →', href: 'experiencias.html' }, { t: 'Reservar por WhatsApp', wa: 'Hola, quiero reservar una experiencia en la naturaleza' }], rel: ['plan', 'contacto'] },
+    { id: 'plan', k: 'plan estudio estudios curso cursos clase clases topico topicos mentoria mentorias programa aprender diplomado ldm vr biomaterial biomateriales inscribir inscripcion modalidad linea presencial',
+      r: 'El <strong>plan de estudios</strong> tiene 3 tópicos: <strong>Diseño en Realidad Virtual</strong>, <strong>Cultura Biomaterial</strong> e <strong>Impresión 3D LDM</strong>. Cada uno son 6 sesiones + 3 mentorías (13.5 h), presencial, en línea o híbrido. También hay una asesoría de 1 hora para tu proyecto.',
+      c: [{ t: 'Plan clase por clase →', href: 'plan-de-estudios.html' }, { t: 'Arma tu plan y cotiza →', href: 'armar-plan.html' }], rel: ['precio', 'experiencias'] },
+    { id: 'precio', k: 'precio precios cuesta costo costos cuanto cotizar cotizacion tarifa pagar pago barato caro',
+      r: 'Depende de lo que busques. <strong>Experiencias:</strong> desde $450. <strong>Plan de estudios:</strong> el precio se calcula según tus clases y mentorías; puedes armarlo tú mismo y ver el total al momento. <strong>Productos bajo pedido:</strong> desde $300.',
+      c: [{ t: 'Arma tu plan →', href: 'armar-plan.html' }, { t: 'Ver experiencias →', href: 'experiencias.html' }, { t: 'Preguntar por WhatsApp', wa: 'Hola, quiero cotizar' }], rel: ['plan', 'tienda'] },
+    { id: 'tienda', k: 'tienda producto productos comprar compra habitat insectos gestos materiales biokit biokits bio kit pedido personalizado artesania neoartesanias escultura decoracion',
+      r: 'Las <strong>materializaciones bajo pedido</strong> son: Hábitat de insectos (cerámica) $600, Gestos Materiales (escultura de pared) $300, Bio-Kits $950 y Proyectos Especiales, que se cotizan. Se hacen por encargo, así que escríbenos y lo platicamos.',
+      c: [{ t: 'Pedir por WhatsApp', wa: 'Hola, quiero hacer un pedido de materializaciones' }, { t: 'Ver productos', href: 'index.html#tienda%20bajo%20pedido' }], rel: ['precio', 'contacto'] },
+    { id: 'colaborar', k: 'colaborar colaboracion alianza alianzas beca becas patrocinar patrocinio donar donativo donacion fondo fondos apoyar apoyo voluntariado organizacion empresa fundacion rse patreon cafe',
+      r: 'Puedes <strong>colaborar</strong> patrocinando becas del plan de estudios, financiando proyectos piloto o con una aportación mensual. Los montos de la página están en borrador y se confirman con cada cohorte.',
+      c: [{ t: 'Ver cómo colaborar →', href: 'colaborar.html' }, { t: 'Escribirnos', wa: 'Hola, quiero colaborar o patrocinar becas' }], rel: ['cat', 'contacto'] },
+    { id: 'heyocat', k: 'heyocat heyokat heyokard heyokards oraculo tarot cartas carta lectura iching ching milenrama hexagrama tirada',
+      r: '<strong>Heyocat</strong> es nuestro oráculo de cartas dibujadas a mano. La baraja digital está en <em>piloto</em>: puedes probarla, pero la tirada aún no es fiel. Para una lectura real, escríbenos: Heyokards $333 MXN y lectura de I Ching con milenrama $650 MXN.',
+      c: [{ t: 'Ir a Heyocat →', href: 'heyocat.html' }, { t: 'Pedir una lectura', wa: 'Hola, quiero pedir una lectura' }], rel: ['contacto'] },
+    { id: 'cat', k: 'cat tratak centro aprendizaje tecno ontologico ontologica quienes somos que es escuela laboratorio valores filosofia materia tecnica contemplacion transpersonal estres',
+      r: '<strong>CAT</strong> es una escuela-laboratorio en Guadalajara y en línea donde se aprende haciendo: biomateriales, cerámica, impresión 3D, micelio y realidad virtual. Lo sostienen tres valores: <strong>materia</strong> (el origen), <strong>técnica</strong> (el oficio) y <strong>contemplación</strong> (Tratak, mirar con atención).',
+      c: [{ t: 'Ver los valores de CAT', fn: function () { var e = R() && R().buscarAncla('taller'); if (e) { cerrarPanel(); R().irA(e); } else location.href = 'index.html#taller'; } }, { t: 'Conocer el plan', fn: function () { accionPlan(); } }], rel: ['experiencias', 'personajes'] },
+    { id: 'personajes', k: 'personaje personajes referente referentes steiner watts curie mckenna haraway grinberg inspiracion autores',
+      r: 'Nuestros referentes son Rudolf Steiner, Alan Watts, Marie Curie, Terence McKenna, Donna Haraway y Jacobo Grinberg. Cada uno tiene su página con el porqué de su influencia.',
+      c: [{ t: 'Ver personajes', fn: function () { var e = R() && R().buscarAncla('personajes'); if (e) { cerrarPanel(); R().irA(e); } else location.href = 'index.html#personajes'; } }], rel: ['cat'] },
+    { id: 'traka', k: 'traka modelado software 3d modelar diseno digital app',
+      r: '<strong>Traka</strong> es nuestro taller de modelado 3D: diseñas vasos, jarrones y formas, cambias altura, perfil y textura, y exportas STL u OBJ para imprimir.',
+      c: [{ t: 'Abrir Traka →', href: 'traka.html' }], rel: ['plan'] },
+    { id: 'eventos', k: 'evento eventos proximo proximos fecha agenda conferencia conferencias replicable replicables',
+      r: 'Los talleres y eventos con fecha están en su página. También damos <strong>conferencias y talleres replicables</strong> para tu escuela o equipo (ya hemos hecho más de 50).',
+      c: [{ t: 'Ver eventos →', href: 'landing.html' }, { t: 'Invitarnos', wa: 'Hola, quiero invitarlos a dar un taller o conferencia' }], rel: ['contacto'] },
+    { id: 'lugar', k: 'donde ubicacion ubicados direccion llegar mapa guadalajara lugar sede estan',
+      r: 'Estamos en <strong>Guadalajara</strong> y también damos clases <strong>en línea</strong>. Las experiencias en la naturaleza son en El Capricho × Los Guayabos; en su página está el mapa y cómo llegar.',
+      c: [{ t: 'Mapa y cómo llegar →', href: 'experiencias.html#mapa' }, { t: 'Preguntar por WhatsApp', wa: 'Hola, quiero saber cómo llegar' }], rel: ['experiencias'] },
+    { id: 'contacto', k: 'contacto contactar whatsapp wasap correo mail escribir escribirles llamar telefono hablar humano persona',
+      r: 'Con gusto. Lo más rápido es <strong>WhatsApp</strong>; también puedes dejar tu mensaje en el formulario del final de la página.',
+      c: null, fn: function () { accionContacto(); }, rel: [] },
+    { id: 'quepuedes', k: 'ayuda ayudar ayudame puedes haces sirves opciones menu que',
+      r: 'Te puedo contar de las <strong>experiencias</strong>, el <strong>plan de estudios</strong>, <strong>precios</strong>, la <strong>tienda</strong>, cómo <strong>colaborar</strong>, <strong>Heyocat</strong> o dónde estamos, y llevarte directo a cada lugar. Pregúntame con tus palabras.',
+      c: null, fn: null, rel: ['experiencias', 'plan', 'precio', 'colaborar'] }
+  ];
+  var TITULO = { experiencias: 'Experiencias', plan: 'Plan de estudios', precio: 'Precios', tienda: 'Productos', colaborar: 'Colaborar', heyocat: 'Heyocat', cat: '¿Qué es CAT?', personajes: 'Personajes', traka: 'Traka', eventos: 'Eventos', lugar: 'Dónde estamos', contacto: 'Contacto' };
+  function saber(id) { for (var i = 0; i < SABER.length; i++) if (SABER[i].id === id) return SABER[i]; }
+  function waLink(txt) { return 'https://wa.me/523332480289?text=' + encodeURIComponent(txt); }
+  function contesta(t) {
+    if (t.fn && !t.c) { t.fn(); return; }
+    agrega('sh', t.r);
+    var ch = (t.c || []).map(function (c) { return c.wa ? { t: c.t, href: waLink(c.wa) } : c; });
+    (t.rel || []).slice(0, 2).forEach(function (id) { var o = saber(id); if (o && TITULO[id]) ch.push({ t: TITULO[id] + '…', fn: function () { contesta(o); } }); });
+    ch.push({ t: 'Otra pregunta', fn: function () { otraCosa(); } });
+    chips(ch);
+  }
+  function mejorTema(t) {
+    var toks = t.split(/[^a-z0-9]+/).filter(function (x) { return x.length > 2; }), mejor = null, top = 0;
+    SABER.forEach(function (tm) {
+      var ks = tm.k.split(' '), sc = 0;
+      toks.forEach(function (w) { if (ks.some(function (k) { return k === w || (w.length >= 4 && (k.indexOf(w) === 0 || w.indexOf(k) === 0 && k.length >= 4)); })) sc++; });
+      if (sc > top) { top = sc; mejor = tm; }
+    });
+    return top ? mejor : null;
+  }
   function intencion(q) {
     var t = norm(q);
-    if (/^(hola|buenas|hey|buen dia|que tal)/.test(t)) { agrega('sh', '¡Hola! Qué gusto verte por aquí.'); return inicioChips(); }
-    if (/gankyil|espiral|dzogchen|tratak|shishi|simbolo|significa/.test(t)) return accionGankyil();
-    if (/precio|cuesta|costo|cuanto|inscrib|programa|plan|curso|estudi|taller|topic/.test(t) && !/evento|retiro/.test(t)) return accionPlan();
-    if (/evento|retiro|proximo|fecha|sede/.test(t)) return accionEvento();
-    if (/whatsapp|contacto|correo|mail|escrib|llam|telefono|ubicacion|donde/.test(t)) return accionContacto();
+    if (/^(hola|buenas|hey|buen dia|buenos dias|buenas tardes|buenas noches|que tal)/.test(t)) { agrega('sh', '¡Hola! Qué gusto verte por aquí. ¿Qué te gustaría saber?'); return inicioChips(); }
+    if (/^(gracias|muchas gracias|ok gracias|va gracias)/.test(t)) { agrega('sh', 'Con gusto. Aquí sigo cuidando el sitio.'); return inicioChips(); }
+    if (/^(adios|bye|hasta luego|nos vemos)/.test(t)) { agrega('sh', '¡Hasta pronto! Que la atención te acompañe.'); return; }
+    if (/gankyil|espiral|dzogchen|shishi|simbolo/.test(t)) return accionGankyil();
+    if (/evento|retiro/.test(t) && /proximo|fecha|cuando/.test(t)) return accionEvento();
+    var tm = mejorTema(t);
+    if (tm) return contesta(tm);
     accionBuscar(q);
   }
 
