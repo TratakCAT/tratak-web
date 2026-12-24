@@ -16,7 +16,7 @@
     setTimeout(function () { el.textContent = texto; el.classList.remove('cae'); }, 280);
     var av = $('m-av'); if (av) { av.classList.remove('mueve'); void av.offsetWidth; av.classList.add('mueve'); }
     var hkx = $('mascota'); if (hkx && hkx.classList.contains('oculta')) return;
-    var bu = $('m-burbuja'); if (bu) { bu.classList.add('on'); clearTimeout(dice.t); dice.t = setTimeout(function () { bu.classList.remove('on'); }, 9000); }
+    var bu = $('m-burbuja'); if (bu) { bu.classList.add('on'); clearTimeout(dice.t); dice.t = setTimeout(function () { bu.classList.remove('on'); }, hkx && hkx.classList.contains('lectura') ? 6500 : 9000); }
   }
   function dichoDe(clave) { var m = DATA && DATA.mascota; if (m) dice(azar(m[clave] || m.frases)); }
   function iniciarMascota() {
@@ -61,7 +61,7 @@
     var enEscena = false, enLectura = false;
     function aplica() {
       var iching = $('iching') && !$('iching').hidden;
-      var oculta = iching || !enLectura || enEscena;
+      var oculta = iching || (!enLectura && !enEscena);
       h.classList.toggle('oculta', oculta); h.classList.toggle('lectura', !oculta);
       if (oculta) { var b = $('m-burbuja'); if (b) b.classList.remove('on'); }
     }
