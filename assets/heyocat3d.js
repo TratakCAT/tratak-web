@@ -306,11 +306,11 @@
         var idle = state === 'idle' ? Math.sin(now / 1400 + c.i) * 0.03 : 0, pi = picked.indexOf(c);
         c.wob = 0; c.sway = 0; c.zz = 0;
         if (state === 'idle') c.sway = idle + pointer.x * .12;
-        else if (state === 'solo') { c.sway = Math.sin(now / 1900) * 1.05 + pointer.x * .5 + spin; c.wob = Math.sin(now / 2600) * .16 + pointer.y * .25; c.rz = Math.sin(now / 3100) * .05; }
+        else if (state === 'solo') { c.sway = Math.sin(now / 5200) * .42 + pointer.x * .22 + spin; c.wob = Math.sin(now / 6400) * .07 + pointer.y * .12; c.rz = Math.sin(now / 7600) * .02; }
         else if (state === 'pick' && !c.picked) { var w = Math.sin(now / 900 + c.slot * .9); c.sway = w * .05 + pointer.x * .08; c.wob = Math.cos(now / 1100 + c.slot) * .04; c.zz = w * 6; }
         else if (c.picked && !c.flipped) c.sway = Math.sin(now / 900 + c.i) * .05 + pointer.x * .1;
         else if (c.picked && c.flipped && (state === 'reveal' || state === 'done')) {
-          var ph = Math.max(0, pi) * 1.4; c.sway = Math.sin(now / 1700 + ph) * .85 + pointer.x * .3 + spin; c.wob = Math.sin(now / 2300 + ph) * .14 + pointer.y * .12;
+          var ph = Math.max(0, pi) * 1.4; c.sway = Math.sin(now / 5000 + ph) * .38 + pointer.x * .15 + spin; c.wob = Math.sin(now / 6200 + ph) * .06 + pointer.y * .06;
         }
         var bob = (state === 'idle' && animated) ? Math.sin(now / 1100 + c.i * .7) * 3 : 0;
         var save = c.y, savez = c.z; c.y += bob; c.z += c.zz; c.M = modelOf(c); c.Mi = inv4(c.M); c.y = save; c.z = savez;
@@ -346,7 +346,7 @@
     canvas.addEventListener('pointermove', function (ev) {
       var r = canvas.getBoundingClientRect();
       pointer.tx = ((ev.clientX - r.left) / r.width - .5) * 2; pointer.ty = ((ev.clientY - r.top) / r.height - .5) * 2;
-      var c = cardAt(ev); var canTap = (state === 'idle' && c) || (state === 'pick' && c && !c.picked) || (state === 'reveal' && c && c.picked && !c.flipped);
+      var c = cardAt(ev); var canTap = (state === 'idle' && c) || (state === 'pick' && c && !c.picked) || (state === 'reveal' && c && c.picked && !c.flipped) || (c && c.picked && c.flipped && (state === 'reveal' || state === 'done'));
       canvas.style.cursor = canTap ? 'pointer' : 'default';
     });
     canvas.addEventListener('pointerleave', function () { pointer.tx = pointer.ty = 0; });
@@ -355,6 +355,7 @@
       if (state === 'idle') { if (c) onEvent('tocar-mazo'); }
       else if (state === 'pick' && c && !c.picked) pickCard(c);
       else if (state === 'reveal' && c && c.picked && !c.flipped) flipCard(c);
+      else if (c && c.picked && c.flipped && c.face && (state === 'reveal' || state === 'done')) onEvent('zoom', c.face);
     });
 
     // ---------- acciones ----------

@@ -154,9 +154,9 @@
       o.connect(f); f.connect(g); g.connect(musica); g.connect(wetM); o.start(); l.start();
     });
     // latido de tambor, firme pero bajito (alterna fuerte-suave)
-    var beat = 0.95, n = 0, prox = ctx.currentTime + 0.4;
+    var beat = 1.9, n = 0, prox = ctx.currentTime + 0.4;
     timer = setInterval(function () {
-      while (prox < ctx.currentTime + 0.4) { if (activo && !document.hidden) latido(prox, n % 2 ? 0.07 : 0.14); prox += beat; n++; }
+      while (prox < ctx.currentTime + 0.4) { if (activo && !document.hidden) latido(prox, n % 2 ? 0.022 : 0.045); prox += beat; n++; }
     }, 120);
     // melodía de flauta: frases compuestas, con respiros largos
     var orden = [0, 1, 2, 3, 4].sort(function () { return Math.random() - .5; }), ip = 0;
@@ -181,25 +181,22 @@
 
   // ---------- efectos ----------
   var SFX = {
+    // Todo en re menor pentatónica, campanas suaves y soplos; sin truenos ni chasquidos
     baraja: function (t) {
-      for (var i = 0; i < 16; i++) golpe(t + i * 0.085 + Math.random() * 0.03, 0.22, 1800 + Math.random() * 3000);
-      soplo(t, 1.5, 500, 2200, 0.1, 0.8);
-      for (var j = 0; j < 14; j++) golpe(t + 1.7 + j * 0.05, 0.14, 2200 + Math.random() * 2000);
-      campana(PENTA[1] / 2, t + 2.2, 0.05, 2.4);
-      trueno(t, 0.45, 5); tambor(t + 0.2, 0.4); tambor(t + 0.7, 0.3); tambor(t + 1.2, 0.35); sonaja(t + 0.1, 0.12); rayo(t + 2.3, 0.3);
+      soplo(t, 2.2, 400, 1500, 0.05, 0.7);
+      for (var i = 0; i < 12; i++) golpe(t + i * 0.12 + Math.random() * 0.04, 0.05, 2200 + Math.random() * 1200);
+      [0, 2, 4, 5].forEach(function (k, i) { campana(PENTA[k], t + 0.5 + i * 0.34, 0.032, 3.2); });
+      nota(73.42, t, 3.4, 0.05, 'sine');
     },
-    elegir: function (t) { tambor(t, 0.45); sonaja(t, 0.1); golpe(t, 0.3, 2600); nota(520, t, 0.1, 0.05, 'triangle', false); campana(PENTA[3], t + 0.04, 0.06, 1.8); },
+    elegir: function (t) { golpe(t, 0.07, 2400); campana(PENTA[3], t + 0.02, 0.045, 2.6); campana(PENTA[0], t + 0.02, 0.025, 3); },
     voltea: function (t) {
-      soplo(t, 0.7, 350, 3200, 0.14, 0.9);
-      golpe(t + 0.5, 0.2, 3000);
-      rayo(t + 0.4, 0.28);
-      campana(PENTA[2], t + 0.45, 0.07, 2.8); campana(PENTA[5], t + 0.55, 0.045, 2.4);
+      soplo(t, 1.1, 500, 2000, 0.05, 0.8);
+      campana(PENTA[2], t + 0.35, 0.05, 3.2); campana(PENTA[4], t + 0.6, 0.038, 3.4); campana(PENTA[5], t + 0.85, 0.026, 3.6);
     },
     listo: function (t) {
-      [0, 2, 3, 5, 6].forEach(function (k, i) { campana(PENTA[k], t + i * 0.16, 0.06, 3.4); });
-      nota(146.83, t, 3.6, 0.07, 'sine');
-      trueno(t, 0.55, 6); rayo(t + 0.1, 0.3); tambor(t + 1.0, 0.4); tambor(t + 1.5, 0.3);
-      flauta(t + 1.8, [[392, 1.1], [440, 1.0], [523.25, 1.2], [440, 0.9], [293.66, 2.6]], 0.1);
+      [0, 2, 3, 4, 5, 6].forEach(function (k, i) { campana(PENTA[k], t + i * 0.28, 0.042, 4); });
+      nota(146.83, t, 4.6, 0.05, 'sine'); nota(220, t + 0.2, 4.2, 0.03, 'sine');
+      flauta(t + 1.8, [[392, 1.4], [440, 1.2], [523.25, 1.5], [440, 1.1], [293.66, 3.2]], 0.06);
     }
   };
 
