@@ -1,4 +1,4 @@
-// Programa de lealtad "Siete Vidas" de TRATAK CAT.
+// Programa de lealtad "Nueve Vidas" de TRATAK CAT.
 // Los datos de las personas NO viven en este repositorio (es público): se guardan
 // en un Durable Object de Cloudflare. La caja se protege con el secreto LEALTAD_PASSWORD.
 import BASE from './lealtad-config.json';
@@ -55,7 +55,7 @@ export function vista(m, cfg, ahora = Date.now()) {
     siguiente: prox ? prox.titulo + ' (te falta' + (prox.n - huellas.length === 1 ? ' 1 huella)' : 'n ' + (prox.n - huellas.length) + ' huellas)') : 'Tarjeta completa. Tu próxima visita abre una nueva.',
   };
 }
-const visitas = (m) => m.huellas.filter((x) => x.tipo !== 'bienvenida' && x.tipo !== 'invitado');
+const visitas = (m) => m.huellas.filter((x) => x.tipo !== 'invitado');
 
 export class LealtadDB {
   constructor(state, env) { this.st = state.storage; this.env = env; this.state = state; }
@@ -121,7 +121,6 @@ export class LealtadDB {
     if (await this.st.get('tel:' + tel)) throw falla('Ese WhatsApp ya tiene tarjeta. Pídenos tu enlace por WhatsApp y te lo mandamos.', 409, { existe: true });
     const amigo = await this.por('ref', str(b.ref, 12).toUpperCase());
     const m = { id: azar(8), k: azar(24), tok: azar(24), ref: azar(6), nombre, tel, avisos: b.avisos === true, topico: cfg.topicos.some((t) => t.id === b.topico) ? b.topico : '', alta: new Date().toISOString(), privacidad: staff ? 'en caja' : new Date().toISOString(), vuelta: 1, huellas: [], premios: [], ...(amigo ? { invito: amigo.id } : {}) };
-    for (let i = 0; i < cfg.bienvenida; i++) agregarHuella(m, { tipo: 'bienvenida' }, cfg);
     await this.st.put({ ['tel:' + tel]: m.id, ['k:' + m.k]: m.id, ['ref:' + m.ref]: m.id });
     await this.guarda(m);
     return staff ? this.privada(m, cfg) : { k: m.k, ...this.publica(m, cfg) };
@@ -197,7 +196,7 @@ export class LealtadDB {
       }
     } else if (b.op === 'deshacer') {
       const u = m.huellas[m.huellas.length - 1];
-      if (!u || u.tipo === 'bienvenida') throw falla('No hay huellas que quitar.');
+      if (!u) throw falla('No hay huellas que quitar.');
       const quita = m.huellas.filter((h) => (u.lote && u.tipo !== 'invitado' ? h.lote === u.lote && h.tipo === u.tipo : h.id === u.id)).map((h) => h.id);
       if (m.premios.some((p) => quita.includes(p.h) && p.canjeado)) throw falla('Esa huella ya dio un premio que se entregó.', 409);
       m.huellas = m.huellas.filter((h) => !quita.includes(h.id)); m.premios = m.premios.filter((p) => !quita.includes(p.h));
@@ -220,7 +219,7 @@ export class LealtadDB {
 
   async pase(m, cfg) {
     let z; try { z = await applePase(this.env, m, vista(m, cfg), await this.st.get('aviso')); } catch (e) { console.warn('pase', String(e)); throw falla('No pudimos crear el pase de Apple. Revisa los certificados.', 502); }
-    return new Response(z, { headers: { 'content-type': 'application/vnd.apple.pkpass', 'content-disposition': 'attachment; filename="siete-vidas.pkpass"', 'last-modified': new Date(m.act).toUTCString(), 'cache-control': 'no-store' } });
+    return new Response(z, { headers: { 'content-type': 'application/vnd.apple.pkpass', 'content-disposition': 'attachment; filename="nueve-vidas.pkpass"', 'last-modified': new Date(m.act).toUTCString(), 'cache-control': 'no-store' } });
   }
   // Servicio web que Apple Wallet consulta para mantener el pase al día.
   async apple(req, url, ruta, cfg) {
@@ -245,4 +244,4 @@ export class LealtadDB {
   }
 }
 
-export const handleLealtad = (req, env) => env.LEALTAD.get(env.LEALTAD.idFromName('siete-vidas')).fetch(req);
+export const handleLealtad = (req, env) => env.LEALTAD.get(env.LEALTAD.idFromName('nueve-vidas')).fetch(req);

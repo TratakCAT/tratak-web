@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon_32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon_180.png">
-<link rel="stylesheet" href="assets/siete-vidas.css?v=1">
+<link rel="stylesheet" href="assets/nueve-vidas.css?v=1">
 <meta name="apple-mobile-web-app-title" content="Caja CAT">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#ece6f7">
-<title>Caja · Siete Vidas · TRATAK CAT</title>
+<title>Caja · Nueve Vidas · TRATAK CAT</title>
 <style>
   :root{ --ink:#241f18; --mor:#6d49b8; --osc:#1f1a2b; --lin:rgba(36,31,24,.16); }
   *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
@@ -34,21 +34,21 @@
 <body>
 <div class="w">
   <section id="entrar" hidden style="max-width:400px;margin:40px auto">
-    <h1>Caja de Siete Vidas</h1><p class="s">Para el equipo de TRATAK CAT.</p>
+    <h1>Caja de Nueve Vidas</h1><p class="s">Para el equipo de TRATAK CAT.</p>
     <form id="f-login"><label class="c" for="l-n">Tu nombre</label><input id="l-n" autocomplete="name"><label class="c" for="l-c">Contraseña</label><input id="l-c" type="password" autocomplete="current-password"><div class="av mal" id="l-e" role="alert" hidden></div><button class="btn g" style="margin-top:16px">Entrar</button></form>
   </section>
   <section id="panel" hidden>
-    <div class="top"><h1 style="margin:0">Siete Vidas</h1><button id="salir">Salir</button></div>
+    <div class="top"><h1 style="margin:0">Nueve Vidas</h1><button id="salir">Salir</button></div>
     <nav role="tablist" id="tabs"></nav>
     <div id="aviso" role="status"></div>
     <div id="v"></div>
   </section>
 </div>
 <script src="assets/vendor/qrcode.js"></script>
-<script src="assets/siete-vidas.js?v=1"></script>
+<script src="assets/nueve-vidas.js?v=1"></script>
 <script>
 (function(){
-var $=function(i){ return document.getElementById(i); }, S=window.SieteVidas, esc=S.esc, TK='tratak-caja', tok='', D=null, sel=null, tab='sellar', act='clase', tema='', cam=null;
+var $=function(i){ return document.getElementById(i); }, S=window.NueveVidas, esc=S.esc, TK='tratak-caja', tok='', D=null, sel=null, tab='sellar', act='clase', tema='', cam=null;
 try{ tok=localStorage.getItem(TK)||''; }catch(e){}
 function api(r,c){ return fetch('/api/lealtad/'+r,{method:c?'POST':'GET',headers:Object.assign({authorization:'Bearer '+tok},c?{'content-type':'application/json'}:{}),body:c?JSON.stringify(c):undefined}).then(function(x){ return x.json().then(function(d){ if(!x.ok){ if(x.status===401&&r!=='login') fuera(); throw Object.assign(new Error(d.error||'No se pudo.'),d,{status:x.status}); } return d; }); }); }
 function fuera(){ tok=''; D=null; try{ localStorage.removeItem(TK); }catch(e){} paraCam(); $('v').innerHTML=''; $('panel').hidden=true; $('entrar').hidden=false; }
@@ -56,9 +56,9 @@ function di(t,mal){ $('aviso').innerHTML=t?'<div class="av '+(mal?'mal':'bien')+
 function fecha(f){ return f?new Date(f).toLocaleDateString('es-MX',{day:'numeric',month:'short',year:'numeric'}):''; }
 function dias(f){ return Math.floor((Date.now()-Date.parse(f))/864e5); }
 function wa(m,t){ return 'https://wa.me/'+m.tel+'?text='+encodeURIComponent(t); }
-function liga(m){ return location.origin+'/siete-vidas#k='+m.k; }
+function liga(m){ return location.origin+'/nueve-vidas#k='+m.k; }
 function n1(m){ return m.nombre.split(' ')[0]; }
-function nomAct(id){ var a=D.cfg.actividades.filter(function(x){ return x.id===id; })[0]; return a?a.nombre:id==='bienvenida'?'Bienvenida':id==='invitado'?'Invitó a alguien':id; }
+function nomAct(id){ var a=D.cfg.actividades.filter(function(x){ return x.id===id; })[0]; return a?a.nombre:id==='invitado'?'Invitó a alguien':id; }
 function nomTema(id){ var a=D.cfg.topicos.filter(function(x){ return x.id===id; })[0]; return a?a.nombre:''; }
 function carga(){ return api('panel').then(function(d){ D=d; $('entrar').hidden=true; $('panel').hidden=false; var h=location.hash.slice(1).toUpperCase(); if(h){ history.replaceState(null,'',location.pathname); abre(h); } else pinta(); }); }
 function busca(id){ return D.miembros.filter(function(m){ return m.id===id; })[0]; }
@@ -78,19 +78,19 @@ function vFicha(){ var m=busca(sel);
   return '<button class="btn ch sec" data-a="otra" style="margin-bottom:12px">Volver a la lista</button><div class="ficha"><div class="cab"><h3>'+esc(m.nombre)+'</h3><span>'+m.huellas.length+' de '+m.meta+'</span></div><span class="s">'+m.id+' · '+(m.vuelta>1?'vuelta '+m.vuelta+' · ':'')+(m.visitas===1?'1 visita':m.visitas+' visitas')+(m.wallet.length?' · '+m.wallet.join(' y ')+' Wallet':'')+'</span>'+S.rastro(m)+'</div>'+
   m.porCanjear.map(function(p){ return '<div class="premio"><div><b>'+esc(p.titulo)+'</b><span class="s">Vence el '+fecha(p.vence)+'</span></div><button class="btn ch" data-a="canje" data-p="'+p.id+'">Entregar</button></div>'; }).join('')+
   '<h2>¿A qué vino hoy?</h2><div class="ops">'+D.cfg.actividades.map(function(a){ return '<button data-act="'+a.id+'" aria-pressed="'+(a.id===act)+'">'+esc(a.nombre)+(a.huellas>1?' (+'+a.huellas+')':'')+'</button>'; }).join('')+'</div><p class="s" style="margin:12px 0 0">Tema</p><div class="ops">'+D.cfg.topicos.map(function(t){ return '<button data-tema="'+t.id+'" aria-pressed="'+(t.id===tema)+'">'+esc(t.nombre)+'</button>'; }).join('')+'</div><button class="btn g" data-a="huella" style="margin-top:14px">Poner huella</button>'+
-  '<h2>Tarjeta</h2><div class="ops"><a class="btn ch sec" target="_blank" rel="noopener" href="'+esc(wa(m,'Hola '+n1(m)+', aquí está tu tarjeta Siete Vidas de TRATAK CAT: '+liga(m)))+'">Mandarle su tarjeta</a><button class="btn ch sec" data-a="deshacer">Quitar última huella</button></div><ul class="lista">'+m.historia.map(function(h){ return '<li><span>'+esc(nomAct(h.tipo))+(h.topico?' · '+esc(nomTema(h.topico)):'')+'</span><span class="s">'+fecha(h.f)+(h.por?' · '+esc(h.por):'')+'</span></li>'; }).join('')+'</ul><button class="btn pel" data-a="borrar">Borrar a esta persona y sus datos</button>'; }
+  '<h2>Tarjeta</h2><div class="ops"><a class="btn ch sec" target="_blank" rel="noopener" href="'+esc(wa(m,'Hola '+n1(m)+', aquí está tu tarjeta Nueve Vidas de TRATAK CAT: '+liga(m)))+'">Mandarle su tarjeta</a><button class="btn ch sec" data-a="deshacer">Quitar última huella</button></div><ul class="lista">'+m.historia.map(function(h){ return '<li><span>'+esc(nomAct(h.tipo))+(h.topico?' · '+esc(nomTema(h.topico)):'')+'</span><span class="s">'+fecha(h.f)+(h.por?' · '+esc(h.por):'')+'</span></li>'; }).join('')+'</ul><button class="btn pel" data-a="borrar">Borrar a esta persona y sus datos</button>'; }
 function vVolver(){
   var si=D.miembros.filter(function(m){ return m.avisos; }), prem=D.miembros.filter(function(m){ return m.porCanjear.length; }), fr=si.filter(function(m){ return m.ultima&&dias(m.ultima)>=30; }), cero=si.filter(function(m){ return !m.ultima&&dias(m.alta)>=7; });
   function g(t,s,l,msg){ return '<h2>'+t+'</h2><p class="s">'+s+'</p><ul class="lista">'+(l.length?l.map(function(m){ return '<li><button class="fila" data-id="'+m.id+'"><b>'+esc(m.nombre)+'</b><span class="s">'+m.huellas.length+' de '+m.meta+(m.ultima?' · hace '+dias(m.ultima)+' días':'')+(m.avisos?'':' · no pidió recibir mensajes')+'</span></button>'+(m.avisos?'<a class="btn ch sec" target="_blank" rel="noopener" href="'+esc(wa(m,msg(m)))+'">WhatsApp</a>':'')+'</li>'; }).join(''):'<li class="s">Nadie por ahora.</li>')+'</ul>'; }
   return '<p class="s">El botón abre WhatsApp con el mensaje escrito; tú lo revisas y lo mandas.</p>'+
   g('Tienen un premio sin usar','Recuérdales antes de que venza.',prem,function(m){ var p=m.porCanjear[0]; return 'Hola '+n1(m)+', tienes un premio esperándote en TRATAK CAT: '+p.titulo+'. Lo puedes usar hasta el '+fecha(p.vence)+'. ¿Te aparto fecha? '+liga(m); })+
   g('No vienen hace 30 días o más','Solo personas que aceptaron recibir mensajes.',fr,function(m){ return 'Hola '+n1(m)+', en TRATAK CAT llevas '+m.huellas.length+' de '+m.meta+' huellas. Siguiente premio: '+m.siguiente+'. ¿Te mando las próximas fechas? '+liga(m); })+
-  g('Sacaron tarjeta y aún no vienen','Más de 7 días desde su registro.',cero,function(m){ return 'Hola '+n1(m)+', tu tarjeta de TRATAK CAT ya tiene su primera huella. La siguiente la ganas en un micro-taller de 2 horas. ¿Quieres ver fechas? '+liga(m); }); }
+  g('Sacaron tarjeta y aún no vienen','Más de 7 días desde su registro.',cero,function(m){ return 'Hola '+n1(m)+', ya tienes tu tarjeta de TRATAK CAT. La primera huella la ganas en un micro-taller de 2 horas. ¿Quieres ver fechas? '+liga(m); }); }
 function vNumeros(){ var n=D.numeros, d=function(t,v){ return '<div><dt>'+t+'</dt><dd>'+v+'</dd></div>'; };
   return '<dl class="nums">'+d('personas con tarjeta',n.miembros)+d('han venido al menos una vez',n.asistieron)+d('de ellas regresó otro día',n.asistieron?Math.round(n.regresaron/n.asistieron*100)+'%':'0%')+(n.dias==null?'':d('días entre visitas, en promedio',n.dias))+d('huellas puestas en 30 días',n.huellas30)+d('premios ganados',n.ganados)+d('premios entregados',n.canjeados)+d('llegaron por invitación',n.invitados)+'</dl><p style="margin-top:26px"><button class="btn sec" data-a="csv">Descargar lista (CSV)</button></p>'; }
 function vAjustes(){ var c=D.cfg, w=c.wallets;
   return '<h2 style="margin-top:0">Inscripciones</h2><p>'+(c.abierto?'Abiertas: cualquiera con el enlace puede sacar su tarjeta.':'Cerradas: la página dice "Abrimos muy pronto".')+'</p><button class="btn'+(c.abierto?' sec':'')+'" data-a="abrir">'+(c.abierto?'Cerrar inscripciones':'Abrir inscripciones')+'</button>'+
-  '<h2>QR para el taller</h2><p class="s">Muéstralo al terminar la clase para que saquen su tarjeta.</p><div style="max-width:190px">'+S.qr(location.origin+'/siete-vidas')+'</div><p class="s" style="margin-top:8px">'+esc(location.host)+'/siete-vidas</p>'+
+  '<h2>QR para el taller</h2><p class="s">Muéstralo al terminar la clase para que saquen su tarjeta.</p><div style="max-width:190px">'+S.qr(location.origin+'/nueve-vidas')+'</div><p class="s" style="margin-top:8px">'+esc(location.host)+'/nueve-vidas</p>'+
   '<h2>Premios</h2><form id="f-prem">'+c.premios.map(function(p){ return '<label class="c" for="p'+p.n+'">'+p.n+' huellas</label><input id="p'+p.n+'" maxlength="60" value="'+esc(p.titulo)+'"><textarea id="d'+p.n+'" rows="3" maxlength="240" aria-label="Detalle del premio de '+p.n+' huellas" style="margin-top:6px">'+esc(p.detalle)+'</textarea>'; }).join('')+'<p class="s" style="margin-top:8px">Los premios ya ganados conservan lo que decían.</p><button class="btn">Guardar premios</button></form>'+
   '<h2>Aviso a las wallets</h2><p class="s">Google Wallet: '+(w.google?'activo':'sin activar')+'. Apple Wallet: '+(w.apple?(w.appleAvisa?'activo':'activo, sin avisos automáticos'):'sin activar')+'.</p>'+(w.google||w.apple?'<form id="f-aviso"><label class="c" for="v-t">Título</label><input id="v-t" maxlength="50"><label class="c" for="v-m">Mensaje</label><textarea id="v-m" rows="3" maxlength="240"></textarea><button class="btn" style="margin-top:12px">Enviar a todas las wallets</button></form>':''); }
 
@@ -109,7 +109,7 @@ document.addEventListener('click',function(ev){ var b=ev.target.closest('button'
 });
 function csv(){ var c=function(v){ v=String(v==null?'':v); if(/^[=+\-@]/.test(v)) v="'"+v; return '"'+v.replace(/"/g,'""')+'"'; };
   var f=[['Codigo','Nombre','WhatsApp','Acepta mensajes','Interes','Alta','Ultima visita','Visitas','Vuelta','Huellas','Premios por entregar']].concat(D.miembros.map(function(m){ return [m.id,m.nombre,m.tel,m.avisos?'si':'no',nomTema(m.topico),m.alta.slice(0,10),(m.ultima||'').slice(0,10),m.visitas,m.vuelta,m.huellas.length,m.porCanjear.map(function(p){ return p.titulo; }).join(' / ')]; }));
-  var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['\ufeff'+f.map(function(r){ return r.map(c).join(','); }).join('\r\n')],{type:'text/csv'})); a.download='siete-vidas.csv'; a.click(); }
+  var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['\ufeff'+f.map(function(r){ return r.map(c).join(','); }).join('\r\n')],{type:'text/csv'})); a.download='nueve-vidas.csv'; a.click(); }
 document.addEventListener('input',function(e){ if(e.target.id==='b') filtra(); });
 document.addEventListener('submit',function(e){ e.preventDefault(); var i=e.target.id;
   if(i==='f-login'){ $('l-e').hidden=true; api('login',{nombre:$('l-n').value,clave:$('l-c').value}).then(function(d){ tok=d.token; try{ localStorage.setItem(TK,tok); }catch(x){} $('l-c').value=''; return carga(); }).catch(function(x){ $('l-e').textContent=x.message; $('l-e').hidden=false; }); }

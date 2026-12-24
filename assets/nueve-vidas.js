@@ -1,4 +1,4 @@
-/* Siete Vidas: huellas, tarjeta y QR. Lo usan siete-vidas.html y caja.html */
+/* Nueve Vidas: huellas, tarjeta y QR. Lo usan nueve-vidas.html y caja.html */
 (function (g) {
   'use strict';
   // colores de cada tópico, aclarados para verse sobre la tarjeta oscura
@@ -31,5 +31,5 @@
       '<div class="sv-fila"><div><span>' + (listo ? 'Premio listo' : 'Siguiente premio') + '</span><p>' + esc(listo ? t.porCanjear.map(function (p) { return p.titulo; }).join(' · ') : t.siguiente) + '</p><span>' + (t.vuelta > 1 ? 'Vuelta ' + t.vuelta : 'A nombre de') + '</span><p>' + esc(t.nombre) + '</p></div>' +
       '<div class="sv-id">' + qr('https://tratakcat.com/caja#' + t.id) + '<small>' + esc(t.id) + '</small></div></div></article></div>';
   }
-  g.SieteVidas = { COL: COL, esc: esc, huella: huella, rastro: rastro, qr: qr, tarjeta: tarjeta };
+  g.NueveVidas = { COL: COL, esc: esc, huella: huella, rastro: rastro, qr: qr, tarjeta: tarjeta };
 })(window);

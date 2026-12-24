@@ -1,25 +1,25 @@
 {
-  "programa": "Siete Vidas",
-  "meta": 7,
-  "bienvenida": 1,
+  "programa": "Nueve Vidas",
+  "meta": 9,
   "vigencia_premio_dias": 90,
   "max_invitados_por_vuelta": 2,
   "actividades": [
-    { "id": "clase", "nombre": "Clase", "huellas": 1 },
-    { "id": "micro", "nombre": "Micro-taller", "huellas": 1 },
-    { "id": "tarde", "nombre": "Tarde en El Capricho", "huellas": 1 },
-    { "id": "evento", "nombre": "Evento con costo", "huellas": 1 },
-    { "id": "retiro", "nombre": "Retiro de fin de semana", "huellas": 2 }
+    {"id": "clase", "nombre": "Clase", "huellas": 1},
+    {"id": "mentoria", "nombre": "Mentoría", "huellas": 1},
+    {"id": "micro", "nombre": "Micro-taller", "huellas": 1},
+    {"id": "tarde", "nombre": "Tarde en El Capricho", "huellas": 1},
+    {"id": "evento", "nombre": "Evento con costo", "huellas": 1},
+    {"id": "retiro", "nombre": "Retiro de fin de semana", "huellas": 2}
   ],
   "topicos": [
-    { "id": "ldm", "nombre": "Impresión 3D LDM", "color": "#b8603a" },
-    { "id": "vr", "nombre": "Realidad Virtual", "color": "#6d49b8" },
-    { "id": "bio", "nombre": "Cultura Biomaterial", "color": "#3f8f57" },
-    { "id": "nat", "nombre": "Naturaleza", "color": "#c98a12" }
+    {"id": "ldm", "nombre": "Impresión 3D LDM", "color": "#b8603a"},
+    {"id": "vr", "nombre": "Realidad Virtual", "color": "#6d49b8"},
+    {"id": "bio", "nombre": "Cultura Biomaterial", "color": "#3f8f57"},
+    {"id": "nat", "nombre": "Naturaleza", "color": "#c98a12"}
   ],
   "premios": [
-    { "n": 3, "titulo": "Stickers de Shishi", "detalle": "Una hoja de stickers del guardián del CAT. Te la damos en tu siguiente visita." },
-    { "n": 5, "titulo": "Trae a alguien a mitad de precio", "detalle": "Tu acompañante paga la mitad en un micro-taller de 2 horas al que vayan juntos." },
-    { "n": 7, "titulo": "Micro-taller gratis en el bosque", "detalle": "Dos horas en El Capricho con la técnica que elijas. Si prefieres, son $450 menos en un tópico del plan de estudios." }
+    {"n": 3, "titulo": "Stickers de Shishi", "detalle": "Una hoja de stickers del guardián del CAT. Te la damos en tu siguiente visita."},
+    {"n": 6, "titulo": "Trae a alguien a mitad de precio", "detalle": "Tu acompañante paga la mitad en un micro-taller de 2 horas al que vayan juntos."},
+    {"n": 9, "titulo": "Micro-taller gratis en el bosque", "detalle": "Dos horas en El Capricho con la técnica que elijas. Si prefieres, son $450 menos en un tópico del plan de estudios."}
   ]
 }

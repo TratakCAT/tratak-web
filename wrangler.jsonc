@@ -11,7 +11,7 @@
   "durable_objects": {
     "bindings": [
       { "name": "BOSQUE", "class_name": "BosquePlan" },
-      // Siete Vidas: tarjetas de lealtad (caja.html, siete-vidas.html).
+      // Nueve Vidas: tarjetas de lealtad (caja.html, nueve-vidas.html).
       { "name": "LEALTAD", "class_name": "LealtadDB" }
     ]
   },

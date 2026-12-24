@@ -1,4 +1,4 @@
-// Tarjetas "Siete Vidas" para Google Wallet y Apple Wallet.
+// Tarjetas "Nueve Vidas" para Google Wallet y Apple Wallet.
 // Todo se firma aquí con las llaves guardadas como secretos en Cloudflare
 // (nunca en el repositorio, que es público). Si faltan, la tarjeta web sigue funcionando.
 
@@ -34,7 +34,7 @@ async function google(env, metodo, ruta, cuerpo) {
   }
   return fetch('https://walletobjects.googleapis.com/walletobjects/v1/' + ruta, { method: metodo, headers: { authorization: 'Bearer ' + gToken.t, 'content-type': 'application/json' }, body: cuerpo ? JSON.stringify(cuerpo) : undefined });
 }
-const gClase = (env) => env.GOOGLE_WALLET_ISSUER + '.siete_vidas';
+const gClase = (env) => env.GOOGLE_WALLET_ISSUER + '.nueve_vidas';
 const gId = (env, m) => env.GOOGLE_WALLET_ISSUER + '.sv_' + m.id;
 const txt = (es) => ({ defaultValue: { language: 'es-MX', value: es } });
 const img = (ruta, desc) => ({ sourceUri: { uri: SITIO + ruta }, contentDescription: txt(desc) });
@@ -50,7 +50,7 @@ function objetoGoogle(env, m, v) {
     textModulesData: [
       { id: 'premio', header: v.porCanjear.length ? 'Premio listo' : 'Siguiente premio', body: v.porCanjear.length ? v.porCanjear.map((p) => p.titulo).join(' · ') : v.siguiente },
     ],
-    linksModuleData: { uris: [{ id: 'tarjeta', uri: SITIO + '/siete-vidas#k=' + m.k, description: 'Ver mi tarjeta completa' }, { id: 'exp', uri: SITIO + '/experiencias', description: 'Próximas experiencias' }] },
+    linksModuleData: { uris: [{ id: 'tarjeta', uri: SITIO + '/nueve-vidas#k=' + m.k, description: 'Ver mi tarjeta completa' }, { id: 'exp', uri: SITIO + '/experiencias', description: 'Próximas experiencias' }] },
   };
 }
 export async function googleGuardar(env, m, v) {
@@ -141,7 +141,7 @@ export async function applePase(env, m, v, aviso) {
       backFields: [
         ...(aviso ? [{ key: 'aviso', label: 'Aviso', value: aviso, changeMessage: '%@' }] : []),
         ...v.premios.map((p) => ({ key: 'p' + p.n, label: p.n + ' huellas', value: p.titulo + '. ' + p.detalle })),
-        { key: 'liga', label: 'Mi tarjeta y reglas', value: SITIO + '/siete-vidas#k=' + m.k },
+        { key: 'liga', label: 'Mi tarjeta y reglas', value: SITIO + '/nueve-vidas#k=' + m.k },
       ],
     },
   };
