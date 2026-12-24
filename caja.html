@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/icon_32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/icons/icon_180.png">
+<link rel="stylesheet" href="assets/nueve-vidas.css?v=1">
+<meta name="apple-mobile-web-app-title" content="Caja CAT">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#ece6f7">
+<title>Caja · Nueve Vidas · TRATAK CAT</title>
+<style>
+  :root{ --ink:#241f18; --mor:#6d49b8; --osc:#1f1a2b; --lin:rgba(36,31,24,.16); }
+  *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body{ margin:0; min-height:100vh; background:#ece6f7; color:var(--ink); font:16px/1.45 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; }
+  .w{ max-width:720px; margin:0 auto; padding:16px 16px 60px; }
+  h1,h2,h3{ font-family:Georgia,serif; font-weight:400; line-height:1.15; margin:0 0 8px; } h1{ font-size:27px; } h2{ font-size:23px; margin-top:28px; } h3{ font-size:21px; }
+  p{ margin:0 0 10px; } .s{ color:#5b5367; font-size:14.5px; }
+  .top{ display:flex; justify-content:space-between; align-items:center; gap:10px; } .top button{ background:none; border:0; font:inherit; font-size:14.5px; text-decoration:underline; padding:10px 0; cursor:pointer; color:var(--ink); }
+  nav{ display:flex; gap:4px; border-bottom:1px solid var(--lin); margin:8px 0 18px; overflow-x:auto; } nav button{ flex:none; background:none; border:0; border-bottom:3px solid transparent; font:inherit; font-size:14.5px; font-weight:600; padding:11px 5px; cursor:pointer; color:#5b5367; } nav button[aria-selected=true]{ border-color:var(--mor); color:var(--ink); }
+  .btn{ display:inline-block; border:0; border-radius:12px; padding:13px 18px; font:inherit; font-weight:700; background:var(--ink); color:#fff; cursor:pointer; text-decoration:none; text-align:center; } .btn.g{ width:100%; font-size:18px; padding:17px; } .btn.sec{ background:#fff; color:var(--ink); border:1.5px solid var(--ink); } .btn.ch{ padding:8px 12px; font-size:14.5px; } .btn.pel{ background:none; color:#a3221c; padding:10px 0; font-weight:600; } .btn[disabled]{ opacity:.55; }
+  input,textarea{ width:100%; font:inherit; font-size:16.5px; padding:12px 13px; border-radius:12px; border:1.5px solid rgba(36,31,24,.4); background:#fff; color:var(--ink); } label.c{ display:block; font-weight:700; font-size:15px; margin:14px 0 5px; }
+  .lista{ list-style:none; margin:10px 0 0; padding:0; } .lista>li{ border-top:1px solid var(--lin); padding:11px 0; display:flex; justify-content:space-between; align-items:center; gap:12px; } .lista button.fila{ all:unset; cursor:pointer; flex:1; min-width:0; } .lista b,.premio b{ display:block; } .lista .n{ font-family:Georgia,serif; font-size:21px; white-space:nowrap; }
+  #cam{ position:relative; border-radius:18px; overflow:hidden; background:var(--osc); margin-bottom:14px; } #cam video{ display:block; width:100%; max-height:56vh; object-fit:cover; }
+  .ficha{ background:var(--osc); color:#f6efe0; border-radius:22px; padding:20px 18px 14px; } .ficha .s{ color:#bea8f0; } .ficha .cab{ display:flex; justify-content:space-between; gap:10px; align-items:baseline; }
+  .ops{ display:flex; flex-wrap:wrap; gap:8px; margin:8px 0 4px; } .ops button:not(.btn){ border:1.5px solid rgba(36,31,24,.4); background:#fff; border-radius:12px; padding:11px 13px; font:inherit; font-weight:600; cursor:pointer; color:var(--ink); } .ops button[aria-pressed=true]:not(.btn){ background:var(--mor); border-color:var(--mor); color:#fff; }
+  .premio{ background:#d9f7d3; border-radius:14px; padding:13px 14px; margin-top:12px; display:flex; justify-content:space-between; align-items:center; gap:12px; }
+  .av{ border-radius:12px; padding:12px 14px; margin:12px 0; background:#fff; } .av.mal{ background:#fbe1dd; } .av.bien{ background:#d9f7d3; }
+  .nums{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:20px 14px; margin:6px 0 0; } .nums dt{ font-size:14.5px; color:#5b5367; } .nums dd{ margin:0; font-family:Georgia,serif; font-size:34px; line-height:1.1; } .nums div{ display:flex; flex-direction:column-reverse; justify-content:flex-end; }
+  :focus-visible,.lista button.fila:focus-visible{ outline:3px solid var(--mor); outline-offset:2px; } [hidden]{ display:none !important; }
+</style>
+</head>
+<body>
+<div class="w">
+  <section id="entrar" hidden style="max-width:400px;margin:40px auto">
+    <h1>Caja de Nueve Vidas</h1><p class="s">Para el equipo de TRATAK CAT.</p>
+    <form id="f-login"><label class="c" for="l-n">Tu nombre</label><input id="l-n" autocomplete="name"><label class="c" for="l-c">Contraseña</label><input id="l-c" type="password" autocomplete="current-password"><div class="av mal" id="l-e" role="alert" hidden></div><button class="btn g" style="margin-top:16px">Entrar</button></form>
+  </section>
+  <section id="panel" hidden>
+    <div class="top"><h1 style="margin:0">Nueve Vidas</h1><button id="salir">Salir</button></div>
+    <nav role="tablist" id="tabs"></nav>
+    <div id="aviso" role="status"></div>
+    <div id="v"></div>
+  </section>
+</div>
+<script src="assets/vendor/qrcode.js"></script>
+<script src="assets/nueve-vidas.js?v=1"></script>
+<script>
+(function(){
+var $=function(i){ return document.getElementById(i); }, S=window.NueveVidas, esc=S.esc, TK='tratak-caja', tok='', D=null, sel=null, tab='sellar', act='clase', tema='', cam=null;
+try{ tok=localStorage.getItem(TK)||''; }catch(e){}
+function api(r,c){ return fetch('/api/lealtad/'+r,{method:c?'POST':'GET',headers:Object.assign({authorization:'Bearer '+tok},c?{'content-type':'application/json'}:{}),body:c?JSON.stringify(c):undefined}).then(function(x){ return x.json().then(function(d){ if(!x.ok){ if(x.status===401&&r!=='login') fuera(); throw Object.assign(new Error(d.error||'No se pudo.'),d,{status:x.status}); } return d; }); }); }
+function fuera(){ tok=''; D=null; try{ localStorage.removeItem(TK); }catch(e){} paraCam(); $('v').innerHTML=''; $('panel').hidden=true; $('entrar').hidden=false; }
+function di(t,mal){ $('aviso').innerHTML=t?'<div class="av '+(mal?'mal':'bien')+'">'+esc(t)+'</div>':''; }
+function fecha(f){ return f?new Date(f).toLocaleDateString('es-MX',{day:'numeric',month:'short',year:'numeric'}):''; }
+function dias(f){ return Math.floor((Date.now()-Date.parse(f))/864e5); }
+function wa(m,t){ return 'https://wa.me/'+m.tel+'?text='+encodeURIComponent(t); }
+function liga(m){ return location.origin+'/nueve-vidas#k='+m.k; }
+function n1(m){ return m.nombre.split(' ')[0]; }
+function nomAct(id){ var a=D.cfg.actividades.filter(function(x){ return x.id===id; })[0]; return a?a.nombre:id==='invitado'?'Invitó a alguien':id; }
+function nomTema(id){ var a=D.cfg.topicos.filter(function(x){ return x.id===id; })[0]; return a?a.nombre:''; }
+function carga(){ return api('panel').then(function(d){ D=d; $('entrar').hidden=true; $('panel').hidden=false; var h=location.hash.slice(1).toUpperCase(); if(h){ history.replaceState(null,'',location.pathname); abre(h); } else pinta(); }); }
+function busca(id){ return D.miembros.filter(function(m){ return m.id===id; })[0]; }
+function abre(id){ paraCam(); sel=busca(id)?id:null; tema=''; tab='sellar'; di(sel?'':'No encontramos la tarjeta '+id+'.',true); pinta(); window.scrollTo(0,0); }
+
+var TABS=[['sellar','Poner huella'],['volver','Por regresar'],['numeros','Números'],['ajustes','Ajustes']];
+function pinta(){
+  $('tabs').innerHTML=TABS.map(function(t){ return '<button role="tab" data-tab="'+t[0]+'" aria-selected="'+(t[0]===tab)+'">'+t[1]+'</button>'; }).join('');
+  if(sel&&!busca(sel)) sel=null;
+  $('v').innerHTML=({sellar:sel?vFicha:vSellar,volver:vVolver,numeros:vNumeros,ajustes:vAjustes})[tab]();
+  if(tab==='sellar'&&!sel) filtra();
+}
+function vSellar(){ return (D.cfg.abierto?'':'<div class="av">Las inscripciones están cerradas al público. Ábrelas en Ajustes cuando quieras lanzar.</div>')+'<div id="cam" hidden><video playsinline muted></video></div><button class="btn g" data-a="cam">Escanear tarjeta</button><label class="c" for="b">O busca por nombre, WhatsApp o código</label><input id="b" type="search" autocomplete="off"><ul class="lista" id="res"></ul><h2>Alguien sin tarjeta</h2><form id="f-alta"><label class="c" for="a-n">Nombre</label><input id="a-n" maxlength="40"><label class="c" for="a-t">WhatsApp</label><input id="a-t" inputmode="tel"><p class="s" style="margin-top:8px">Pídele permiso antes de registrar sus datos y mándale su tarjeta.</p><button class="btn sec">Crear tarjeta</button></form>'; }
+function filtra(){ var q=($('b').value||'').toLowerCase().trim(), n=q.replace(/\D/g,''); var r=D.miembros.filter(function(m){ return !q||m.nombre.toLowerCase().indexOf(q)>=0||m.id.toLowerCase()===q||(n.length>3&&m.tel.indexOf(n)>=0); }).slice(0,12);
+  $('res').innerHTML=r.length?r.map(function(m){ return '<li><button class="fila" data-id="'+m.id+'"><b>'+esc(m.nombre)+'</b><span class="s">'+(m.ultima?'Última visita: '+fecha(m.ultima):'Aún no viene')+(m.porCanjear.length?' · premio listo':'')+'</span></button><span class="n">'+m.huellas.length+' de '+m.meta+'</span></li>'; }).join(''):'<li class="s">'+(q?'Nadie coincide con esa búsqueda.':'Aquí aparecerán las personas con tarjeta.')+'</li>'; }
+function vFicha(){ var m=busca(sel);
+  return '<button class="btn ch sec" data-a="otra" style="margin-bottom:12px">Volver a la lista</button><div class="ficha"><div class="cab"><h3>'+esc(m.nombre)+'</h3><span>'+m.huellas.length+' de '+m.meta+'</span></div><span class="s">'+m.id+' · '+(m.vuelta>1?'vuelta '+m.vuelta+' · ':'')+(m.visitas===1?'1 visita':m.visitas+' visitas')+(m.wallet.length?' · '+m.wallet.join(' y ')+' Wallet':'')+'</span>'+S.rastro(m)+'</div>'+
+  m.porCanjear.map(function(p){ return '<div class="premio"><div><b>'+esc(p.titulo)+'</b><span class="s">Vence el '+fecha(p.vence)+'</span></div><button class="btn ch" data-a="canje" data-p="'+p.id+'">Entregar</button></div>'; }).join('')+
+  '<h2>¿A qué vino hoy?</h2><div class="ops">'+D.cfg.actividades.map(function(a){ return '<button data-act="'+a.id+'" aria-pressed="'+(a.id===act)+'">'+esc(a.nombre)+(a.huellas>1?' (+'+a.huellas+')':'')+'</button>'; }).join('')+'</div><p class="s" style="margin:12px 0 0">Tema</p><div class="ops">'+D.cfg.topicos.map(function(t){ return '<button data-tema="'+t.id+'" aria-pressed="'+(t.id===tema)+'">'+esc(t.nombre)+'</button>'; }).join('')+'</div><button class="btn g" data-a="huella" style="margin-top:14px">Poner huella</button>'+
+  '<h2>Tarjeta</h2><div class="ops"><a class="btn ch sec" target="_blank" rel="noopener" href="'+esc(wa(m,'Hola '+n1(m)+', aquí está tu tarjeta Nueve Vidas de TRATAK CAT: '+liga(m)))+'">Mandarle su tarjeta</a><button class="btn ch sec" data-a="deshacer">Quitar última huella</button></div><ul class="lista">'+m.historia.map(function(h){ return '<li><span>'+esc(nomAct(h.tipo))+(h.topico?' · '+esc(nomTema(h.topico)):'')+'</span><span class="s">'+fecha(h.f)+(h.por?' · '+esc(h.por):'')+'</span></li>'; }).join('')+'</ul><button class="btn pel" data-a="borrar">Borrar a esta persona y sus datos</button>'; }
+function vVolver(){
+  var si=D.miembros.filter(function(m){ return m.avisos; }), prem=D.miembros.filter(function(m){ return m.porCanjear.length; }), fr=si.filter(function(m){ return m.ultima&&dias(m.ultima)>=30; }), cero=si.filter(function(m){ return !m.ultima&&dias(m.alta)>=7; });
+  function g(t,s,l,msg){ return '<h2>'+t+'</h2><p class="s">'+s+'</p><ul class="lista">'+(l.length?l.map(function(m){ return '<li><button class="fila" data-id="'+m.id+'"><b>'+esc(m.nombre)+'</b><span class="s">'+m.huellas.length+' de '+m.meta+(m.ultima?' · hace '+dias(m.ultima)+' días':'')+(m.avisos?'':' · no pidió recibir mensajes')+'</span></button>'+(m.avisos?'<a class="btn ch sec" target="_blank" rel="noopener" href="'+esc(wa(m,msg(m)))+'">WhatsApp</a>':'')+'</li>'; }).join(''):'<li class="s">Nadie por ahora.</li>')+'</ul>'; }
+  return '<p class="s">El botón abre WhatsApp con el mensaje escrito; tú lo revisas y lo mandas.</p>'+
+  g('Tienen un premio sin usar','Recuérdales antes de que venza.',prem,function(m){ var p=m.porCanjear[0]; return 'Hola '+n1(m)+', tienes un premio esperándote en TRATAK CAT: '+p.titulo+'. Lo puedes usar hasta el '+fecha(p.vence)+'. ¿Te aparto fecha? '+liga(m); })+
+  g('No vienen hace 30 días o más','Solo personas que aceptaron recibir mensajes.',fr,function(m){ return 'Hola '+n1(m)+', en TRATAK CAT llevas '+m.huellas.length+' de '+m.meta+' huellas. Siguiente premio: '+m.siguiente+'. ¿Te mando las próximas fechas? '+liga(m); })+
+  g('Sacaron tarjeta y aún no vienen','Más de 7 días desde su registro.',cero,function(m){ return 'Hola '+n1(m)+', ya tienes tu tarjeta de TRATAK CAT. La primera huella la ganas en un micro-taller de 2 horas. ¿Quieres ver fechas? '+liga(m); }); }
+function vNumeros(){ var n=D.numeros, d=function(t,v){ return '<div><dt>'+t+'</dt><dd>'+v+'</dd></div>'; };
+  return '<dl class="nums">'+d('personas con tarjeta',n.miembros)+d('han venido al menos una vez',n.asistieron)+d('de ellas regresó otro día',n.asistieron?Math.round(n.regresaron/n.asistieron*100)+'%':'0%')+(n.dias==null?'':d('días entre visitas, en promedio',n.dias))+d('huellas puestas en 30 días',n.huellas30)+d('premios ganados',n.ganados)+d('premios entregados',n.canjeados)+d('llegaron por invitación',n.invitados)+'</dl><p style="margin-top:26px"><button class="btn sec" data-a="csv">Descargar lista (CSV)</button></p>'; }
+function vAjustes(){ var c=D.cfg, w=c.wallets;
+  return '<h2 style="margin-top:0">Inscripciones</h2><p>'+(c.abierto?'Abiertas: cualquiera con el enlace puede sacar su tarjeta.':'Cerradas: la página dice "Abrimos muy pronto".')+'</p><button class="btn'+(c.abierto?' sec':'')+'" data-a="abrir">'+(c.abierto?'Cerrar inscripciones':'Abrir inscripciones')+'</button>'+
+  '<h2>QR para el taller</h2><p class="s">Muéstralo al terminar la clase para que saquen su tarjeta.</p><div style="max-width:190px">'+S.qr(location.origin+'/nueve-vidas')+'</div><p class="s" style="margin-top:8px">'+esc(location.host)+'/nueve-vidas</p>'+
+  '<h2>Premios</h2><form id="f-prem">'+c.premios.map(function(p){ return '<label class="c" for="p'+p.n+'">'+p.n+' huellas</label><input id="p'+p.n+'" maxlength="60" value="'+esc(p.titulo)+'"><textarea id="d'+p.n+'" rows="3" maxlength="240" aria-label="Detalle del premio de '+p.n+' huellas" style="margin-top:6px">'+esc(p.detalle)+'</textarea>'; }).join('')+'<p class="s" style="margin-top:8px">Los premios ya ganados conservan lo que decían.</p><button class="btn">Guardar premios</button></form>'+
+  '<h2>Aviso a las wallets</h2><p class="s">Google Wallet: '+(w.google?'activo':'sin activar')+'. Apple Wallet: '+(w.apple?(w.appleAvisa?'activo':'activo, sin avisos automáticos'):'sin activar')+'.</p>'+(w.google||w.apple?'<form id="f-aviso"><label class="c" for="v-t">Título</label><input id="v-t" maxlength="50"><label class="c" for="v-m">Mensaje</label><textarea id="v-m" rows="3" maxlength="240"></textarea><button class="btn" style="margin-top:12px">Enviar a todas las wallets</button></form>':''); }
+
+function op(c,ok){ di(''); return api('op',c).then(function(r){ return api('panel').then(function(d){ D=d; ok(r); pinta(); }); }).catch(function(e){ if(e.repetida||e.vencido){ if(confirm(e.message+(e.repetida?' ¿Poner otra de todos modos?':' ¿Entregarlo de todos modos?'))) return op(Object.assign({},c,{forzar:true}),ok); return; } di(e.message,true); window.scrollTo(0,0); }); }
+document.addEventListener('click',function(ev){ var b=ev.target.closest('button'); if(!b||!D) return; var x=b.dataset;
+  if(x.tab){ paraCam(); tab=x.tab; sel=null; di(''); pinta(); }
+  else if(x.id) abre(x.id);
+  else if(x.act){ act=x.act; pinta(); } else if(x.tema){ tema=tema===x.tema?'':x.tema; pinta(); }
+  else if(x.a==='otra'){ sel=null; di(''); pinta(); } else if(x.a==='cam'){ if(cam) paraCam(); else iniciaCam(); }
+  else if(x.a==='huella'){ b.disabled=true; op({op:'huella',id:sel,tipo:act,topico:tema},function(r){ di(r.gano?'¡Ganó un premio! '+r.gano.titulo:'Huella puesta. '+r.miembro.nombre+' lleva '+r.miembro.huellas.length+' de '+r.miembro.meta+'.'); window.scrollTo(0,0); }).then(function(){ b.disabled=false; }); }
+  else if(x.a==='canje'){ if(confirm('¿Entregar este premio ahora?')) op({op:'canje',id:sel,premio:x.p},function(){ di('Premio entregado.'); }); }
+  else if(x.a==='deshacer'){ if(confirm('¿Quitar la última huella?')) op({op:'deshacer',id:sel},function(){ di('Huella retirada.'); }); }
+  else if(x.a==='borrar'){ if(confirm('Se borran sus datos, huellas y premios. No se puede deshacer. ¿Continuar?')) op({op:'borrar',id:sel},function(){ sel=null; di('Datos borrados.'); }); }
+  else if(x.a==='abrir') op({op:'config',abierto:!D.cfg.abierto},function(){ di(D.cfg.abierto?'Inscripciones abiertas.':'Inscripciones cerradas.'); });
+  else if(x.a==='csv') csv();
+});
+function csv(){ var c=function(v){ v=String(v==null?'':v); if(/^[=+\-@]/.test(v)) v="'"+v; return '"'+v.replace(/"/g,'""')+'"'; };
+  var f=[['Codigo','Nombre','WhatsApp','Acepta mensajes','Interes','Alta','Ultima visita','Visitas','Vuelta','Huellas','Premios por entregar']].concat(D.miembros.map(function(m){ return [m.id,m.nombre,m.tel,m.avisos?'si':'no',nomTema(m.topico),m.alta.slice(0,10),(m.ultima||'').slice(0,10),m.visitas,m.vuelta,m.huellas.length,m.porCanjear.map(function(p){ return p.titulo; }).join(' / ')]; }));
+  var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['\ufeff'+f.map(function(r){ return r.map(c).join(','); }).join('\r\n')],{type:'text/csv'})); a.download='nueve-vidas.csv'; a.click(); }
+document.addEventListener('input',function(e){ if(e.target.id==='b') filtra(); });
+document.addEventListener('submit',function(e){ e.preventDefault(); var i=e.target.id;
+  if(i==='f-login'){ $('l-e').hidden=true; api('login',{nombre:$('l-n').value,clave:$('l-c').value}).then(function(d){ tok=d.token; try{ localStorage.setItem(TK,tok); }catch(x){} $('l-c').value=''; return carga(); }).catch(function(x){ $('l-e').textContent=x.message; $('l-e').hidden=false; }); }
+  if(i==='f-alta') op({op:'alta',nombre:$('a-n').value,tel:$('a-t').value},function(r){ sel=r.miembro.id; tema=''; di('Tarjeta creada. Mándasela por WhatsApp.'); });
+  if(i==='f-prem'){ var p={}; D.cfg.premios.forEach(function(x){ p[x.n]={titulo:$('p'+x.n).value,detalle:$('d'+x.n).value}; }); op({op:'config',premios:p},function(){ di('Premios guardados.'); window.scrollTo(0,0); }); }
+  if(i==='f-aviso'&&confirm('¿Enviar este aviso a todas las personas con la tarjeta en su wallet?')) op({op:'aviso',titulo:$('v-t').value,texto:$('v-m').value},function(r){ di('Aviso enviado. Google: '+r.enviados.google+'. Apple: '+r.enviados.apple+'.'); window.scrollTo(0,0); });
+});
+$('salir').onclick=fuera;
+function paraCam(){ if(cam){ cam.getTracks().forEach(function(t){ t.stop(); }); cam=null; } if($('cam')) $('cam').hidden=true; }
+function lector(){ return window.jsQR?Promise.resolve():new Promise(function(ok,mal){ var s=document.createElement('script'); s.src='assets/vendor/jsQR.js'; s.onload=ok; s.onerror=mal; document.head.appendChild(s); }); }
+function iniciaCam(){ di(''); lector().then(function(){ return navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}}); }).then(function(r){ cam=r; if(!$('cam')) return paraCam(); var v=$('cam').querySelector('video'), c=document.createElement('canvas'), x=c.getContext('2d',{willReadFrequently:true}); $('cam').hidden=false; v.srcObject=cam; v.play();
+  (function mira(){ if(!cam) return; if(v.videoWidth){ var e=Math.min(1,640/v.videoWidth); c.width=v.videoWidth*e; c.height=v.videoHeight*e; x.drawImage(v,0,0,c.width,c.height); var q=window.jsQR(x.getImageData(0,0,c.width,c.height).data,c.width,c.height,{inversionAttempts:'dontInvert'}), m=q&&q.data.match(/\/caja#([A-Z0-9]{8})$/); if(m){ paraCam(); if(navigator.vibrate) navigator.vibrate(60); return api('panel').then(function(d){ D=d; abre(m[1]); }).catch(function(e){ di(e.message,true); }); } } setTimeout(mira,140); })();
+}).catch(function(){ di('No pudimos abrir la cámara. Dale permiso en el navegador, o usa la cámara del teléfono: el código abre esta caja.',true); }); }
+if(tok) carga().catch(function(e){ if(e.status!==401){ $('entrar').hidden=false; $('l-e').textContent=e.message; $('l-e').hidden=false; } }); else $('entrar').hidden=false;
+window.addEventListener('hashchange',function(){ if(location.hash.length>1&&D) carga(); });
+})();
+</script>
+</body>
+</html>

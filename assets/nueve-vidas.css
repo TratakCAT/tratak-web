@@ -1,0 +1,23 @@
+/* Tarjeta "Nueve Vidas" */
+.sv-caja{ position:relative; max-width:430px; margin:0 auto; filter:drop-shadow(0 18px 34px rgba(31,26,43,.32)); }
+.sv-orejas{ display:block; width:100%; height:46px; margin-bottom:-12px; fill:#1f1a2b; }
+.sv-tarjeta{ position:relative; overflow:hidden; background:#1f1a2b; color:#f6efe0; border-radius:26px; padding:22px 20px 20px; font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; }
+.sv-tarjeta .sv-shishi{ position:absolute; right:-60px; top:26px; width:330px; max-width:none; filter:invert(1); opacity:.13; pointer-events:none; }
+.sv-fila{ position:relative; display:flex; justify-content:space-between; align-items:flex-end; gap:14px; }
+.sv-tarjeta span{ display:block; font-size:12.5px; color:#bea8f0; }
+.sv-tarjeta strong{ display:block; font-family:Georgia,'Times New Roman',serif; font-weight:400; font-size:31px; line-height:1.05; color:#f6efe0; }
+.sv-num{ font-size:15px; white-space:nowrap; } .sv-num b{ font-family:Georgia,serif; font-weight:400; font-size:40px; line-height:.8; }
+.sv-rastro{ position:relative; list-style:none; display:grid; grid-template-columns:repeat(9,1fr); gap:1px; margin:26px 0 30px; padding:0; }
+.sv-rastro li{ position:relative; margin:0; padding:0; color:rgba(246,239,224,.55); }
+.sv-rastro li svg{ display:block; width:100%; height:auto; transform:rotate(9deg); overflow:visible; }
+.sv-rastro li:nth-child(even){ transform:translateY(15px); } .sv-rastro li:nth-child(even) svg{ transform:rotate(-7deg); }
+/* grupos de tres: cada trío termina en premio */
+.sv-rastro li:nth-child(-n+3){ left:-4px; } .sv-rastro li:nth-child(n+7){ left:4px; }
+.sv-rastro li b{ position:absolute; right:-1px; top:-8px; min-width:17px; height:17px; border-radius:50%; background:#7de772; color:#1f1a2b; font-size:11px; line-height:17px; text-align:center; font-weight:700; }
+.sv-rastro li.nueva svg{ animation:svSello .55s cubic-bezier(.2,1.4,.4,1) both; }
+@keyframes svSello{ from{ transform:scale(2.1) rotate(24deg); opacity:0; } }
+.sv-tarjeta .sv-fila p{ margin:1px 0 10px; font-size:16px; line-height:1.3; color:#f6efe0; } .sv-tarjeta .sv-fila p:last-child{ margin-bottom:0; }
+.sv-id{ flex:none; width:118px; text-align:center; } .sv-qr{ display:block; width:100%; height:auto; border-radius:10px; }
+.sv-id small{ display:block; margin-top:5px; font-size:12.5px; letter-spacing:.08em; color:#f6efe0; }
+@media (max-width:350px){ .sv-id{ width:98px; } }
+@media (prefers-reduced-motion:reduce){ .sv-rastro li.nueva svg{ animation:none; } }

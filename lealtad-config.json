@@ -1,0 +1,25 @@
+{
+  "programa": "Nueve Vidas",
+  "meta": 9,
+  "vigencia_premio_dias": 90,
+  "max_invitados_por_vuelta": 2,
+  "actividades": [
+    {"id": "clase", "nombre": "Clase", "huellas": 1},
+    {"id": "mentoria", "nombre": "Mentoría", "huellas": 1},
+    {"id": "micro", "nombre": "Micro-taller", "huellas": 1},
+    {"id": "tarde", "nombre": "Tarde en El Capricho", "huellas": 1},
+    {"id": "evento", "nombre": "Evento con costo", "huellas": 1},
+    {"id": "retiro", "nombre": "Retiro de fin de semana", "huellas": 2}
+  ],
+  "topicos": [
+    {"id": "ldm", "nombre": "Impresión 3D LDM", "color": "#b8603a"},
+    {"id": "vr", "nombre": "Realidad Virtual", "color": "#6d49b8"},
+    {"id": "bio", "nombre": "Cultura Biomaterial", "color": "#3f8f57"},
+    {"id": "nat", "nombre": "Naturaleza", "color": "#c98a12"}
+  ],
+  "premios": [
+    {"n": 3, "titulo": "Corte láser en madera", "detalle": "Un diseño ya hecho del taller o uno personalizado con tu idea. Acordamos contigo la medida."},
+    {"n": 6, "titulo": "Trae a un acompañante gratis", "detalle": "Vas a un micro-taller de 2 horas y tu acompañante no paga su lugar."},
+    {"n": 9, "titulo": "Hotel de insectos o guardián de semillas", "detalle": "Elige tu pieza impresa en barro: un hotel para insectos o un guardián con semillas en peligro de extinción."}
+  ]
+}

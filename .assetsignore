@@ -8,3 +8,6 @@ bosque-api.js
 wrangler.jsonc
 netlify.toml
 tratak-web.zip
+lealtad-api.js
+lealtad-wallet.js
+.dev.vars
