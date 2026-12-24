@@ -79,7 +79,7 @@
     var tc = $('t-cartas'), ti = $('t-iching'); if (!tc || !ti) return;
     function ir(ic, hash) {
       tc.setAttribute('aria-selected', ic ? 'false' : 'true'); ti.setAttribute('aria-selected', ic ? 'true' : 'false');
-      $('p-cartas').hidden = ic; $('iching').hidden = !ic; var q = $('que'); if (q) q.hidden = ic;
+      $('p-cartas').hidden = ic; $('iching').hidden = !ic; var pil = $('piloto'); if (pil) pil.hidden = ic; var q = $('que'); if (q) q.hidden = ic;
       if (!ic) setTimeout(function () { window.dispatchEvent(new Event('resize')); }, 30);
       if (hash !== false) { try { history.replaceState(null, '', ic ? '#iching' : location.pathname + location.search + '#cartas'); } catch (e) {} }
     }
