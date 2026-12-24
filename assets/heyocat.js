@@ -85,7 +85,7 @@
     [tc, ti].forEach(function (b) { b.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { var o = b === tc ? ti : tc; o.focus(); o.click(); } }); });
     var WA = (window.DATA_WA || '523332480289');
     function wa(t) { return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(t); }
-    var hp = $('hk-pedir'); if (hp) hp.href = wa('Hola, quiero pedir una lectura de Heyokards (el oráculo de cartas). ¿Cómo la agendamos y qué modalidades hay?');
+    var hp = $('hk-pedir'); if (hp) hp.href = wa('Hola, quiero pedir una lectura de Heyokards (el oráculo de cartas, $333 MXN). ¿Cómo la agendamos y qué modalidades hay?');
     $('ic-wa').href = wa('Hola, quiero una lectura de I Ching con ramas de milenrama ($650 MXN). ¿Qué fechas hay y cómo agendamos (presencial o en línea)?');
     $('ic-regalo').href = wa('Hola, quiero regalar una lectura de I Ching con ramas de milenrama ($650 MXN). ¿Cómo lo hacemos?');
     var quiereCartas = location.hash === '#cartas' || /(^|[?&])c=/.test(location.search); ir(!quiereCartas, false);

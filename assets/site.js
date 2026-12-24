@@ -1451,3 +1451,23 @@
   [0, 600, 2000, 5000].forEach(function (ms) { setTimeout(arreglar, ms); });
   document.addEventListener('DOMContentLoaded', arreglar);
 })();
+
+
+/* FAB-MOVIL (auditoría 2026-12): agrupa los botones flotantes en uno solo en celular */
+(function () {
+  var mq = window.matchMedia && matchMedia('(max-width:780px)'); if (!mq) return;
+  var btn = null, t = null;
+  function cierra() { document.body.classList.remove('fab-abierto'); if (btn) { btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-label', 'Abrir accesos rápidos'); btn.textContent = '＋'; } }
+  function abre() { document.body.classList.add('fab-abierto'); btn.setAttribute('aria-expanded', 'true'); btn.setAttribute('aria-label', 'Cerrar accesos rápidos'); btn.textContent = '＋'; clearTimeout(t); t = setTimeout(cierra, 7000); }
+  function montar() {
+    if (btn || !document.body) return;
+    if (!document.querySelector('.whatsapp-flotante, .instagram-flotante, .modo-noche-toggle, .b-sonido')) return;
+    btn = document.createElement('button'); btn.type = 'button'; btn.className = 'fab-toggle'; btn.textContent = '＋'; btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-label', 'Abrir accesos rápidos'); btn.setAttribute('aria-haspopup', 'true');
+    btn.addEventListener('click', function (e) { e.stopPropagation(); document.body.classList.contains('fab-abierto') ? cierra() : abre(); });
+    document.body.appendChild(btn); document.body.classList.add('fab-ready');
+    document.addEventListener('click', function (e) { if (document.body.classList.contains('fab-abierto') && !e.target.closest('.fab-toggle, .whatsapp-flotante, .instagram-flotante, .modo-noche-toggle, .b-sonido')) cierra(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') cierra(); });
+    var y0 = 0, st; window.addEventListener('scroll', function () { document.body.classList.add('fab-scroll'); clearTimeout(st); st = setTimeout(function () { document.body.classList.remove('fab-scroll'); }, 900); if (document.body.classList.contains('fab-abierto') && Math.abs(scrollY - y0) > 80) cierra(); y0 = scrollY; }, { passive: true });
+  }
+  [300, 900, 2000, 4500].forEach(function (ms) { setTimeout(montar, ms); });
+})();
