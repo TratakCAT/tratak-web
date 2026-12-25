@@ -272,7 +272,9 @@
       "icono": "semilla",
       "titulo": "Materializaciones bajo pedido",
       "type": "productos",
-      "id": "tienda bajo pedido"
+      "id": "tienda bajo pedido",
+      "color_titulo": "#1a1226",
+      "color_fondo_noche": "#1f3d27"
     },
     {
       "color_acento": "#ef8d8d",
@@ -338,7 +340,8 @@
       "type": "pilares",
       "color_cuerpo": "",
       "id": "Nuestra filosofía",
-      "plegada": true
+      "plegada": true,
+      "color_fondo_noche": "#1d3b4f"
     },
     {
       "estilo_fuente": null,
@@ -366,7 +369,8 @@
           "number": "+50",
           "label": "Conferencias y talleres impartidos"
         }
-      ]
+      ],
+      "color_fondo_noche": "#14261a"
     },
     {
       "items": [
@@ -493,7 +497,7 @@
         }
       ],
       "estilo_fuente": "fraunces_space",
-      "color_acento": "#a6ffaf",
+      "color_acento": "#2b0f4d",
       "color_texto": "oscuro",
       "eyebrow": "¿Quieres volverlo a vivir?",
       "video_fondo": "/images/20180728_114058.jpeg",
@@ -501,7 +505,8 @@
       "icono": "personas",
       "titulo": "Eventos y Conferencias Replicables",
       "type": "eventos_pasados",
-      "id": "Replicables"
+      "id": "Replicables",
+      "color_titulo": "#1a1226"
     },
     {
       "items": [
@@ -582,7 +587,9 @@
       "titulo": "Historias, narrativas y sueños",
       "type": "blog",
       "id": "blog",
-      "plegada": true
+      "plegada": true,
+      "color_fondo_noche": "#1d3b4f",
+      "color_titulo": "#1a1226"
     },
     {
       "items": [

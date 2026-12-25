@@ -330,6 +330,10 @@
   .whatsapp-flotante{ position:fixed; right:20px; bottom:20px; width:56px; height:56px; border-radius:50%; background:#25D366; color:#fff; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 14px rgba(0,0,0,0.25); z-index:90; text-decoration:none; transition:transform .15s ease; }
   .instagram-flotante{ position:fixed; right:22px; bottom:86px; width:52px; height:52px; border-radius:50%; background:linear-gradient(45deg,#f9a03a,#e1306c 55%,#833ab4); color:#fff; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 14px rgba(0,0,0,.25); z-index:90; text-decoration:none; transition:transform .15s ease; }
   .instagram-flotante:hover{ transform:scale(1.06); }
+  /* legibilidad: contraste en lila y modo noche */
+  #landing-agenda-sec h2, #landing-incluye-sec h2, .topic h3, #landing-perfil span, #landing-agenda-sec .agenda-fila, #landing-incluye li, #landing-perfil, section.para-quien p, #landing-despues{ color:#1a1226; }
+  body.modo-noche{ --moss:#e8c9f2; }
+  body.modo-noche #landing-agenda-sec h2, body.modo-noche #landing-incluye-sec h2, body.modo-noche .topic h3, body.modo-noche #landing-perfil span, body.modo-noche #landing-agenda-sec .agenda-fila, body.modo-noche #landing-incluye li, body.modo-noche #landing-perfil, body.modo-noche section.para-quien p, body.modo-noche #landing-despues, body.modo-noche .topic p, body.modo-noche .topic .tag{ color:#ece6d6; }
   .modo-noche-toggle{ position:fixed; right:20px; bottom:146px; width:48px; height:48px; border-radius:50%; background:var(--ink); color:var(--paper); border:none; cursor:pointer; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 14px rgba(0,0,0,0.25); z-index:90; transition:transform .15s ease; }
   .whatsapp-flotante:hover, .modo-noche-toggle:hover{ transform:scale(1.06); }
   body.modo-noche{ --paper:#1c1a17; --paper-2:#26221d; --ink:#ece6d6; --line:rgba(236,230,214,0.16); --dust:#a89d86; }
@@ -387,6 +391,12 @@
   .perfil-list span{ border-radius:18px; padding:10px 16px; font-size:14.5px; line-height:1.45; background:color-mix(in srgb, var(--clay) 10%, transparent); border-color:color-mix(in srgb, var(--clay) 35%, transparent); }
   .perfil-list span::before{ content:'✦ '; color:var(--clay); }
   section.despues p{ padding:18px 22px; border-radius:20px; background:color-mix(in srgb, var(--moss) 10%, transparent); }
+section.explora h2{color:#1a1226 !important}body.modo-noche section.explora h2{color:#ece6d6 !important}
+.wrap > p{color:#1a1226}.wrap > p a{color:#2b0f4d;text-decoration:underline}body.modo-noche .wrap > p{color:#ece6d6}body.modo-noche .wrap > p a{color:#e8c9f2}
+#landing-mapa-sec > h2{color:#1a1226}body.modo-noche #landing-mapa-sec > h2{color:#ece6d6}
+#landing-mapa-sec *{color:#1a1226 !important}body.modo-noche #landing-mapa-sec *{color:#ece6d6 !important}
+.para-quien > h2{color:#1a1226 !important}body.modo-noche .para-quien > h2{color:#ece6d6 !important}
+#landing-whatsapp-footer{color:#1a1226 !important}body.modo-noche #landing-whatsapp-footer{color:#ece6d6 !important}
 </style>
 <link rel="stylesheet" href="assets/shishi.css?v=40">
 </head>
@@ -475,7 +485,7 @@
     <span>Dudas — <a href="https://wa.me/523332480289" id="landing-whatsapp-footer">WhatsApp</a></span>
   </footer>
 
-<script src="assets/site.js?v=63"></script>
+<script src="assets/site.js?v=64"></script>
 <script src="assets/shishi.js?v=40"></script>
 <script>
   function separarDescripcion(texto) {

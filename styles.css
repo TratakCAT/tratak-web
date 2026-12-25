@@ -178,7 +178,7 @@
   .bloque-media-overlay{ position:absolute; inset:0; background:linear-gradient(180deg, rgba(36,31,24,0.55), rgba(36,31,24,0.75)); z-index:1; }
   .bloque-contenido{ position:relative; z-index:2; }
   .bloque-claro .bloque-contenido{ color: #fbf6ee; }
-  .bloque-claro .bloque-contenido .eyebrow{ color:#cfc6ae; }
+  .bloque-claro .bloque-contenido .eyebrow{ color:#f6f1e8; }
   .bloque-claro .bloque-contenido h2{ color: #fbf6ee; max-width:26ch; }
   .bloque-claro .bloque-contenido p{ color:#ece6d6; }
   .bloque-claro .bloque-contenido .btn.primary{ background: #fbf6ee; color: var(--ink); }
@@ -736,3 +736,54 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
   #main-sections .gk-item{ padding:6px 8px; }
   #main-sections .plan-cta .btn{ width:100%; text-align:center; }
 }
+
+/* ===== Legibilidad v1 (auditoría 24-dic) ===== */
+.gk-item.gk-sel{ background:rgba(20,12,45,.34); border-color:rgba(255,255,255,.5); }
+.gk-item small{ opacity:.92; }
+.personaje-mini small{ color:#1a1226; opacity:.9; }
+.seccion-bloque .evento-pasado-card .desc-corta{ color:#1a1226; }
+body.modo-noche .seccion-bloque[style*="--fondo-noche"]{ background:var(--fondo-noche) !important; }
+body.modo-noche .seccion-bloque[style*="--fondo-noche"] .eyebrow,
+body.modo-noche .seccion-bloque[style*="--fondo-noche"] .ver-todo-link{ color:#c9d8b8 !important; }
+body.modo-noche .seccion-bloque[style*="--fondo-noche"] .producto .cat{ color:#c9d8b8; }
+body.modo-noche #Carrusel .eyebrow, body.modo-noche #Carrusel .sec-tit .eyebrow{ color:#f6f1e8 !important; }
+body.modo-noche #Nuestra\ filosofía .eyebrow{ color:#c9d8b8 !important; }
+/* texto mínimo y áreas táctiles */
+.gk-item small, .sec-det .sec-tit .eyebrow{ font-size:calc(14px + var(--fs-extra,0px)); }
+@media (pointer:coarse){
+  .btn, button.btn, a.btn, .chip, .pill, summary, select, .carrusel-btn, .fab-toggle{ min-height:44px; }
+  input:not([type=checkbox]):not([type=radio]):not([type=range]), textarea, select{ min-height:44px; }
+}
+.evento-pasado-btn.ghost, .evento-pasado-card .desc-toggle{ color:#1a1226 !important; }
+.producto .price{ color:#1a1226; }
+#tienda\ bajo\ pedido .ver-todo-link{ color:#1a1226 !important; text-decoration:underline; }
+body.modo-noche .personaje-mini small{ color:#e8c9f2; }
+body.modo-noche .seccion-bloque[style*="--fondo-noche"] h2, body.modo-noche #Replicables h2, body.modo-noche #blog h2, body.modo-noche #Nuestra\ filosofía h2{ color:#ece6d6 !important; }
+body.modo-noche .producto .price{ color:#ece6d6; }
+body.modo-noche .evento-pasado-btn.ghost, body.modo-noche .evento-pasado-card .desc-toggle{ color:#e8c9f2 !important; }
+body.modo-noche .seccion-bloque .evento-pasado-card .desc-corta{ color:#ece6d6; }
+.gk-item strong{ color:#1a1226 !important; }
+.gk-item small{ color:#2b1f3d !important; opacity:1; }
+body.modo-noche .gk-item strong{ color:#f6f1e8 !important; }
+body.modo-noche .gk-item small{ color:#e8e0d4 !important; }
+.sec-det .sec-tit h2{ color:#1a1226; }
+body.modo-noche .sec-det .sec-tit h2{ color:#ece6d6; }
+.seccion-bloque > .bloque-contenido > h2, .seccion-bloque .seccion-sub, .explora > h2{ color:#1a1226; }
+.gk-item .gk-fila, .gk-item .gk-filas *{ color:#140a24 !important; }
+.gk-item small{ color:#140a24 !important; }
+body.modo-noche .seccion-bloque > .bloque-contenido > h2, body.modo-noche .seccion-bloque .seccion-sub, body.modo-noche .explora > h2{ color:#ece6d6; }
+body.modo-noche .gk-item .gk-fila, body.modo-noche .gk-item .gk-filas *, body.modo-noche .gk-item small{ color:#e8e0d4 !important; }
+body.modo-noche .producto h3, body.modo-noche .evento-pasado-card h3, body.modo-noche .seccion-bloque .ver-todo-link{ color:#ece6d6 !important; }
+.personaje-mini strong, .gk-saber{ color:#1a1226 !important; }
+body.modo-noche .personaje-mini strong, body.modo-noche .gk-saber{ color:#ece6d6 !important; }
+body.modo-noche #tienda\ bajo\ pedido .ver-todo-link{ color:#ece6d6 !important; }
+.contacto-grid h2{ color:#1a1226; }
+body.modo-noche .contacto-grid h2{ color:#ece6d6; }
+.contacto-grid p, .contacto-grid p *{ color:#1a1226; }
+body.modo-noche .contacto-grid p, body.modo-noche .contacto-grid p *{ color:#ece6d6; }
+.contacto-grid .v a{ color:#1a1226; text-decoration:underline; }
+body.modo-noche .contacto-grid .v a{ color:#ece6d6; }
+.contacto-grid .v, .contacto-grid .v *{ color:#1a1226; }
+body.modo-noche .contacto-grid .v, body.modo-noche .contacto-grid .v *{ color:#ece6d6; }
+.foot-grid, .foot-grid *{ color:#1a1226; }
+body.modo-noche .foot-grid, body.modo-noche .foot-grid *{ color:#ece6d6; }
