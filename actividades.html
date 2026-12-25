@@ -41,7 +41,7 @@
   .app .clase .cand{ position:absolute; top:6px; right:8px; font-size:13px; }
   .app .clase{ opacity:1; cursor:pointer; border-style:solid; background:rgba(255,255,255,.85); }
   .app .clase.t{ border-width:2px; }
-  .app .clase .cand{ opacity:.55; }
+  .app .clase .cand{ opacity:.55; } .app .clase .cand svg{ width:15px; height:15px; }
   .app .clase{ padding:18px 6px 16px; } .app .clase b{ font-size:28px; }
   .app .btn.sec{ background:transparent; color:var(--tk-ink); border:1.5px solid var(--tk-ink); font-weight:600; margin-top:10px; }
   .modal{ position:fixed; inset:0; background:rgba(36,31,24,.55); display:flex; align-items:flex-end; justify-content:center; padding:16px; z-index:60; }
@@ -88,7 +88,7 @@
   </div>
 </div>
 
-<script src="assets/site.js?v=66"></script>
+<script src="assets/site.js?v=67"></script>
 <script src="assets/shishi.js?v=40"></script>
 <script>
 (function () {
@@ -132,7 +132,7 @@
 
   function tile(cont, id, num, cap, etiqueta, titulo, clase) {
     var b = document.createElement('button'); b.type = 'button'; b.className = 'clase ' + (clase || '');
-    b.innerHTML = '<span class="cand">🔑</span><b></b>'; b.querySelector('b').textContent = num; b.setAttribute('aria-label', etiqueta + ', actividad ' + num);
+    b.innerHTML = '<span class="cand">'+TratakRender.iconoSVG('llave')+'</span><b></b>'; b.querySelector('b').textContent = num; b.setAttribute('aria-label', etiqueta + ', actividad ' + num);
     b.onclick = function () { abrirModal(id, etiqueta, titulo); };
     cont.appendChild(b);
   }

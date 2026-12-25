@@ -51,7 +51,9 @@
   .escalera{ display:grid; gap:14px; margin-top:12px; }
   @media (min-width:760px){ .escalera{ grid-template-columns:repeat(3,1fr); } }
   .ex{ position:relative; border:2px solid var(--ac); border-radius:22px; padding:18px 16px; background:#fff; display:flex; flex-direction:column; }
-  .ex .ico{ font-size:34px; line-height:1; } .ex h3{ margin:6px 0 2px; } .ex .dur{ font-size:13px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; opacity:.65; }
+  .ex .ico{ width:40px; height:40px; color:var(--ac); } .ex .ico svg{ width:100%; height:100%; stroke-width:1.5; }
+  i[data-ico] svg{ width:24px; height:24px; stroke-width:1.5; }
+  .tc .foto svg{ width:56px; height:56px; color:#6d49b8; stroke-width:1.2; } .ex h3{ margin:6px 0 2px; } .ex .dur{ font-size:13px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; opacity:.65; }
   .ex .precio{ font-family:Georgia,serif; font-size:34px; margin:8px 0 0; } .ex .precio small{ font-family:system-ui,sans-serif; font-size:13px; opacity:.7; }
   .ex ul{ margin:10px 0; padding-left:18px; font-size:14.5px; line-height:1.5; } .ex li{ margin-bottom:3px; } .ex .btn{ margin-top:auto; text-align:center; background:var(--ac); }
   .ex .cinta{ position:absolute; top:-11px; right:14px; background:var(--ac); color:#fff; font-size:11.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; padding:4px 10px; border-radius:999px; }
@@ -59,6 +61,7 @@
   .mapa{ margin-top:12px; } .mapa iframe{ width:100%; height:min(520px,70vh); min-height:340px; border:0; border-radius:18px; display:block; }
   .mapa-card{ display:flex; gap:14px; align-items:center; flex-wrap:wrap; background:linear-gradient(135deg,#e7f8e2,#dcecff); border-radius:18px; padding:16px; } .mapa-card .pin{ font-size:38px; line-height:1; } .mapa-card div{ flex:1 1 200px; } .mapa-card b{ display:block; font-family:Georgia,serif; font-weight:400; font-size:19px; } .mapa-card span{ font-size:14px; opacity:.8; }
   .tecnicas{ display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; margin-top:12px; }
+  @media (max-width:600px){ .tecnicas{ grid-template-columns:1fr 1fr; gap:10px; } .tc .foto{ aspect-ratio:3/2; } .tc h4,.tc h3{ font-size:16px; } }
   .tc{ background:#f1ecfa; border-radius:20px; overflow:hidden; display:flex; flex-direction:column; } .tc .foto{ aspect-ratio:4/3; background:linear-gradient(135deg,#c9a6ee,#a9d2f0,#bdeeb2); display:grid; place-items:center; font-size:64px; overflow:hidden; } .tc .foto img.sla{ object-position:80% 100%; } .tc .foto img{ width:100%; height:100%; object-fit:cover; display:block; }
   .tc .cuerpo{ padding:14px; } .tc b{ display:block; font-family:Georgia,serif; font-weight:400; font-size:20px; } .tc .d{ font-size:14px; opacity:.78; line-height:1.4; display:block; margin-top:3px; }
   .tc h5{ margin:12px 0 4px; font-size:11.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--tk-verde); } .tc ul{ margin:0; padding-left:18px; font-size:14px; line-height:1.45; } .tc li{ margin-bottom:2px; }
@@ -134,9 +137,9 @@
     <ol class="linea">
       <li><i>🔔</i><b>Llegada y campana de cristal</b><span>Nos detenemos, respiramos y empezamos juntos al sonido de la campana.</span></li>
       <li><i>🥾</i><b>Recorrido consciente</b><span>Caminamos el lugar y recogemos materia: tierra, fibras, residuos orgánicos.</span></li>
-      <li><i>🏺</i><b>Taller guiado</b><span>Trabajas con la técnica que elegiste, paso a paso, con apoyo cercano.</span></li>
+      <li><i data-ico="ceramica"></i><b>Taller guiado</b><span>Trabajas con la técnica que elegiste, paso a paso, con apoyo cercano.</span></li>
       <li><i>🍃</i><b>Pausa compartida</b><span>Descanso y conversación; traemos algo para compartir.</span></li>
-      <li><i>🔭</i><b>Segunda exploración</b><span>Una técnica breve distinta o exploración libre, según tu curiosidad.</span></li>
+      <li><i data-ico="telescopio"></i><b>Segunda exploración</b><span>Una técnica breve distinta o exploración libre, según tu curiosidad.</span></li>
       <li><i>🎁</i><b>Tu pieza y cierre</b><span>Te llevas lo que hiciste y cerramos con la campana.</span></li>
     </ol>
   </section>
@@ -186,26 +189,26 @@
     <p class="maullido">Te leemos a un maullido. 🐾</p>
   </section>
 </div>
-<script src="assets/site.js?v=66"></script>
+<script src="assets/site.js?v=67"></script>
 <script src="assets/shishi.js?v=40"></script>
 <script>
 (function(){
 // ---- Catálogo (edita aquí precios y textos) ----
 var WA='523332480289';
 var EXP=[
- { id:'micro', emoji:'🌿', nombre:'Micro-taller', dur:'2 horas', precio:450, color:'#2f7a47', cinta:'', lista:['Campana de cristal y práctica breve de atención','Taller guiado con la técnica que elijas','Te llevas tu primera pieza','Grupos de 4 a 12 personas'] },
- { id:'tarde', emoji:'🏺', nombre:'Tarde en El Capricho', dur:'5 horas', precio:950, color:'#6d49b8', cinta:'La más elegida', lista:['Recorrido consciente por el lugar','Taller con tu técnica + una segunda exploración','Pausa compartida en el bosque','Te llevas tu pieza y materiales para seguir en casa','Grupos de 4 a 12 personas'] },
- { id:'finde', emoji:'🔥', nombre:'Retiro natural ontológico', dur:'Fin de semana · 2 días', precio:3800, color:'#a8552f', cinta:'Inmersión', lista:['Dos días de inmersión: contemplación, naturaleza y tecnología','Combinas técnicas: LDM, biomateriales, hongos, VR','Piezas, materiales y acompañamiento incluidos','Hospedaje y alimentos: los confirmamos al reservar','Grupos de 4 a 10 personas'] }
+ { id:'micro', emoji:'hoja', nombre:'Micro-taller', dur:'2 horas', precio:450, color:'#2f7a47', cinta:'', lista:['Campana de cristal y práctica breve de atención','Taller guiado con la técnica que elijas','Te llevas tu primera pieza','Grupos de 4 a 12 personas'] },
+ { id:'tarde', emoji:'ceramica', nombre:'Tarde en El Capricho', dur:'5 horas', precio:950, color:'#6d49b8', cinta:'La más elegida', lista:['Recorrido consciente por el lugar','Taller con tu técnica + una segunda exploración','Pausa compartida en el bosque','Te llevas tu pieza y materiales para seguir en casa','Grupos de 4 a 12 personas'] },
+ { id:'finde', emoji:'llama', nombre:'Retiro natural ontológico', dur:'Fin de semana · 2 días', precio:3800, color:'#a8552f', cinta:'Inmersión', lista:['Dos días de inmersión: contemplación, naturaleza y tecnología','Combinas técnicas: LDM, biomateriales, hongos, VR','Piezas, materiales y acompañamiento incluidos','Hospedaje y alimentos: los confirmamos al reservar','Grupos de 4 a 10 personas'] }
 ];
 var TEC=[
- ['🏺','Cerámica LDM','Imprime con arcilla y pastas, de la mezcla a la pieza.','t-ceramica',['Maceta de autorriego que guarda agua de lluvia','Nido-refugio para polinizadores y colibríes','Azulejos con patrones de raíces y hongos']],
- ['🖨️','Impresión 3D FDM','Del modelo digital al objeto, capa por capa.','t-fdm',['Bebederos y comederos para aves','Semilleros modulares y piezas de riego por goteo','Soportes para cargar tu celular con un panel solar']],
- ['💧','Resina SLA','Detalle fino para piezas pequeñas y moldes.','t-sla',['Sellos para estampar semillas y papel','Dijes y joyería con forma de hoja','Moldes para fundir biomateriales con textura de corteza']],
- ['⚡','Corte y grabado láser','Madera, cartón y texturas con precisión.','',['Tarjetas de papel sembrable con tu diseño','Mapa grabado del bosque en madera reciclada','Mini terrarios y mini invernaderos ensamblables']],
- ['🥽','Realidad virtual','Dibuja y esculpe en el espacio, luego llévalo a objeto.','t-vr',['Diseña tu jardín comestible en 3D y camínalo','Esculpe una pieza en el aire y llévala a impresión','Imagina una ciudad-bosque con energía solar']],
- ['🌾','Biomateriales','Formula materiales con residuos orgánicos.','t-bio',['Bioplástico de cáscaras, agar o gelatina','Macetas biodegradables de bagazo de agave o café','Tintas y pigmentos naturales de plantas']],
- ['🍄','Hongos y micelio','Cultiva y moldea materia viva.','t-hongos',['Ladrillos y empaques de micelio compostables','Cultivo de setas para tu cocina','Lámpara que crece: micelio sobre una estructura']],
- ['🧘','Contemplación','Trāṭaka y atención: el corazón de cada experiencia.','t-contem',['Caminata en silencio y mapa sonoro del bosque','Trāṭaka con una vela o una hoja','Cuaderno de atención para llevar a casa']]
+ ['ceramica','Cerámica LDM','Imprime con arcilla y pastas, de la mezcla a la pieza.','t-ceramica',['Maceta de autorriego que guarda agua de lluvia','Nido-refugio para polinizadores y colibríes','Azulejos con patrones de raíces y hongos']],
+ ['cubo','Impresión 3D FDM','Del modelo digital al objeto, capa por capa.','t-fdm',['Bebederos y comederos para aves','Semilleros modulares y piezas de riego por goteo','Soportes para cargar tu celular con un panel solar']],
+ ['laboratorio','Resina SLA','Detalle fino para piezas pequeñas y moldes.','t-sla',['Sellos para estampar semillas y papel','Dijes y joyería con forma de hoja','Moldes para fundir biomateriales con textura de corteza']],
+ ['rayo','Corte y grabado láser','Madera, cartón y texturas con precisión.','',['Tarjetas de papel sembrable con tu diseño','Mapa grabado del bosque en madera reciclada','Mini terrarios y mini invernaderos ensamblables']],
+ ['ojo','Realidad virtual','Dibuja y esculpe en el espacio, luego llévalo a objeto.','t-vr',['Diseña tu jardín comestible en 3D y camínalo','Esculpe una pieza en el aire y llévala a impresión','Imagina una ciudad-bosque con energía solar']],
+ ['semilla','Biomateriales','Formula materiales con residuos orgánicos.','t-bio',['Bioplástico de cáscaras, agar o gelatina','Macetas biodegradables de bagazo de agave o café','Tintas y pigmentos naturales de plantas']],
+ ['hoja','Hongos y micelio','Cultiva y moldea materia viva.','t-hongos',['Ladrillos y empaques de micelio compostables','Cultivo de setas para tu cocina','Lámpara que crece: micelio sobre una estructura']],
+ ['contemplacion','Contemplación','Trāṭaka y atención: el corazón de cada experiencia.','t-contem',['Caminata en silencio y mapa sonoro del bosque','Trāṭaka con una vela o una hoja','Cuaderno de atención para llevar a casa']]
 ];
 var GAL=[
  {t:'v',s:'images/exp/entrada',c:'La entrada a Los Guayabos'},
@@ -227,8 +230,8 @@ function $(id){ return document.getElementById(id); }
 function money(x){ return '$'+Math.round(x).toLocaleString('es-MX'); }
 function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 
-$('escalera').innerHTML=EXP.map(function(e){ return '<article class="ex" style="--ac:'+e.color+'">'+(e.cinta?'<span class="cinta">'+e.cinta+'</span>':'')+'<div class="ico">'+e.emoji+'</div><h3>'+esc(e.nombre)+'</h3><div class="dur">'+esc(e.dur)+'</div><div class="precio">'+(e.id==='micro'?'<small>desde </small>':'')+money(e.precio)+' <small>por persona</small></div><ul>'+e.lista.map(function(l){ return '<li>'+esc(l)+'</li>'; }).join('')+'</ul><a class="btn" href="#reservar" data-exp="'+e.id+'">Reservar →</a></article>'; }).join('');
-$('tecnicas-g').innerHTML=TEC.map(function(t){ return '<div class="tc"><div class="foto">'+(t[3]?'<img'+(t[3]==='t-sla'?' class="sla"':'')+' src="images/exp/'+t[3]+'.jpg" alt="'+esc(t[1])+'" loading="lazy">':t[0])+'</div><div class="cuerpo"><b>'+t[0]+' '+esc(t[1])+'</b><span class="d">'+esc(t[2])+'</span><h5>Podrías crear</h5><ul>'+t[4].map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul></div></div>'; }).join('');
+$('escalera').innerHTML=EXP.map(function(e){ return '<article class="ex" style="--ac:'+e.color+'">'+(e.cinta?'<span class="cinta">'+e.cinta+'</span>':'')+'<div class="ico">'+TratakRender.iconoSVG(e.emoji)+'</div><h3>'+esc(e.nombre)+'</h3><div class="dur">'+esc(e.dur)+'</div><div class="precio">'+(e.id==='micro'?'<small>desde </small>':'')+money(e.precio)+' <small>por persona</small></div><ul>'+e.lista.map(function(l){ return '<li>'+esc(l)+'</li>'; }).join('')+'</ul><a class="btn" href="#reservar" data-exp="'+e.id+'">Reservar →</a></article>'; }).join('');
+$('tecnicas-g').innerHTML=TEC.map(function(t){ return '<div class="tc"><div class="foto">'+(t[3]?'<img'+(t[3]==='t-sla'?' class="sla"':'')+' src="images/exp/'+t[3]+'.jpg" alt="'+esc(t[1])+'" loading="lazy">':TratakRender.iconoSVG(t[0]))+'</div><div class="cuerpo"><b>'+esc(t[1])+'</b><span class="d">'+esc(t[2])+'</span><h5>Podrías crear</h5><ul>'+t[4].map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul></div></div>'; }).join('');
 $('galeria').innerHTML=GAL.map(function(g){ return '<figure class="gt">'+(g.t==='v'?'<video muted loop playsinline preload="none" poster="'+g.s+'.jpg" data-auto><source src="'+g.s+'.mp4" type="video/mp4"></video>':'<img src="'+g.s+'" alt="'+esc(g.c)+'" loading="lazy">')+'<figcaption>'+esc(g.c)+'</figcaption></figure>'; }).join('');
 
 // mapa: pega aquí el src del iframe de Google Maps (Compartir > Insertar un mapa) para ver el mapa incrustado
@@ -275,6 +278,7 @@ fetch('content.json?_='+Date.now()).then(function(r){ return r.json(); }).then(f
   document.body.classList.add('con-nav'); R.bindGlobalInteractions(c.theme); if(window.Shishi) Shishi.montar(c);
 }).catch(function(){});
 })();
+document.querySelectorAll('[data-ico]').forEach(function(el){ el.innerHTML=TratakRender.iconoSVG(el.getAttribute('data-ico')); });
 </script>
 </body>
 </html>

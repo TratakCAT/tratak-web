@@ -82,7 +82,7 @@
     <span class="tag">Recursos · Taller 3D</span>
     <h1>Traka</h1>
     <p style="font-size:19px;font-family:Georgia,serif;margin-bottom:10px">Diseña una forma, <em style="color:var(--tk-mor)">gírala y expórtala</em></p>
-    <p>Dibuja la base y la boca de tu pieza y mira cómo se transforma. Suma texturas coralinas, cuentas o tu propio dibujo, ondula las capas para impresión no plana y exporta STL, OBJ o trayectoria. Cambia altura, perfil, pared y textura, y descarga tu modelo en STL u OBJ para llevarlo a tu laminador.</p>
+    <p>Dibuja la base y la boca de tu pieza y mira cómo se transforma. Suma texturas coralinas, cuentas o tu propio dibujo, ondula las capas para impresión no plana y exporta STL, OBJ o trayectoria. Descarga tu modelo para llevarlo a tu laminador.</p>
     <p class="suave">Las medidas están en milímetros. Arrastra para girar, rueda o pellizca para acercar.</p>
   </div>
   <div class="grid">
@@ -290,7 +290,7 @@
     </div>
   </div>
 </div>
-<script src="assets/site.js?v=66"></script>
+<script src="assets/site.js?v=67"></script>
 <script src="assets/shishi.js?v=40"></script>
 <script src="assets/forma3d.js?v=18"></script>
 <script>
@@ -302,6 +302,9 @@
     document.body.classList.add('con-nav'); R.bindGlobalInteractions(content.theme); if (window.Shishi) Shishi.montar(content);
   }).catch(function () {});
 })();
+
+/* accesibilidad: nombre accesible para controles sin etiqueta asociada */
+(function(){ function nombra(){ document.querySelectorAll('.ctl input:not([aria-label]), .ctl select:not([aria-label])').forEach(function(el){ if(el.labels && el.labels.length) return; var l=el.closest('.ctl').querySelector('label, .lbl, span, b'); if(l && l.textContent.trim()) el.setAttribute('aria-label', l.textContent.trim().replace(/\s+/g,' ').slice(0,60)); }); } nombra(); setTimeout(nombra,1500); document.addEventListener('click', function(){ setTimeout(nombra,50); }); })();
 </script>
 </body>
 </html>
