@@ -787,3 +787,6 @@ body.modo-noche .contacto-grid .v a{ color:#ece6d6; }
 body.modo-noche .contacto-grid .v, body.modo-noche .contacto-grid .v *{ color:#ece6d6; }
 .foot-grid, .foot-grid *{ color:#1a1226; }
 body.modo-noche .foot-grid, body.modo-noche .foot-grid *{ color:#ece6d6; }
+
+/* Una sola capa flotante a la vez en celular */
+@media (max-width:700px){ body.fab-hint-on .sh-bubble, body.fab-hint-on .instagram-flotante{ opacity:0 !important; pointer-events:none; } }

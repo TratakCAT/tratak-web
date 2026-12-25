@@ -10,11 +10,18 @@
       "abierta": true,
       "enlaces": [
         {
+          "titulo": "Experiencias en el bosque",
+          "descripcion": "Una tarde, un día o un fin de semana con las manos en la materia. Desde $450.",
+          "url": "https://tratakcat.com/experiencias.html",
+          "destacado": true,
+          "etiqueta": "Nuevo",
+          "icono": "🌲"
+        },
+        {
           "titulo": "Página web + info",
           "descripcion": "Escuela-laboratorio en Guadalajara: impresión 3D sustentable y biomateriales con talleres, cursos y piezas bajo pedido.",
           "url": "https://tratakcat.com",
-          "icono": "🌐",
-          "destacado": true
+          "icono": "🌐"
         },
         {
           "titulo": "Tienda de productos",
