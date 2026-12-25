@@ -116,7 +116,8 @@
   /* pago */
   .pagos{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:8px; margin:8px 0; }
   .pg{ border:2px solid rgba(36,31,24,.14); border-radius:16px; background:#fff; padding:10px; cursor:pointer; text-align:left; font:inherit; color:var(--tk-ink); } .pg.on{ border-color:var(--tk-mor); background:#f3edff; }
-  .pg b{ display:block; font-size:15px; } .pg span{ font-size:12.5px; opacity:.7; display:block; margin-top:2px; }
+  .pgi{ display:inline-block; vertical-align:-4px; margin-right:8px; opacity:1; } .pgi svg{ width:22px; height:22px; stroke-width:1.6; }
+  .pg b{ display:block; font-size:15px; } .pg > span{ font-size:12.5px; opacity:.7; display:block; margin-top:2px; }
   .msi-g{ display:flex; flex-wrap:wrap; gap:8px; margin:8px 0; } .msi-g button{ border:2px solid rgba(36,31,24,.14); background:#fff; border-radius:14px; padding:8px 12px; font:inherit; font-size:14px; cursor:pointer; color:var(--tk-ink); text-align:left; } .msi-g button.on{ border-color:var(--tk-mor); background:#f3edff; } .msi-g small{ display:block; font-size:12px; opacity:.7; }
   .fine{ font-size:12.5px !important; opacity:.7; line-height:1.45; }
 
@@ -265,7 +266,7 @@
 </div>
 <div class="velo" id="velo" hidden><div class="hoja" id="hoja" role="dialog" aria-modal="true"></div></div>
 <div class="toast" id="toast"></div>
-<script src="assets/site.js?v=66"></script>
+<script src="assets/site.js?v=67"></script>
 <script src="assets/shishi.js?v=40"></script>
 <script>
 (function(){
@@ -507,7 +508,7 @@ function pp(x){ return S.n>1?money(x/S.n)+' por persona (grupo '+money(x)+')':mo
 function renderPago(C){
   var base=C.freeze?C.saldoBase:C.totalPlan, rec=C.freeze?C.recS:C.rec, p=S.pago||{m:'transf'};
   $('pago-h').textContent=C.freeze?'Facilidades de pago · tu saldo':'Facilidades de pago';
-  var ops=[['transf','🏦','Transferencia','Sin recargo'],['tarjeta','💳','Tarjeta · 1 pago','Link de pago · se suma la comisión de la plataforma'],['msi','🗓️','Meses sin intereses','Tarjeta de crédito participante'],['paypal','🅿️','PayPal','Se suma su comisión']];
+  var ops=[['transf','banco','Transferencia','Sin recargo'],['tarjeta','tarjeta','Tarjeta · 1 pago','Link de pago · se suma la comisión de la plataforma'],['msi','calendario','Meses sin intereses','Tarjeta de crédito participante'],['paypal','cartera','PayPal','Se suma su comisión']];
   $('pagos').innerHTML=ops.map(function(o){ return '<button type="button" class="pg'+(p.m===o[0]?' on':'')+'" data-pg="'+o[0]+'"><b>'+o[1]+' '+o[2]+'</b><span>'+o[3]+'</span></button>'; }).join('');
   $('msi-box').hidden=p.m!=='msi';
   if(p.m==='msi'){ $('msi-g').innerHTML=PAGO.msi.map(function(o){ var tot=base+recargo(base,PAGO.msiBase+o.t,0); return '<button type="button" data-ms="'+o.m+'" class="'+(p.meses===o.m?'on':'')+'"><small>'+o.m+' meses</small><b style="font-size:21px;font-family:Georgia,serif;font-weight:400">'+money(tot/S.n/o.m)+'<span style="font-size:13px;font-family:system-ui,sans-serif"> al mes</span></b>'+(S.n>1?'<small>por persona · total '+money(tot/S.n)+'</small><small>grupo '+money(tot)+'</small>':'<small>total '+money(tot)+'</small>')+'</button>'; }).join(''); }
@@ -535,8 +536,8 @@ function renderFreeze(C){
   $('fz-det').innerHTML=on?'<b>Anticipo:</b> '+money(C.depBase/n)+(n>1?' por persona':'')+' · <b>Saldo:</b> '+money(C.saldoBase/n)+(n>1?' por persona':'')+' en '+fzo.pagos+' pago'+(fzo.pagos===1?'':'s')+(fzo.pagos>1?' de '+money(C.saldoBase/n/fzo.pagos):'')+' antes de empezar.':'';
   $('fz-pa-box').hidden=!on;
   if(on){ var pa=S.pagoA||{m:'transf',meses:0};
-    var opsA=[['transf','🏦','Transferencia','Sin comisión: lo más ligero'],['tarjeta','💳','Tarjeta · 1 pago','Se suma la comisión'],['msi','🗓️','Meses sin intereses','Con tarjeta de crédito']];
-    $('fz-pa').innerHTML=opsA.map(function(o){ var r=recPago(C.depBase,{m:o[0],meses:0}); var v=o[0]==='tarjeta'?C.depBase+r.rec:C.depBase; return '<button type="button" class="pg'+(pa.m===o[0]?' on':'')+'" data-pa="'+o[0]+'"><b>'+o[1]+' '+o[2]+'</b><span>'+(o[0]==='msi'?o[3]:money(v/n)+(n>1?' por persona':'')+' · '+o[3])+'</span></button>'; }).join('');
+    var opsA=[['transf','banco','Transferencia','Sin comisión: lo más ligero'],['tarjeta','tarjeta','Tarjeta · 1 pago','Se suma la comisión'],['msi','calendario','Meses sin intereses','Con tarjeta de crédito']];
+    $('fz-pa').innerHTML=opsA.map(function(o){ var r=recPago(C.depBase,{m:o[0],meses:0}); var v=o[0]==='tarjeta'?C.depBase+r.rec:C.depBase; return '<button type="button" class="pg'+(pa.m===o[0]?' on':'')+'" data-pa="'+o[0]+'"><b><span class="pgi">'+TratakRender.iconoSVG(o[1])+'</span>'+o[2]+'</b><span>'+(o[0]==='msi'?o[3]:money(v/n)+(n>1?' por persona':'')+' · '+o[3])+'</span></button>'; }).join('');
     $('fz-pam').hidden=pa.m!=='msi';
     if(pa.m==='msi') $('fz-pam').innerHTML=PAGO.msi.map(function(o){ var tot=C.depBase+recargo(C.depBase,PAGO.msiBase+o.t,0); return '<button type="button" data-pam="'+o.m+'" class="'+(pa.meses===o.m?'on':'')+'"><small>'+o.m+' meses</small><b style="font-size:19px;font-family:Georgia,serif;font-weight:400">'+money(tot/n/o.m)+'<span style="font-size:12px;font-family:system-ui,sans-serif"> al mes</span></b><small>'+(n>1?'por persona':'anticipo')+' · total '+money(tot/n)+'</small></button>'; }).join('');
     $('fz-pa-txt').textContent='Tu anticipo '+(pa.m==='transf'?'por transferencia no genera comisión.':pa.m==='tarjeta'?'con tarjeta incluye '+money(C.recA)+' de comisión de la plataforma.':(pa.meses?'a '+pa.meses+' meses incluye '+money(C.recA)+' de comisión y costo de financiamiento.':'a meses: elige el plazo.')); }
