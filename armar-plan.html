@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/icons/icon_16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon_180.png">
 <link rel="manifest" href="/manifest.json">
-<link rel="stylesheet" href="styles.css?v=49">
+<link rel="stylesheet" href="styles.css?v=50">
 <link rel="stylesheet" href="assets/shishi.css?v=40">
 <meta name="apple-mobile-web-app-title" content="TRATAK CAT">
 <meta name="theme-color" content="#b9edb2">
@@ -27,6 +27,8 @@
   .app p{ margin:0 0 10px; font-size:16px; line-height:1.5; color:var(--tk-ink); } .suave{ opacity:.75; font-size:14.5px !important; }
   .tag{ display:inline-block; font-size:11.5px; letter-spacing:.14em; text-transform:uppercase; font-weight:700; background:var(--tk-ink); color:#fff; border-radius:999px; padding:6px 12px; margin-bottom:12px; }
   .btn{ display:inline-block; border:0; cursor:pointer; background:var(--tk-ink); color:#fff !important; text-decoration:none; font:inherit; font-weight:700; font-size:15.5px; padding:12px 20px; border-radius:999px; }
+  .b-reset-link{ all:unset; cursor:pointer; color:#a3331f; text-decoration:underline; font-size:15px; min-height:44px; display:inline-flex; align-items:center; padding:0 8px; }
+  body.modo-noche .b-reset-link{ color:#ffb4a2; }
   .app .btn.ghost{ border:1.5px solid var(--tk-ink) !important; background:transparent !important; color:var(--tk-ink) !important; }
   .btn.sm{ font-size:13.5px; padding:8px 13px; } .btn[disabled]{ opacity:.35; cursor:default; }
   .btns{ display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
@@ -255,7 +257,7 @@
       <button type="button" class="btn" id="b-wa">Enviar mi plan por WhatsApp →</button>
       <button type="button" class="btn ghost" id="b-copy">Copiar resumen</button>
       <button type="button" class="btn ghost" id="b-print">Imprimir / PDF</button>
-      <button type="button" class="btn ghost" id="b-reset">Empezar de nuevo</button>
+      <button type="button" class="b-reset-link" id="b-reset">Empezar de nuevo</button>
     </div>
     <p class="pie" style="margin-top:12px">Precios en pesos mexicanos. El total es una estimación: lo confirmamos contigo al responder.</p>
   </section>
@@ -263,7 +265,7 @@
 </div>
 <div class="velo" id="velo" hidden><div class="hoja" id="hoja" role="dialog" aria-modal="true"></div></div>
 <div class="toast" id="toast"></div>
-<script src="assets/site.js?v=65"></script>
+<script src="assets/site.js?v=66"></script>
 <script src="assets/shishi.js?v=40"></script>
 <script>
 (function(){
