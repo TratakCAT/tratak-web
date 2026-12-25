@@ -515,6 +515,7 @@
     var hayMedia = (s.fondo === 'imagen' && s.imagen_fondo) || (s.fondo === 'video' && s.video_fondo);
     var usaColor = !!(s.color_fondo && !hayMedia);
     if (usaColor) style += 'background:' + s.color_fondo + ';';
+    if (usaColor && s.color_fondo_noche) style += '--fondo-noche:' + s.color_fondo_noche + ';';
     if (s.color_acento) style += '--clay:' + s.color_acento + ';';
     style += botonVars(s);
     if (s.estilo_fuente && FONT_PAIRS[s.estilo_fuente]) {
