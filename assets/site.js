@@ -1489,7 +1489,7 @@
 (function () {
   var mq = window.matchMedia && matchMedia('(max-width:780px)'); if (!mq) return;
   var btn = null, t = null, inicial = true, hint = null;
-  function avisa() { try { if (sessionStorage.getItem('fab-hint')) return; sessionStorage.setItem('fab-hint', '1'); } catch (e) {} hint = document.createElement('div'); hint.className = 'fab-hint'; hint.textContent = 'Tus accesos están aquí'; hint.setAttribute('role', 'status'); document.body.appendChild(hint); btn.classList.add('fab-pulso'); setTimeout(function () { if (hint) hint.remove(); btn.classList.remove('fab-pulso'); }, 4200); }
+  function avisa() { try { if (sessionStorage.getItem('fab-hint')) return; sessionStorage.setItem('fab-hint', '1'); } catch (e) {} hint = document.createElement('div'); hint.className = 'fab-hint'; hint.textContent = 'Tus accesos están aquí'; hint.setAttribute('role', 'status'); document.body.appendChild(hint); document.body.classList.add('fab-hint-on'); btn.classList.add('fab-pulso'); setTimeout(function () { if (hint) hint.remove(); btn.classList.remove('fab-pulso'); document.body.classList.remove('fab-hint-on'); }, 4200); }
   function cierra() { document.body.classList.remove('fab-abierto'); if (btn) { btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-label', 'Abrir accesos rápidos'); btn.textContent = '＋'; } }
   function abre() { document.body.classList.add('fab-abierto'); btn.setAttribute('aria-expanded', 'true'); btn.setAttribute('aria-label', 'Cerrar accesos rápidos'); btn.textContent = '＋'; clearTimeout(t); t = setTimeout(cierra, 7000); }
   function montar() {
