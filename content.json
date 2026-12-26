@@ -1133,6 +1133,26 @@
       "icono": "corazon",
       "video_fondo": "",
       "fuente_titulo": ""
+    },
+    {
+      "id": "voluntariado",
+      "type": "destacado",
+      "eyebrow": "Voluntariado · estancias",
+      "titulo": "Voluntariado: aprende haciendo y quédate a dormir",
+      "texto1": "Pasa una jornada, un fin de semana o unas semanas en el taller y el bosque. Hay espacios para pernoctar.",
+      "texto2": "Cerámica LDM, biomateriales y regeneración, con alguien que te acompaña.",
+      "boton_texto": "Quiero ser voluntario →",
+      "boton_link": "voluntariado.html",
+      "imagen_fondo": "/images/arquitectura/modulos-barro-recien-impresos.jpg",
+      "estilo": "fondo",
+      "layout": "fondo_completo",
+      "fondo": "imagen",
+      "color_texto": "claro",
+      "color_titulo": "#ffffff",
+      "color_acento": "#a8ff7b",
+      "icono": "hoja",
+      "video_fondo": "",
+      "fuente_titulo": ""
     }
   ],
   "contacto": {

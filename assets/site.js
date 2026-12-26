@@ -160,6 +160,7 @@
       '<li><a class="menu-item" href="nueve-vidas.html">' + mi('estrella') + 'Mi tarjeta · Nueve Vidas</a></li>' +
       '<li><a class="menu-item" href="experiencias.html">' + mi('ubicacion') + 'Experiencias en la naturaleza</a></li>' +
       '<li><a class="menu-item" href="colaborar.html">' + mi('corazon') + 'Colaborar: becas y fondos</a></li>' +
+      '<li><a class="menu-item" href="voluntariado.html">' + mi('hoja') + 'Voluntariado y estancias</a></li>' +
       '<li><a class="menu-item" href="armar-plan.html">' + mi('libro') + 'Arma tu plan</a></li>' +
       '<li><a class="menu-item" href="actividades.html">' + mi('chispa') + 'Actividades</a></li>' +
       '<li><a class="menu-item" href="recursos.html">' + mi('libro') + 'Recursos</a></li>' +
@@ -279,6 +280,7 @@
     });
     // páginas del sitio que no son secciones de esta página
     var PAGINAS = [
+      { titulo: 'Voluntariado y estancias', snip: 'Jornadas, fines de semana y estancias en el taller y el bosque; hay espacios para pernoctar', href: 'voluntariado.html', claves: 'voluntariado voluntario voluntarios estancia estancias pernoctar dormir hospedaje alojamiento servicio social practicas intercambio quedarme ayudar' },
       { titulo: 'Colaborar: alianzas, becas y fondos', snip: 'Patrocina becas, financia proyectos piloto, fondos, Patreon y Buy Me a Coffee', href: 'colaborar.html', claves: 'colaborar alianza alianzas becas beca patrocinio donar donativo donacion fondo fondos patreon buy me a coffee organizaciones empresa rse fundacion apoyar voluntariado' },
       { titulo: 'Mi tarjeta · Nueve Vidas', snip: 'Tarjeta de huellas: ganas un premio cada tres visitas', href: 'nueve-vidas.html', claves: 'nueve vidas tarjeta lealtad huella huellas premio premios wallet recompensas puntos sellos' },
       { titulo: 'Experiencias en la naturaleza', snip: 'Talleres de una tarde o un fin de semana en El Capricho: cerámica LDM, biomateriales, hongos, VR y contemplación', href: 'experiencias.html', claves: 'experiencias naturaleza taller tarde fin de semana retiro capricho guayabos regalo grupo escuela empresa precio barato' },

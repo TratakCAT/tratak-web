@@ -184,6 +184,7 @@
       { t: 'Plan de estudios', fn: function () { contesta(saber('plan')); } },
       { t: '¿Cuánto cuesta?', fn: function () { contesta(saber('precio')); } },
       { t: 'Colaborar', fn: function () { contesta(saber('colaborar')); } },
+      { t: 'Voluntariado', fn: function () { contesta(saber('voluntariado')); } },
       { t: '¿Qué es el gankyil?', fn: accionGankyil },
       { t: 'Hablar por WhatsApp', fn: accionContacto }
     ]);
@@ -259,7 +260,10 @@
     { id: 'tienda', k: 'tienda producto productos comprar compra habitat insectos gestos materiales biokit biokits bio kit pedido personalizado artesania neoartesanias escultura decoracion',
       r: 'Las <strong>materializaciones bajo pedido</strong> son: Hábitat de insectos (cerámica) $600, Gestos Materiales (escultura de pared) $300, Bio-Kits $950 y Proyectos Especiales, que se cotizan. Se hacen por encargo, así que escríbenos y lo platicamos.',
       c: [{ t: 'Pedir por WhatsApp', wa: 'Hola, quiero hacer un pedido de materializaciones' }, { t: 'Ver productos', href: 'index.html#tienda%20bajo%20pedido' }], rel: ['precio', 'contacto'] },
-    { id: 'colaborar', k: 'colaborar colaboracion alianza alianzas beca becas patrocinar patrocinio donar donativo donacion fondo fondos apoyar apoyo voluntariado organizacion empresa fundacion rse patreon cafe',
+    { id: 'voluntariado', k: 'voluntariado voluntario voluntarios voluntaria estancia estancias pernoctar pernocta dormir hospedaje alojamiento quedarme ayudar servicio social practicas intercambio',
+      r: 'Puedes hacer <strong>voluntariado</strong> por una jornada de 4 horas, un fin de semana o una estancia de 1 a 4 semanas, en el taller de cerámica LDM, biomateriales o el bosque. <strong>Hay espacios para pernoctar</strong>; las condiciones exactas las confirmamos contigo.',
+      c: [{ t: 'Ver voluntariado →', href: 'voluntariado.html' }, { t: 'Postularme', wa: 'Hola, quiero hacer voluntariado en TRATAK CAT' }], rel: ['experiencias', 'colaborar'] },
+    { id: 'colaborar', k: 'colaborar colaboracion alianza alianzas beca becas patrocinar patrocinio donar donativo donacion fondo fondos apoyar apoyo organizacion empresa fundacion rse patreon cafe',
       r: 'Puedes <strong>colaborar</strong> patrocinando becas del plan de estudios, financiando proyectos piloto o con una aportación mensual. Los montos de la página están en borrador y se confirman con cada cohorte.',
       c: [{ t: 'Ver cómo colaborar →', href: 'colaborar.html' }, { t: 'Escribirnos', wa: 'Hola, quiero colaborar o patrocinar becas' }], rel: ['cat', 'contacto'] },
     { id: 'heyocat', k: 'heyocat heyokat heyokard heyokards oraculo tarot cartas carta lectura iching ching milenrama hexagrama tirada',
@@ -285,9 +289,9 @@
       c: null, fn: function () { accionContacto(); }, rel: [] },
     { id: 'quepuedes', k: 'ayuda ayudar ayudame puedes haces sirves opciones menu que',
       r: 'Te puedo contar de las <strong>experiencias</strong>, el <strong>plan de estudios</strong>, <strong>precios</strong>, la <strong>tienda</strong>, cómo <strong>colaborar</strong>, <strong>Heyocat</strong> o dónde estamos, y llevarte directo a cada lugar. Pregúntame con tus palabras.',
-      c: null, fn: null, rel: ['experiencias', 'plan', 'precio', 'colaborar'] }
+      c: null, fn: null, rel: ['experiencias', 'plan', 'precio', 'colaborar', 'voluntariado'] }
   ];
-  var TITULO = { experiencias: 'Experiencias', plan: 'Plan de estudios', precio: 'Precios', tienda: 'Productos', colaborar: 'Colaborar', heyocat: 'Heyocat', cat: '¿Qué es CAT?', personajes: 'Personajes', traka: 'Traka', eventos: 'Eventos', lugar: 'Dónde estamos', contacto: 'Contacto' };
+  var TITULO = { experiencias: 'Experiencias', plan: 'Plan de estudios', precio: 'Precios', tienda: 'Productos', colaborar: 'Colaborar', voluntariado: 'Voluntariado', heyocat: 'Heyocat', cat: '¿Qué es CAT?', personajes: 'Personajes', traka: 'Traka', eventos: 'Eventos', lugar: 'Dónde estamos', contacto: 'Contacto' };
   function saber(id) { for (var i = 0; i < SABER.length; i++) if (SABER[i].id === id) return SABER[i]; }
   function waLink(txt) { return 'https://wa.me/523332480289?text=' + encodeURIComponent(txt); }
   function contesta(t) {

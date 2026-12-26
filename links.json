@@ -80,6 +80,12 @@
           "url": "https://tratakcat.com/landing.html?evento=retiro-8-noviembre",
           "icono": "🏔️",
           "etiqueta": "Nuevo"
+        },
+        {
+          "titulo": "Voluntariado y estancias",
+          "descripcion": "Aprende haciendo en el taller y el bosque. Hay espacios para pernoctar.",
+          "url": "https://tratakcat.com/voluntariado.html",
+          "icono": "🌱"
         }
       ]
     },

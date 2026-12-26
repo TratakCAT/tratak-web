@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/icon_32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/icons/icon_16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/icons/icon_180.png">
+<link rel="manifest" href="/manifest.json">
+<link rel="stylesheet" href="styles.css?v=50">
+<link rel="stylesheet" href="assets/shishi.css?v=40">
+<meta name="apple-mobile-web-app-title" content="TRATAK CAT">
+<meta name="theme-color" content="#2a1b55">
+<title>Voluntariado · Aprende haciendo y quédate a dormir · TRATAK CAT</title>
+<meta name="description" content="Voluntariado en TRATAK CAT: jornadas, fines de semana y estancias en el taller y el bosque. Aprendes cerámica LDM, biomateriales y regeneración; hay espacios para pernoctar.">
+<link rel="canonical" href="https://tratakcat.com/voluntariado.html">
+<style>
+  /* Página "Voluntariado" — borrador de condiciones: sujeto a validación de Gibrán */
+  :root{ --tk-ink:#1f1830; --tk-mor:#5b3aa8; --tk-amb:#b8602f; --tk-ver:#2f7a47; --tk-card:rgba(255,255,255,.94); --tk-sub:#f1ecfa; --tk-linea:rgba(31,24,48,.18); }
+  body.modo-noche{ --tk-ink:#f3ecff; --tk-card:rgba(31,23,48,.94); --tk-sub:#2a2040; --tk-linea:rgba(243,236,255,.22); --tk-mor:#c9a6ff; --tk-amb:#ffb27a; --tk-ver:#8fe3a2; }
+  *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body{ min-height:100vh; background:linear-gradient(160deg,#c9a6ee 0%,#a9d2f0 50%,#bdeeb2 100%) fixed !important; }
+  body.modo-noche{ background:linear-gradient(160deg,#150f1f 0%,#1a1630 55%,#122019 100%) fixed !important; }
+  body.con-nav .app{ padding-top:10px; }
+  .app{ max-width:960px; margin:0 auto; padding:18px 16px 120px; color:var(--tk-ink); font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; }
+  .app .card{ background:var(--tk-card); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); border-radius:26px; padding:26px 22px; box-shadow:0 12px 40px rgba(60,40,110,.16); margin-bottom:16px; scroll-margin-top:70px; color:var(--tk-ink); }
+  .app h1,.app h2,.app h3{ font-family:Georgia,'Times New Roman',serif; font-weight:400; margin:0 0 10px; line-height:1.12; color:var(--tk-ink); max-width:none; }
+  .app h1{ font-size:clamp(32px,8.4vw,52px); text-wrap:balance; } .app h2{ font-size:clamp(25px,6.2vw,33px); } .app h3{ font-size:21px; }
+  .app p{ margin:0 0 10px; font-size:16px; line-height:1.55; color:var(--tk-ink); } .suave{ opacity:.82; } .fine{ font-size:13px !important; opacity:.78; line-height:1.45; }
+  .borrador{ display:inline-block; font-size:11.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#7a3b00; background:#ffe9c7; border:1px dashed #b8602f; border-radius:8px; padding:3px 8px; margin-left:6px; vertical-align:middle; }
+  body.modo-noche .borrador{ color:#ffd9a8; background:#3a2a14; }
+  .tag{ display:inline-block; font-size:11.5px; letter-spacing:.14em; text-transform:uppercase; font-weight:700; background:var(--tk-ink); color:var(--tk-card); border-radius:999px; padding:6px 12px; margin-bottom:12px; }
+  .btns{ display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; }
+  .btn{ display:inline-block; border:0; cursor:pointer; background:var(--tk-mor); color:#fff !important; text-decoration:none; font:inherit; font-weight:700; font-size:15.5px; padding:13px 20px; border-radius:999px; min-height:44px; }
+  body.modo-noche .btn{ background:#c9a6ff; color:#1a1030 !important; }
+  .app .btn.ghost{ background:transparent !important; color:var(--tk-ink) !important; border:1.5px solid var(--tk-ink) !important; } .btn.amb{ background:#9c4a1f; } body.modo-noche .btn.amb{ background:#ffb27a; color:#2a1200 !important; } .btn.sm{ font-size:14px; padding:10px 14px; }
+  .anclas{ display:flex; gap:6px; overflow-x:auto; background:var(--tk-card); padding:6px; border-radius:999px; margin-bottom:14px; position:sticky; top:6px; z-index:5; scrollbar-width:none; }
+  .anclas::-webkit-scrollbar{ display:none; } .anclas a{ flex:none; text-decoration:none; color:var(--tk-ink); font-weight:700; font-size:14px; padding:11px 14px; border-radius:999px; } .anclas a:hover{ background:var(--tk-ink); color:var(--tk-card); }
+
+  .hero{ position:relative; overflow:hidden; border-radius:30px; min-height:470px; display:flex; align-items:flex-end; margin-bottom:16px; color:#fff; box-shadow:0 16px 46px rgba(30,20,70,.35); background:#241545; }
+  .hero img.fondo{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.5; }
+  .hero::after{ content:''; position:absolute; inset:0; background:linear-gradient(180deg,rgba(25,12,60,.25) 0%,rgba(25,12,60,.9) 82%); }
+  .hero-in{ position:relative; z-index:2; padding:28px 22px 26px; max-width:620px; }
+  .app .hero h1,.app .hero p{ color:#fff; } .app .hero h1 em{ color:#ffd58a; } .hero .tag{ background:rgba(255,255,255,.94); color:#1f1830; } .hero p{ text-shadow:0 1px 8px rgba(0,0,0,.4); }
+  .hero .btn{ background:#fff; color:#1f1830 !important; } .app .hero .btn.ghost{ background:transparent !important; color:#fff !important; border-color:#fff !important; }
+
+  .cifras{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin-top:14px; }
+  .cifra{ background:var(--tk-sub); border-radius:20px; padding:16px 14px; text-align:center; } .cifra b{ display:block; font-family:Georgia,serif; font-weight:400; font-size:clamp(34px,9vw,46px); line-height:1; color:var(--tk-mor); } .cifra span{ display:block; font-size:13.5px; margin-top:6px; opacity:.85; }
+
+  .grid{ display:grid; gap:14px; margin-top:12px; } @media (min-width:760px){ .g3{ grid-template-columns:repeat(3,1fr); } .g2{ grid-template-columns:repeat(2,1fr); } .g4{ grid-template-columns:repeat(4,1fr); } }
+  .tier,.fondo-c,.pil{ position:relative; border:2px solid var(--ac,var(--tk-mor)); border-radius:22px; padding:20px 18px; background:var(--tk-card); display:flex; flex-direction:column; }
+  .tier .ico,.fondo-c .ico{ font-size:32px; line-height:1; } .tier h3,.fondo-c h3,.pil h3{ margin:6px 0 2px; } .tier .sub{ font-size:13px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; opacity:.7; }
+  .tier .precio,.fondo-c .precio{ font-family:Georgia,serif; font-size:32px; margin:8px 0 0; color:var(--ac,var(--tk-mor)); } .precio small{ display:block; font-family:system-ui,sans-serif; font-size:13px; opacity:.8; color:var(--tk-ink); }
+  .tier ul,.fondo-c ul,.pil ul{ margin:10px 0; padding-left:18px; font-size:14.5px; line-height:1.5; } li{ margin-bottom:3px; }
+  .tier .btn,.fondo-c .btn{ margin-top:auto; text-align:center; background:var(--ac,var(--tk-mor)); } body.modo-noche .tier .btn,body.modo-noche .fondo-c .btn{ color:#14091f !important; }
+  .ahorro{ font-size:14px !important; margin:4px 0 8px !important; opacity:.9; } .ahorro s{ opacity:.75; }
+  .resultado{ background:var(--tk-sub); border-left:4px solid var(--ac,var(--tk-mor)); border-radius:12px; padding:10px 12px; font-size:15px; line-height:1.45; margin:6px 0; }
+  .cinta{ position:absolute; top:-12px; right:14px; background:var(--ac,var(--tk-mor)); color:#fff; font-size:11.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; padding:4px 10px; border-radius:999px; } body.modo-noche .cinta{ color:#14091f; }
+
+  .calc label.lbl{ font-size:12px; letter-spacing:.1em; text-transform:uppercase; font-weight:700; opacity:.8; display:block; margin:12px 0 6px; }
+  .calc select,.calc input[type=text],.calc input[type=number],.calc textarea{ font:inherit; font-size:16px; color:var(--tk-ink); background:var(--tk-card); border:1.5px solid var(--tk-linea); border-radius:12px; padding:11px; width:100%; }
+  .calc textarea{ min-height:90px; resize:vertical; }
+  .step{ display:inline-flex; align-items:center; background:var(--tk-sub); border-radius:999px; } .step button{ width:46px; height:46px; border:0; background:transparent; font-size:22px; cursor:pointer; color:var(--tk-ink); border-radius:50%; } .step output{ min-width:36px; text-align:center; font-weight:700; font-size:18px; }
+  .total{ background:var(--tk-ink); color:var(--tk-card); border-radius:20px; padding:18px; margin-top:14px; } .total b{ font-family:Georgia,serif; font-weight:400; font-size:clamp(32px,8vw,42px); line-height:1.05; } .total small{ display:block; opacity:.85; margin-top:4px; font-size:13.5px; }
+
+  .barras{ display:grid; gap:12px; margin-top:12px; } .barra{ } .barra .fila{ display:flex; justify-content:space-between; gap:10px; font-size:14.5px; font-weight:700; margin-bottom:5px; }
+  .barra .riel{ height:16px; border-radius:99px; background:var(--tk-sub); overflow:hidden; } .barra .riel i{ display:block; height:100%; width:0; border-radius:99px; background:linear-gradient(90deg,var(--tk-mor),var(--tk-amb)); transition:width 1.4s cubic-bezier(.2,.8,.2,1); } .barras.on .riel i{ width:var(--w); }
+
+  .ruta{ list-style:none; padding:0; margin:10px 0 0; counter-reset:p; display:grid; gap:12px; } @media (min-width:760px){ .ruta{ grid-template-columns:repeat(4,1fr); } }
+  .ruta li{ counter-increment:p; background:var(--tk-sub); border-radius:20px; padding:16px; position:relative; } .ruta li::before{ content:counter(p); position:absolute; top:-12px; left:14px; width:32px; height:32px; border-radius:50%; background:var(--tk-mor); color:#fff; font-weight:700; display:grid; place-items:center; } body.modo-noche .ruta li::before{ color:#14091f; }
+  .ruta b{ display:block; font-family:Georgia,serif; font-weight:400; font-size:19px; margin:6px 0 4px; }
+  .chips{ display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; } .chips span{ background:var(--tk-sub); border-radius:999px; padding:9px 14px; font-size:14.5px; }
+  .galeria-obra{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px; }
+  .galeria-obra .foto{ margin:0; border-radius:16px; overflow:hidden; background:var(--tk-card); box-shadow:0 6px 18px rgba(60,40,110,.14); }
+  .galeria-obra .foto.grande{ grid-column:1 / -1; }
+  .galeria-obra img{ display:block; width:100%; height:200px; object-fit:cover; }
+  .galeria-obra .grande img{ height:min(62vw,380px); }
+  .galeria-obra figcaption{ font-size:13px; line-height:1.4; padding:8px 11px 10px; color:var(--tk-ink); }
+  .galeria-obra.tres{ grid-template-columns:repeat(3,1fr); } .galeria-obra.tres img{ height:150px; }
+  @media(max-width:620px){ .galeria-obra.tres{ grid-template-columns:1fr; } .galeria-obra.tres img{ height:190px; } .galeria-obra img{ height:150px; } }
+  body.kit-print .galeria-obra{ display:none; }
+  .puente{ border:2px dashed var(--tk-mor); }
+  details.faq{ border-top:1px solid var(--tk-linea); padding:10px 0; } details.faq summary{ cursor:pointer; font-weight:700; min-height:32px; }
+  body.modo-noche .tier,body.modo-noche .fondo-c{ --ac:#c9a6ff !important; }
+  .app .calc h3,.app .puente h2,.app .card h3{ color:var(--tk-ink) !important; opacity:1; }
+  .maullido{ text-align:center; opacity:.8; font-size:14px !important; }
+  a:not(.btn){ color:var(--tk-mor); }
+
+  /* Kit imprimible: al imprimir solo se ve el kit */
+  .kit-print-only{ display:none; }
+  @media print{
+    body.kit-print .app > *:not(#kit), body.kit-print #site-top, body.kit-print #site-floating, body.kit-print .anclas{ display:none !important; }
+    body.kit-print{ background:#fff !important; } body.kit-print #kit{ box-shadow:none; background:#fff; color:#000; } body.kit-print #kit *{ color:#000 !important; } body.kit-print .kit-print-only{ display:block; } body.kit-print .no-print{ display:none !important; }
+  }
+  @media (prefers-reduced-motion:reduce){ .barra .riel i{ transition:none; } }
+
+  .vol-hero-img{ object-position:center 40%; }
+  .pasos{ list-style:none; padding:0; margin:10px 0 0; counter-reset:p; display:grid; gap:12px; } @media (min-width:760px){ .pasos{ grid-template-columns:repeat(4,1fr); } }
+  .pasos li{ counter-increment:p; background:var(--tk-sub); border-radius:20px; padding:18px 16px 16px; position:relative; margin-top:8px; } .pasos li::before{ content:counter(p); position:absolute; top:-12px; left:14px; width:32px; height:32px; border-radius:50%; background:var(--tk-mor); color:#fff; font-weight:700; display:grid; place-items:center; } body.modo-noche .pasos li::before{ color:#14091f; }
+  .pasos b{ display:block; font-family:Georgia,serif; font-weight:400; font-size:19px; margin:6px 0 4px; }
+  .areas{ display:grid; gap:12px; margin-top:12px; } @media (min-width:700px){ .areas{ grid-template-columns:repeat(3,1fr); } }
+  .area{ background:var(--tk-sub); border-radius:20px; padding:18px 16px; } .area svg{ width:34px; height:34px; stroke:var(--tk-mor); fill:none; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; } .area h3{ margin:8px 0 4px; } .area p{ font-size:15px; margin:0; }
+  .noche-card{ border:2px solid var(--tk-ver); }
+  .lista-ok{ list-style:none; padding:0; margin:10px 0; display:grid; gap:8px; } .lista-ok li{ padding-left:30px; position:relative; font-size:15.5px; line-height:1.45; } .lista-ok li::before{ content:''; position:absolute; left:2px; top:3px; width:18px; height:18px; border-radius:50%; background:var(--tk-ver); opacity:.9; } .lista-ok li::after{ content:''; position:absolute; left:8px; top:7px; width:5px; height:9px; border:solid #fff; border-width:0 2px 2px 0; transform:rotate(45deg); } body.modo-noche .lista-ok li::after{ border-color:#14091f; }
+  .tabla-mod{ display:grid; gap:12px; margin-top:12px; } @media (min-width:760px){ .tabla-mod{ grid-template-columns:repeat(3,1fr); } }
+  .mod{ border:2px solid var(--ac,var(--tk-mor)); border-radius:22px; padding:20px 18px; background:var(--tk-card); display:flex; flex-direction:column; } .mod h3{ margin:0; } .mod .dur{ font-family:Georgia,serif; font-size:30px; color:var(--ac,var(--tk-mor)); margin:6px 0; } .mod ul{ margin:8px 0 14px; padding-left:18px; font-size:14.5px; line-height:1.5; } .mod .btn{ margin-top:auto; text-align:center; background:var(--ac,var(--tk-mor)); } body.modo-noche .mod{ --ac:#c9a6ff !important; } body.modo-noche .mod .btn{ color:#14091f !important; }
+  .por-confirmar{ display:inline-block; font-size:11.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:#7a3b00; background:#ffe9c7; border:1px dashed #b8602f; border-radius:8px; padding:2px 8px; margin-left:6px; vertical-align:2px; } body.modo-noche .por-confirmar{ color:#ffd9a8; background:#3a2a14; }
+  .maullido{ text-align:center; opacity:.8; font-size:14px !important; }
+  a:not(.btn){ color:var(--tk-mor); }
+  .app .card h2,.app .card h3{ color:var(--tk-ink) !important; }
+</style>
+</head>
+<body>
+<div id="site-top"></div>
+<div id="site-floating"></div>
+<div class="app">
+
+  <header class="hero" id="inicio">
+    <img class="fondo vol-hero-img" src="images/arquitectura/mesa-modulos-equipo.jpg" alt="" loading="eager">
+    <div class="hero-in">
+      <span class="tag">Voluntariado · Estancias</span>
+      <h1>Aprende haciendo, <em>aporta</em> y quédate a dormir.</h1>
+      <p>Pasa una jornada, un fin de semana o unas semanas en el taller y el bosque. Trabajas junto al equipo, aprendes cerámica LDM, biomateriales y regeneración, y hay espacios para pernoctar.</p>
+      <div class="btns"><a class="btn" href="#postular">Quiero ser voluntario →</a><a class="btn ghost" href="#modalidades">Ver modalidades</a></div>
+    </div>
+  </header>
+
+  <nav class="anclas" aria-label="Secciones">
+    <a href="#como">Cómo funciona</a><a href="#areas">Áreas</a><a href="#modalidades">Modalidades</a><a href="#dormir">Dónde dormir</a><a href="#acuerdo">Acuerdo</a><a href="#postular">Postular</a>
+  </nav>
+
+  <section class="card puente" id="como">
+    <span class="borrador">Borrador de condiciones · se confirma contigo</span>
+    <h2>Un intercambio claro: tu tiempo por aprendizaje y un lugar donde quedarte.</h2>
+    <p>TRATAK CAT es un laboratorio-escuela en Guadalajara y el bosque. Los voluntarios no son mano de obra anónima: cada persona tiene un área, una persona que la acompaña y un aprendizaje concreto que se lleva.</p>
+    <ol class="pasos">
+      <li><b>Escríbenos</b>Cuéntanos quién eres, qué te interesa y qué fechas tienes.</li>
+      <li><b>Charla corta</b>Una llamada o mensaje para conocernos y elegir tu área.</li>
+      <li><b>Elige fechas</b>Jornada, fin de semana o estancia. Reservamos tu lugar para dormir si lo necesitas.</li>
+      <li><b>Llega y aprende</b>Te recibimos, te mostramos el espacio y empiezas con una tarea acompañada.</li>
+    </ol>
+  </section>
+
+  <section class="card" id="areas">
+    <span class="tag">Áreas</span>
+    <h2>¿En qué puedes ayudar?</h2>
+    <p class="suave">Elige la que te llame; puedes rotar si te quedas más días.</p>
+    <div class="areas">
+      <div class="area"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg><h3>Taller LDM y cerámica</h3><p>Preparar barro, cargar la impresora, acabados, esmaltes y hornos.</p></div>
+      <div class="area"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/></svg><h3>Biomateriales</h3><p>Residuos orgánicos a pastas imprimibles: pesar, mezclar, probar y documentar.</p></div>
+      <div class="area"><svg viewBox="0 0 24 24"><path d="M5 19c0-8 5-14 14-14 0 9-6 14-14 14z"/><path d="M5 19c3-5 6-8 10-10"/></svg><h3>Bosque y regeneración</h3><p>Huerto, composta, senderos y cuidado del terreno en El Capricho y Los Guayabos.</p></div>
+      <div class="area"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 10h18M3 15h18M9 5v5M15 10v5M9 15v4"/></svg><h3>Obra y prototipos</h3><p>Módulos, muros prototipo y pruebas de bioconstrucción con materia local.</p></div>
+      <div class="area"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8 7l1.5-3h5L16 7"/></svg><h3>Contenido y comunidad</h3><p>Foto, video, redes y bitácora de lo que se hace; atención a visitantes.</p></div>
+      <div class="area"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/></svg><h3>Docencia y talleres</h3><p>Apoyar clases y experiencias: preparar materiales y acompañar al grupo.</p></div>
+    </div>
+  </section>
+
+  <section class="card" id="modalidades">
+    <span class="tag">Modalidades</span>
+    <h2>Elige cuánto tiempo te quedas.</h2>
+    <div class="tabla-mod">
+      <div class="mod"><h3>Una jornada</h3><p class="dur">4 horas</p><ul><li>Una mañana o tarde en el taller o el bosque</li><li>Tarea acompañada</li><li>No incluye pernocta</li></ul><a class="btn" data-wa="Hola, quiero hacer una jornada de voluntariado en TRATAK CAT" href="#">Pedir una jornada</a></div>
+      <div class="mod"><h3>Fin de semana</h3><p class="dur">2 noches</p><ul><li>Dos jornadas de aportación</li><li>Espacio para pernoctar</li><li>Ideal si vienes de otra ciudad</li></ul><a class="btn" data-wa="Hola, quiero un fin de semana de voluntariado con pernocta en TRATAK CAT" href="#">Pedir un fin de semana</a></div>
+      <div class="mod"><h3>Estancia</h3><p class="dur">1 a 4 semanas</p><ul><li>Unas 5 horas diarias, 5 días por semana</li><li>Rotas por áreas</li><li>Pernocta durante tu estancia</li></ul><a class="btn" data-wa="Hola, quiero hacer una estancia de voluntariado de varias semanas en TRATAK CAT" href="#">Pedir una estancia</a></div>
+    </div>
+    <p class="fine">Duraciones y horarios de referencia: se afinan contigo según el área y la temporada.</p>
+  </section>
+
+  <section class="card noche-card" id="dormir">
+    <span class="tag">Dónde dormir</span>
+    <h2>Hay espacios para pernoctar.</h2>
+    <p>Si vienes de lejos o te quedas varios días, tienes dónde descansar cerca del taller y el bosque. Así la experiencia no se corta a las cuatro de la tarde.</p>
+    <ul class="lista-ok">
+      <li>Espacios para pernoctar para voluntarios <span class="por-confirmar">Tipo y cupo por confirmar</span></li>
+      <li>Reservación previa: avísanos tus fechas al postular</li>
+      <li>Cocina y áreas compartidas <span class="por-confirmar">Por confirmar</span></li>
+      <li>Trae cobija o sleeping, artículos de aseo y ropa que se pueda ensuciar</li>
+    </ul>
+    <p class="fine">Si tienes alguna necesidad de acceso o de dieta, cuéntanosla en el formulario.</p>
+    <div class="btns"><a class="btn" href="#postular">Reservar mi lugar →</a></div>
+  </section>
+
+  <section class="card" id="acuerdo">
+    <span class="tag">El acuerdo</span>
+    <h2>Qué aportas y qué recibes.</h2>
+    <div class="grid g2">
+      <div class="area"><h3>Tú aportas</h3><ul class="lista-ok"><li>Tu tiempo y atención en la tarea acordada</li><li>Respeto por el espacio, el material y las personas</li><li>Puntualidad y aviso si no puedes llegar</li></ul></div>
+      <div class="area"><h3>Nosotros damos</h3><ul class="lista-ok"><li>Aprendizaje guiado en tu área</li><li>Un lugar donde pernoctar si lo necesitas</li><li>Una constancia de voluntariado al terminar</li><li>Huellas en tu tarjeta Nueve Vidas <span class="por-confirmar">Idea</span></li></ul></div>
+    </div>
+    <details class="faq"><summary>¿Necesito experiencia previa?</summary><p>No. Empezamos con tareas acompañadas y subes de nivel con la práctica.</p></details>
+    <details class="faq"><summary>¿Cuál es la edad mínima?</summary><p>Mayores de 18 años. Si eres menor, escríbenos y vemos una modalidad con tu tutor.</p></details>
+    <details class="faq"><summary>¿Las comidas y el traslado están incluidos?</summary><p>Lo acordamos contigo antes de tu llegada. Pregúntanos y te decimos cómo se organiza la comida compartida.</p></details>
+    <details class="faq"><summary>¿Puedo venir con un grupo o con mi escuela?</summary><p>Sí. Para servicio social, prácticas o grupos escolares, escribe desde <a href="colaborar.html#contacto">Colaborar</a> o aquí abajo.</p></details>
+  </section>
+
+  <section class="card calc" id="postular">
+    <span class="tag">Postular</span>
+    <h2>Cuéntanos de ti</h2>
+    <form id="f-vol" novalidate>
+      <label class="lbl" for="v-nombre">Nombre</label><input type="text" id="v-nombre" autocomplete="name">
+      <label class="lbl" for="v-area">Área que te interesa</label>
+      <select id="v-area"><option>Taller LDM y cerámica</option><option>Biomateriales</option><option>Bosque y regeneración</option><option>Obra y prototipos</option><option>Contenido y comunidad</option><option>Docencia y talleres</option><option>No sé aún</option></select>
+      <label class="lbl" for="v-mod">Modalidad</label>
+      <select id="v-mod"><option>Una jornada</option><option>Fin de semana</option><option>Estancia de 1 a 4 semanas</option></select>
+      <label class="lbl" for="v-fechas">Fechas posibles</label><input type="text" id="v-fechas" placeholder="Ej. del 10 al 14 de febrero">
+      <label class="lbl" for="v-dormir">¿Necesitas dónde dormir?</label>
+      <select id="v-dormir"><option>Sí</option><option>No</option><option>Aún no sé</option></select>
+      <label class="lbl" for="v-msg">Cuéntanos qué quieres aprender o aportar</label><textarea id="v-msg"></textarea>
+      <div class="btns"><button type="submit" class="btn amb">Enviar por WhatsApp →</button></div>
+    </form>
+    <p class="maullido">Te leemos a un maullido. 🐾</p>
+  </section>
+</div>
+<script src="assets/site.js?v=68"></script>
+<script src="assets/shishi.js?v=41"></script>
+<script>
+(function(){
+var WA='523332480289', $=function(s){return document.querySelector(s);};
+function wa(t){ return 'https://wa.me/'+WA+'?text='+encodeURIComponent(t); }
+document.querySelectorAll('[data-wa]').forEach(function(a){ a.href=wa(a.getAttribute('data-wa')); });
+$('#f-vol').addEventListener('submit',function(e){ e.preventDefault();
+  var t='Hola, soy '+($('#v-nombre').value||'(sin nombre)')+'. Quiero hacer voluntariado en: '+$('#v-area').value+'. Modalidad: '+$('#v-mod').value+'. Fechas: '+($('#v-fechas').value||'por definir')+'. ¿Necesito dormir?: '+$('#v-dormir').value+'. '+$('#v-msg').value;
+  window.open(wa(t),'_blank','noopener'); });
+fetch('content.json?_='+Date.now()).then(function(r){ return r.json(); }).then(function(c){
+  var R=window.TratakRender; R.applyTheme(c.theme,document.documentElement.style);
+  $('#site-top').innerHTML=R.renderNav(c.theme); $('#site-floating').innerHTML=R.renderFloatingButtons(c.contacto);
+  document.body.classList.add('con-nav'); R.bindGlobalInteractions(c.theme); if(window.Shishi) Shishi.montar(c);
+}).catch(function(){});
+})();
+</script>
+</body>
+</html>
