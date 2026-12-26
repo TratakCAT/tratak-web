@@ -2,7 +2,7 @@
 (function (g) {
   'use strict';
   // colores de cada tópico, aclarados para verse sobre la tarjeta oscura
-  var COL = { ldm: '#ef8a5c', vr: '#b494ff', bio: '#6fd08a', nat: '#f3bd4a', '': '#f6efe0' };
+  var COL = { ldm: '#b494ff', vr: '#7cc4f5', bio: '#6fd08a', nat: '#f3bd4a', '': '#f6efe0' };
   var FORMA = '<path d="M50 49c15 0 29 14 29 28 0 11-10 14-18 11-7-2-15-2-22 0-8 3-18 0-18-11 0-14 14-28 29-28z"/><ellipse cx="20" cy="46" rx="9" ry="13" transform="rotate(-24 20 46)"/><ellipse cx="38" cy="26" rx="9" ry="14" transform="rotate(-7 38 26)"/><ellipse cx="62" cy="26" rx="9" ry="14" transform="rotate(7 62 26)"/><ellipse cx="80" cy="46" rx="9" ry="13" transform="rotate(24 80 46)"/>';
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function huella(color) {
@@ -31,5 +31,18 @@
       '<div class="sv-fila"><div><span>' + (listo ? 'Premio listo' : 'Siguiente premio') + '</span><p>' + esc(listo ? t.porCanjear.map(function (p) { return p.titulo; }).join(' · ') : t.siguiente) + '</p><span>' + (t.vuelta > 1 ? 'Vuelta ' + t.vuelta : 'A nombre de') + '</span><p>' + esc(t.nombre) + '</p></div>' +
       '<div class="sv-id">' + qr('https://tratakcat.com/caja#' + t.id) + '<small>' + esc(t.id) + '</small></div></div></article></div>';
   }
-  g.NueveVidas = { COL: COL, esc: esc, huella: huella, rastro: rastro, qr: qr, tarjeta: tarjeta };
+  // La Camada: tarjeta de quien trae personas, con un gatito por cada una
+  var GATO = '<path d="M50 90C27 90 12 76 12 55 12 40 13 22 19 10c9 4 17 10 23 17a45 45 0 0 1 16 0c6-7 14-13 23-17 6 12 7 30 7 45 0 21-15 35-38 35z"/>';
+  function camada(t, nuevos) {
+    var c = t.camada, falta = c.meta - c.lleva, h = '';
+    for (var i = 0; i < c.meta; i++) {
+      var si = i < c.lleva;
+      h += '<li class="' + (nuevos && si && i >= c.lleva - nuevos ? 'nueva' : '') + '"><svg viewBox="0 0 100 100" aria-hidden="true" ' + (si ? 'fill="' + ['#f3bd4a', '#7cc4f5', '#6fd08a'][i % 3] + '"' : 'fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="5 4.5"') + '>' + GATO + (si ? '<g fill="none" stroke="#2b1d4f" stroke-width="4" stroke-linecap="round"><path d="M28 54q6 6 12 0M60 54q6 6 12 0M44 68q6 6 12 0"/></g>' : '') + '</svg></li>';
+    }
+    return '<article class="sv-tarjeta sv-camada"><div class="sv-fila"><div><span>Trae a ' + c.meta + ' personas</span><strong>' + esc(c.nombre) + '</strong></div><div class="sv-num"><b>' + c.lleva + '</b> de ' + c.meta + '</div></div>' +
+      '<ol aria-label="' + c.lleva + ' de ' + c.meta + ' personas">' + h + '</ol>' +
+      '<div class="sv-fila"><div><span>' + (falta ? 'Te falta' + (falta === 1 ? ' 1 persona para' : 'n ' + falta + ' personas para') : 'Premio listo') + '</span><p>' + esc(c.titulo) + '</p>' + (c.porVenir ? '<span>' + (c.porVenir === 1 ? '1 registrada, falta que venga' : c.porVenir + ' registradas, falta que vengan') + '</span>' : '') + '</div>' +
+      '<div class="sv-id">' + qr('https://tratakcat.com/nueve-vidas?r=' + t.ref) + '<small>Tu QR para invitar</small></div></div></article>';
+  }
+  g.NueveVidas = { camada: camada, COL: COL, esc: esc, huella: huella, rastro: rastro, qr: qr, tarjeta: tarjeta };
 })(window);

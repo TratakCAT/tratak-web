@@ -49,6 +49,7 @@ function objetoGoogle(env, m, v) {
     heroImage: img('/images/lealtad/google-' + v.huellas.length + '.png', v.huellas.length + ' de ' + v.meta + ' huellas'),
     textModulesData: [
       { id: 'premio', header: v.porCanjear.length ? 'Premio listo' : 'Siguiente premio', body: v.porCanjear.length ? v.porCanjear.map((p) => p.titulo).join(' · ') : v.siguiente },
+      { id: 'camada', header: v.camada.nombre, body: v.camada.lleva + ' de ' + v.camada.meta + ' personas' },
     ],
     linksModuleData: { uris: [{ id: 'tarjeta', uri: SITIO + '/nueve-vidas#k=' + m.k, description: 'Ver mi tarjeta completa' }, { id: 'exp', uri: SITIO + '/experiencias', description: 'Próximas experiencias' }] },
   };
@@ -138,9 +139,11 @@ export async function applePase(env, m, v, aviso) {
     storeCard: {
       headerFields: [{ key: 'huellas', label: 'HUELLAS', value: n + ' de ' + v.meta, changeMessage: 'Tu tarjeta va en %@ huellas' }],
       secondaryFields: [{ key: 'nombre', label: 'NOMBRE', value: m.nombre }, premio],
+      auxiliaryFields: [{ key: 'camada', label: v.camada.nombre.toUpperCase(), value: v.camada.lleva + ' de ' + v.camada.meta + ' personas', changeMessage: 'Tu camada va en %@' }],
       backFields: [
         ...(aviso ? [{ key: 'aviso', label: 'Aviso', value: aviso, changeMessage: '%@' }] : []),
         ...v.premios.map((p) => ({ key: 'p' + p.n, label: p.n + ' huellas', value: p.titulo + '. ' + p.detalle })),
+        { key: 'premio_camada', label: v.camada.nombre + ': trae a ' + v.camada.meta + ' personas', value: v.camada.titulo + '. ' + v.camada.detalle },
         { key: 'liga', label: 'Mi tarjeta y reglas', value: SITIO + '/nueve-vidas#k=' + m.k },
       ],
     },
