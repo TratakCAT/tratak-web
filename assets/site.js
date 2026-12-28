@@ -391,11 +391,13 @@
   // ---------- hero ----------
   // frase rotativa del hero: cambia cada pocos segundos con un fundido suave (respeta "reducir movimiento")
   function heroFraseHTML(f) { var i = f.lastIndexOf(' '); var pre = i > 0 ? f.slice(0, i + 1) : '', em = i > 0 ? f.slice(i + 1) : f; return esc(pre) + '<em>' + esc(em) + '</em>'; }
+  var HERO_TONOS = ['t-lila', 't-azul', 't-verde'];
+  function heroTono(excluye) { var c = HERO_TONOS.filter(function (t) { return t !== excluye; }); return c[Math.floor(Math.random() * c.length)]; }
   function heroFrase(hero) {
     var fr = hero.title_variantes;
     if (!fr || !fr.length) return esc(hero.title_pre) + '<em>' + esc(hero.title_em) + '</em>';
     var ini = fr[Math.floor(Math.random() * fr.length)];
-    return '<span class="hero-rota" data-frases="' + encodeURIComponent(JSON.stringify(fr)) + '" aria-live="off">' + heroFraseHTML(ini) + '</span>';
+    return '<span class="hero-rota ' + heroTono() + '" data-frases="' + encodeURIComponent(JSON.stringify(fr)) + '" aria-live="off">' + heroFraseHTML(ini) + '</span>';
   }
   var heroRotaOn = false;
   function iniciaHeroRota() {
@@ -410,7 +412,7 @@
       var cand = fr.filter(function (x) { return x !== actual; });
       var nueva = cand[Math.floor(Math.random() * cand.length)];
       el.classList.add('sale');
-      setTimeout(function () { el.innerHTML = heroFraseHTML(nueva); el.classList.remove('sale'); el.classList.add('entra'); setTimeout(function () { el.classList.remove('entra'); }, 700); }, 600);
+      setTimeout(function () { var tono = heroTono((el.className.match(/t-(lila|azul|verde)/) || [])[0]); HERO_TONOS.forEach(function (t) { el.classList.remove(t); }); el.classList.add(tono); el.innerHTML = heroFraseHTML(nueva); el.classList.remove('sale'); el.classList.add('entra'); setTimeout(function () { el.classList.remove('entra'); }, 700); }, 600);
     }, 5200);
   }
   function renderHero(hero) {

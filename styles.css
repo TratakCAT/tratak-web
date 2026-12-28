@@ -830,3 +830,9 @@ footer.wrap{ padding-top:40px; }
 .hero-rota.entra{ animation:heroEntra .7s ease both; }
 @keyframes heroEntra{ from{ opacity:0; filter:blur(8px); transform:translateY(10px); } to{ opacity:1; filter:none; transform:none; } }
 @media (prefers-reduced-motion:reduce){ .hero-rota, .hero-rota.sale, .hero-rota.entra{ transition:none; animation:none; filter:none; transform:none; opacity:1; } }
+
+/* Hero: color de resalte al azar entre lila, azul y verde de la marca */
+.hero-fondo h1 .hero-rota.t-lila em{ color:#dba6f2 !important; }
+.hero-fondo h1 .hero-rota.t-azul em{ color:#98d0f5 !important; }
+.hero-fondo h1 .hero-rota.t-verde em{ color:#7de772 !important; }
+.hero-rota em{ transition:color .6s ease; }
