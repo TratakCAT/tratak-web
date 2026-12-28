@@ -389,6 +389,30 @@
   }
 
   // ---------- hero ----------
+  // frase rotativa del hero: cambia cada pocos segundos con un fundido suave (respeta "reducir movimiento")
+  function heroFraseHTML(f) { var i = f.lastIndexOf(' '); var pre = i > 0 ? f.slice(0, i + 1) : '', em = i > 0 ? f.slice(i + 1) : f; return esc(pre) + '<em>' + esc(em) + '</em>'; }
+  function heroFrase(hero) {
+    var fr = hero.title_variantes;
+    if (!fr || !fr.length) return esc(hero.title_pre) + '<em>' + esc(hero.title_em) + '</em>';
+    var ini = fr[Math.floor(Math.random() * fr.length)];
+    return '<span class="hero-rota" data-frases="' + encodeURIComponent(JSON.stringify(fr)) + '" aria-live="off">' + heroFraseHTML(ini) + '</span>';
+  }
+  var heroRotaOn = false;
+  function iniciaHeroRota() {
+    if (heroRotaOn) return;
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    heroRotaOn = true;
+    setInterval(function () {
+      var el = document.querySelector('.hero-rota'); if (!el || document.hidden) return;
+      var fr; try { fr = JSON.parse(decodeURIComponent(el.getAttribute('data-frases'))); } catch (e) { return; }
+      if (!fr || fr.length < 2) return;
+      var actual = el.textContent.trim();
+      var cand = fr.filter(function (x) { return x !== actual; });
+      var nueva = cand[Math.floor(Math.random() * cand.length)];
+      el.classList.add('sale');
+      setTimeout(function () { el.innerHTML = heroFraseHTML(nueva); el.classList.remove('sale'); el.classList.add('entra'); setTimeout(function () { el.classList.remove('entra'); }, 700); }, 600);
+    }, 5200);
+  }
   function renderHero(hero) {
     if (!hero) return '';
     var estiloInline = '';
@@ -410,7 +434,7 @@
       '</div>';
     var bloques = {
       kicker: '<p class="kicker">' + esc(hero.kicker) + '</p>',
-      titulo: '<h1>' + esc(hero.title_line1) + '<br>' + esc(hero.title_pre) + '<em>' + esc(hero.title_em) + '</em><br>' + esc(hero.title_line3) + '</h1>',
+      titulo: '<h1>' + esc(hero.title_line1) + '<br>' + heroFrase(hero) + '<br>' + esc(hero.title_line3) + '</h1>',
       texto: '<p class="lede">' + esc(hero.lede) + '</p>',
       botones: ctas
     };
@@ -1392,6 +1416,7 @@
   }
 
   function bindGlobalInteractions(theme) {
+    iniciaHeroRota(); setTimeout(iniciaHeroRota, 1200);
     bindAnclas();
     bindMenu();
     bindGankyil();
