@@ -21,3 +21,9 @@
 @media (prefers-reduced-motion:reduce){ .fab-hint,.fab-toggle.fab-pulso{ animation:none; } }
 /* Una sola capa flotante a la vez en celular */
 @media (max-width:700px){ body.fab-hint-on .sh-bubble, body.fab-hint-on .instagram-flotante{ opacity:0 !important; pointer-events:none; } }
+
+/* FAB-ESCRITORIO: ocultar al bajar, mostrar al subir */
+@media (min-width:781px){
+  .whatsapp-flotante, .instagram-flotante, .modo-noche-toggle, .b-sonido{ transition:opacity .25s ease, transform .25s ease; }
+  body.fab-desk-oculto .whatsapp-flotante, body.fab-desk-oculto .instagram-flotante, body.fab-desk-oculto .modo-noche-toggle, body.fab-desk-oculto .b-sonido{ opacity:0 !important; transform:translateY(18px) scale(.9) !important; pointer-events:none !important; }
+}

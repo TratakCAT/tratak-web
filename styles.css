@@ -836,3 +836,9 @@ footer.wrap{ padding-top:40px; }
 .hero-fondo h1 .hero-rota.t-azul em{ color:#98d0f5 !important; }
 .hero-fondo h1 .hero-rota.t-verde em{ color:#7de772 !important; }
 .hero-rota em{ transition:color .6s ease; }
+
+/* FAB-ESCRITORIO: ocultar al bajar, mostrar al subir */
+@media (min-width:781px){
+  .whatsapp-flotante, .instagram-flotante, .modo-noche-toggle, .b-sonido{ transition:opacity .25s ease, transform .25s ease; }
+  body.fab-desk-oculto .whatsapp-flotante, body.fab-desk-oculto .instagram-flotante, body.fab-desk-oculto .modo-noche-toggle, body.fab-desk-oculto .b-sonido{ opacity:0 !important; transform:translateY(18px) scale(.9) !important; pointer-events:none !important; }
+}
