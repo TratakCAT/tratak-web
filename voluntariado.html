@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/icons/icon_16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon_180.png">
 <link rel="manifest" href="/manifest.json">
-<link rel="stylesheet" href="styles.css?v=50">
+<link rel="stylesheet" href="styles.css?v=51">
 <link rel="stylesheet" href="assets/shishi.css?v=40">
 <meta name="apple-mobile-web-app-title" content="TRATAK CAT">
 <meta name="theme-color" content="#2a1b55">
@@ -74,10 +74,12 @@
   .galeria-obra .foto{ margin:0; border-radius:16px; overflow:hidden; background:var(--tk-card); box-shadow:0 6px 18px rgba(60,40,110,.14); }
   .galeria-obra .foto.grande{ grid-column:1 / -1; }
   .galeria-obra img{ display:block; width:100%; height:200px; object-fit:cover; }
+  .galeria-obra.tres{ grid-template-columns:repeat(3,1fr); } .galeria-obra.tres .foto.grande{ grid-column:1 / -1; } .galeria-obra.tres .foto.grande img{ height:min(62vw,380px); } .galeria-obra.tres img{ height:170px; }
+  @media(max-width:620px){ .galeria-obra.tres{ grid-template-columns:1fr 1fr; } .galeria-obra.tres img{ height:190px; } }
   .galeria-obra .grande img{ height:min(62vw,380px); }
   .galeria-obra figcaption{ font-size:14px; line-height:1.4; padding:8px 11px 10px; color:var(--tk-ink); }
   .galeria-obra.tres{ grid-template-columns:repeat(3,1fr); } .galeria-obra.tres img{ height:150px; }
-  @media(max-width:620px){ .galeria-obra.tres{ grid-template-columns:1fr; } .galeria-obra.tres img{ height:190px; } .galeria-obra img{ height:150px; } }
+  @media(max-width:620px){ .galeria-obra.tres{ grid-template-columns:1fr 1fr; } .galeria-obra.tres img{ height:170px; } }
   body.kit-print .galeria-obra{ display:none; }
   .puente{ border:2px dashed var(--tk-mor); }
   details.faq{ border-top:1px solid var(--tk-linea); padding:10px 0; } details.faq summary{ cursor:pointer; font-weight:700; min-height:32px; }
@@ -116,7 +118,7 @@
 <div class="app">
 
   <header class="hero" id="inicio">
-    <img class="fondo vol-hero-img" src="images/arquitectura/mesa-modulos-equipo.jpg" alt="" loading="eager">
+    <img class="fondo vol-hero-img" src="images/exp/estanque.jpg" alt="" loading="eager">
     <div class="hero-in">
       <span class="tag">Voluntariado · Estancias</span>
       <h1>Aprende haciendo, <em>aporta</em> y quédate a dormir.</h1>
@@ -126,8 +128,22 @@
   </header>
 
   <nav class="anclas" aria-label="Secciones">
-    <a href="#como">Cómo funciona</a><a href="#areas">Áreas</a><a href="#modalidades">Modalidades</a><a href="#dormir">Dónde dormir</a><a href="#acuerdo">Acuerdo</a><a href="#postular">Postular</a>
+    <a href="#lugar">El lugar</a><a href="#como">Cómo funciona</a><a href="#areas">Áreas</a><a href="#modalidades">Modalidades</a><a href="#dormir">Dónde dormir</a><a href="#acuerdo">Acuerdo</a><a href="#postular">Postular</a>
   </nav>
+
+  <section class="card" id="lugar">
+    <span class="tag">El lugar</span>
+    <h2>Trabajas rodeado de árboles, no de pantallas.</h2>
+    <p>El bosque y los terrenos de El Capricho son parte del aula: ahí se prepara el barro, se seca la materia, se cuida el terreno y se descansa bajo la sombra.</p>
+    <div class="galeria-obra tres">
+      <figure class="foto grande"><img src="images/exp/estanque.jpg" alt="Estanque rodeado de árboles en El Capricho" loading="lazy" style="object-position:center 60%"><figcaption>El estanque y la vegetación que cuidamos entre todos.</figcaption></figure>
+      <figure class="foto"><img src="images/exp/campo.jpg" alt="Zona de trabajo al aire libre bajo los árboles" loading="lazy"><figcaption>Zona de trabajo al aire libre.</figcaption></figure>
+      <figure class="foto"><img src="images/exp/entrada.jpg" alt="Entrada al terreno con letrero" loading="lazy"><figcaption>Entrada al terreno.</figcaption></figure>
+      <figure class="foto"><img src="images/exp/sendero.jpg" alt="Claro con troncos para sentarse" loading="lazy"><figcaption>Claros para descansar y convivir.</figcaption></figure>
+      <figure class="foto"><img src="images/exp/bienvenida.jpg" alt="Camino de tierra entre árboles" loading="lazy"><figcaption>Los caminos que recorres a diario.</figcaption></figure>
+      <figure class="foto"><img src="images/exp/deshidratador.jpg" alt="Deshidratador de plantas bajo una palapa" loading="lazy"><figcaption>Secado de plantas y materia.</figcaption></figure>
+    </div>
+  </section>
 
   <section class="card puente" id="como">
     <span class="borrador">Borrador de condiciones · se confirma contigo</span>
