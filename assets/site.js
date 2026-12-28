@@ -599,9 +599,9 @@
   // ---------- gankyil (la espiral triple de Shishi) ----------
   var SHISHI_CFG = {};
   var GK_BRAZOS = [
-    { id: 'contemplacion', color: '#9fcbec', claro: '#c4e0f5', nombre: 'Diseño en Realidad Virtual', pilar: 'Contemplación', desc: 'percepción · mente', re: /\bVR\b|realidad virtual/i },
-    { id: 'tecnologia', color: '#c0a2ec', claro: '#d9c8f6', nombre: 'Impresión 3D LDM', pilar: 'Tecnología', desc: 'técnica · palabra', re: /\bLDM\b|impresi[oó]n 3d/i },
-    { id: 'materialidad', color: '#b9edb2', claro: '#d6f5d1', nombre: 'Cultura Biomaterial', pilar: 'Materialidad', desc: 'materia · cuerpo', re: /biomaterial/i }
+    { id: 'contemplacion', color: '#9fcbec', claro: '#c4e0f5', foto: '/images/plan/vr-visor.jpg', nombre: 'Diseño en Realidad Virtual', pilar: 'Contemplación', desc: 'percepción · mente', re: /\bVR\b|realidad virtual/i },
+    { id: 'tecnologia', color: '#c0a2ec', claro: '#d9c8f6', foto: '/images/plan/ldm-impresion.jpg', nombre: 'Impresión 3D LDM', pilar: 'Tecnología', desc: 'técnica · palabra', re: /\bLDM\b|impresi[oó]n 3d/i },
+    { id: 'materialidad', color: '#b9edb2', claro: '#d6f5d1', foto: '/images/plan/bio-placas.jpg', nombre: 'Cultura Biomaterial', pilar: 'Materialidad', desc: 'materia · cuerpo', re: /biomaterial/i }
   ];
   var GK_TEXTOS = {
     clases: '6',
@@ -701,7 +701,7 @@
   function gankyilBloque(s) {
     if (s.gankyil === false) return '';
     var leyenda = GK_BRAZOS.map(function (b) {
-      return '<li class="gk-item" data-brazo="' + b.id + '" tabindex="0"><i style="background:' + b.color + '"></i><span><strong>' + esc(b.nombre) + '</strong><small>' + esc(b.pilar) + ' · ' + esc(b.desc) + '</small>' + gkPuntosFilas(b.color) + '</span></li>';
+      return '<li class="gk-item" data-brazo="' + b.id + '" tabindex="0"><i style="background:' + b.color + '"></i><span>' + (b.foto ? '<img class="gk-foto" loading="lazy" src="' + b.foto + '" alt="">' : '') + '<strong>' + esc(b.nombre) + '</strong><small>' + esc(b.pilar) + ' · ' + esc(b.desc) + '</small>' + gkPuntosFilas(b.color) + '</span></li>';
     }).join('');
     return '<div class="gk-wrap" data-gk>' +
       '<div class="gk-svg">' + gankyilSVG({ interactivo: true }) + '</div>' +

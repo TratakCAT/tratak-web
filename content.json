@@ -26,7 +26,7 @@
       "botones"
     ],
     "fuente_titulo": "",
-    "title_em": "dirección.",
+    "title_em": "rumbo.",
     "kicker": "Escuela-laboratorio · Guadalajara · En línea ",
     "botones": [
       {
@@ -46,7 +46,7 @@
     "title_line3": "",
     "lede": "Contempla, biofabrica y diseña con materia viva: biomateriales, impresión 3D y realidad virtual.",
     "image": "/images/hero-pieza.jpg",
-    "title_pre": "Démosle "
+    "title_pre": "Dale "
   },
   "secciones": [
     {
@@ -82,7 +82,7 @@
           "title": "Diseño en Realidad Virtual",
           "meta": "Presencial / En línea / Híbrido · 6 sesiones + 3 mentorías (13.5 hrs)",
           "price": "Consultar precio",
-          "imagen": "",
+          "imagen": "/images/plan/vr-visor.jpg",
           "clases": [
             {
               "titulo": "Introducción al espacio virtual",
@@ -115,7 +115,7 @@
           "title": "Cultura Biomaterial",
           "meta": "Presencial / En línea / Híbrido · 6 sesiones + 3 mentorías (13.5 hrs)",
           "price": "Consultar precio",
-          "imagen": "",
+          "imagen": "/images/plan/bio-placas.jpg",
           "clases": [
             {
               "titulo": "Lenguaje bio",
@@ -169,7 +169,7 @@
           "title": "Impresión 3D LDM",
           "meta": "Presencial / En línea / Híbrido · 6 sesiones + 3 mentorías (13.5 hrs)",
           "price": "Consultar precio",
-          "imagen": "",
+          "imagen": "/images/plan/ldm-impresion.jpg",
           "clases": [
             {
               "titulo": "Materia prima",
