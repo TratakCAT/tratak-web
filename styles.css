@@ -815,3 +815,11 @@ footer.wrap{ padding-top:40px; }
 .foot-grid .brand{ font-family:'Fraunces',serif; font-size:22px; }
 .stat .l{ font-size:14px; }
 .stat .n small, .stat .n .u{ font-size:14px; }
+
+/* Plan: foto de lo que se hace sobre cada tópico */
+.gk-foto{ display:block; width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:12px; margin:0 0 8px; box-shadow:0 4px 14px rgba(20,12,45,.22); }
+.gk-item > span{ min-width:0; flex:1; }
+.plan-item.plan-tile .plan-item-img{ width:100%; height:auto; aspect-ratio:16/9; margin-bottom:10px; }
+.plan-item.plan-tile .plan-item-img img{ border-radius:14px !important; }
+.plan-item.plan-tile{ flex-direction:column; align-items:stretch; }
+@media (min-width:781px){ .gk-foto{ max-width:280px; } }
