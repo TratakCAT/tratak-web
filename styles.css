@@ -823,3 +823,10 @@ footer.wrap{ padding-top:40px; }
 .plan-item.plan-tile .plan-item-img img{ border-radius:14px !important; }
 .plan-item.plan-tile{ flex-direction:column; align-items:stretch; }
 @media (min-width:781px){ .gk-foto{ max-width:280px; } }
+
+/* Hero: frase rotativa */
+.hero-rota{ display:inline-block; min-height:1.1em; vertical-align:top; transition:opacity .55s ease, filter .55s ease, transform .55s ease; }
+.hero-rota.sale{ opacity:0; filter:blur(8px); transform:translateY(-8px); }
+.hero-rota.entra{ animation:heroEntra .7s ease both; }
+@keyframes heroEntra{ from{ opacity:0; filter:blur(8px); transform:translateY(10px); } to{ opacity:1; filter:none; transform:none; } }
+@media (prefers-reduced-motion:reduce){ .hero-rota, .hero-rota.sale, .hero-rota.entra{ transition:none; animation:none; filter:none; transform:none; opacity:1; } }
