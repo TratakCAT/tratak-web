@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon_32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon_180.png">
-<link rel="stylesheet" href="assets/nueve-vidas.css?v=2">
+<link rel="stylesheet" href="assets/nueve-vidas.css?v=3">
 <meta name="apple-mobile-web-app-title" content="Caja CAT">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#ece6f7">
@@ -24,6 +24,7 @@
   .lista{ list-style:none; margin:10px 0 0; padding:0; } .lista>li{ border-top:1px solid var(--lin); padding:11px 0; display:flex; justify-content:space-between; align-items:center; gap:12px; } .lista button.fila{ all:unset; cursor:pointer; flex:1; min-width:0; } .lista b,.premio b{ display:block; } .lista .n{ font-family:Georgia,serif; font-size:21px; white-space:nowrap; }
   #cam{ position:relative; border-radius:18px; overflow:hidden; background:var(--osc); margin-bottom:14px; } #cam video{ display:block; width:100%; max-height:56vh; object-fit:cover; }
   .ficha{ background:var(--osc); color:#f6efe0; border-radius:22px; padding:20px 18px 14px; } .ficha .s{ color:#bea8f0; } .ficha .cab{ display:flex; justify-content:space-between; gap:10px; align-items:baseline; }
+  .ficha.gat{ background:#4a2f86; } .ficha.gat .sv-gatos{ max-width:290px; margin:14px auto; } .ficha.gat .s{ color:#d9c8ff; }
   .ops{ display:flex; flex-wrap:wrap; gap:8px; margin:8px 0 4px; } .ops button:not(.btn){ border:1.5px solid rgba(36,31,24,.4); background:#fff; border-radius:12px; padding:11px 13px; font:inherit; font-weight:600; cursor:pointer; color:var(--ink); } .ops button[aria-pressed=true]:not(.btn){ background:var(--mor); border-color:var(--mor); color:#fff; }
   .premio{ background:#d9f7d3; border-radius:14px; padding:13px 14px; margin-top:12px; display:flex; justify-content:space-between; align-items:center; gap:12px; }
   .av{ border-radius:12px; padding:12px 14px; margin:12px 0; background:#fff; } .av.mal{ background:#fbe1dd; } .av.bien{ background:#d9f7d3; }
@@ -45,7 +46,7 @@
   </section>
 </div>
 <script src="assets/vendor/qrcode.js"></script>
-<script src="assets/nueve-vidas.js?v=2"></script>
+<script src="assets/nueve-vidas.js?v=3"></script>
 <script>
 (function(){
 var $=function(i){ return document.getElementById(i); }, S=window.NueveVidas, esc=S.esc, TK='tratak-caja', tok='', D=null, sel=null, tab='sellar', act='clase', tema='', cam=null;
@@ -80,7 +81,7 @@ function vFicha(){ var m=busca(sel);
   return '<button class="btn ch sec" data-a="otra" style="margin-bottom:12px">Volver a la lista</button><div class="ficha"><div class="cab"><h3>'+esc(m.nombre)+'</h3><span>'+m.huellas.length+' de '+m.meta+'</span></div><span class="s">'+m.id+' · '+(m.vuelta>1?'vuelta '+m.vuelta+' · ':'')+(m.visitas===1?'1 visita':m.visitas+' visitas')+(m.wallet.length?' · '+m.wallet.join(' y ')+' Wallet':'')+'</span>'+S.rastro(m)+'</div>'+
   m.porCanjear.map(function(p){ return '<div class="premio"><div><b>'+esc(p.titulo)+'</b><span class="s">Vence el '+fecha(p.vence)+'</span></div><button class="btn ch" data-a="canje" data-p="'+p.id+'">Entregar</button></div>'; }).join('')+
   '<h2>¿A qué vino hoy?</h2><div class="ops">'+D.cfg.actividades.map(function(a){ return '<button data-act="'+a.id+'" aria-pressed="'+(a.id===act)+'">'+esc(a.nombre)+(a.huellas>1?' (+'+a.huellas+')':'')+'</button>'; }).join('')+'</div><p class="s" style="margin:12px 0 0">Tema</p><div class="ops">'+D.cfg.topicos.map(function(t){ return '<button data-tema="'+t.id+'" aria-pressed="'+(t.id===tema)+'">'+esc(t.nombre)+'</button>'; }).join('')+'</div><button class="btn g" data-a="huella" style="margin-top:14px">Poner huella</button>'+
-  '<h2>'+esc(m.camada.nombre)+'</h2><p>'+m.camada.lleva+' de '+m.camada.meta+' personas'+(m.camada.porVenir?' · '+m.camada.porVenir+' por venir':'')+(m.camada.total>=m.camada.meta?' · '+m.camada.total+' en total':'')+'</p>'+(m.invitadoPor?'<p class="s">Le invitó '+esc(m.invitadoPor)+'.</p>':!m.visitas&&D.miembros.length>1?'<form id="f-inv"><label class="c" for="i-r">¿Quién le invitó?</label>'+eligeQuien('i-r',m.id)+'<p class="s" style="margin-top:6px">Anótalo antes de ponerle su primera huella.</p><button class="btn ch sec">Guardar</button></form>':'')+
+  '<h2>'+esc(m.camada.nombre)+'</h2><div class="ficha gat"><div class="cab"><h3>Personas que trajo</h3><span>'+m.camada.lleva+' de '+m.camada.meta+'</span></div>'+S.gatos(m.camada)+(m.camada.porVenir?'<span class="s">'+m.camada.porVenir+(m.camada.porVenir===1?' registrada, falta que venga':' registradas, falta que vengan')+'</span>':'')+'</div><button class="btn g" data-a="camada" style="margin-top:14px">Sumar una persona</button><p class="s" style="margin-top:8px">Si se registró con su enlace, no la sumes: cuenta sola al ponerle su primera huella.</p>'+(m.camada.manual?'<button class="btn ch sec" data-a="menos">Quitar la última que sumaste</button>':'')+(m.invitadoPor?'<p class="s">Le invitó '+esc(m.invitadoPor)+'.</p>':!m.visitas&&D.miembros.length>1?'<form id="f-inv"><label class="c" for="i-r">¿Quién le invitó?</label>'+eligeQuien('i-r',m.id)+'<p class="s" style="margin-top:6px">Anótalo antes de ponerle su primera huella.</p><button class="btn ch sec">Guardar</button></form>':'')+
   '<h2>Tarjeta</h2><div class="ops"><a class="btn ch sec" target="_blank" rel="noopener" href="'+esc(wa(m,'Hola '+n1(m)+', aquí está tu tarjeta Nueve Vidas de TRATAK CAT: '+liga(m)))+'">Mandarle su tarjeta</a><button class="btn ch sec" data-a="deshacer">Quitar última huella</button></div><ul class="lista">'+m.historia.map(function(h){ return '<li><span>'+esc(nomAct(h.tipo))+(h.topico?' · '+esc(nomTema(h.topico)):'')+'</span><span class="s">'+fecha(h.f)+(h.por?' · '+esc(h.por):'')+'</span></li>'; }).join('')+'</ul><button class="btn pel" data-a="borrar">Borrar a esta persona y sus datos</button>'; }
 function vVolver(){
   var si=D.miembros.filter(function(m){ return m.avisos; }), prem=D.miembros.filter(function(m){ return m.porCanjear.length; }), fr=si.filter(function(m){ return m.ultima&&dias(m.ultima)>=30; }), cero=si.filter(function(m){ return !m.ultima&&dias(m.alta)>=7; });
@@ -105,6 +106,8 @@ document.addEventListener('click',function(ev){ var b=ev.target.closest('button'
   else if(x.act){ act=x.act; pinta(); } else if(x.tema){ tema=tema===x.tema?'':x.tema; pinta(); }
   else if(x.a==='otra'){ sel=null; di(''); pinta(); } else if(x.a==='cam'){ if(cam) paraCam(); else iniciaCam(); }
   else if(x.a==='huella'){ b.disabled=true; op({op:'huella',id:sel,tipo:act,topico:tema},function(r){ di(r.gano?'¡Ganó un premio! '+r.gano.titulo:'Huella puesta. '+r.miembro.nombre+' lleva '+r.miembro.huellas.length+' de '+r.miembro.meta+'.'); window.scrollTo(0,0); }).then(function(){ b.disabled=false; }); }
+  else if(x.a==='camada'){ b.disabled=true; op({op:'camada',id:sel},function(r){ di(r.gano?'¡Completó su camada! '+r.gano.titulo:'Persona sumada. La Camada va en '+r.miembro.camada.lleva+' de '+r.miembro.camada.meta+'.'); window.scrollTo(0,0); }).then(function(){ b.disabled=false; }); }
+  else if(x.a==='menos'){ if(confirm('¿Quitar a la última persona que sumaste a mano?')) op({op:'camada',id:sel,quitar:true},function(){ di('Persona retirada.'); }); }
   else if(x.a==='canje'){ if(confirm('¿Entregar este premio ahora?')) op({op:'canje',id:sel,premio:x.p},function(){ di('Premio entregado.'); }); }
   else if(x.a==='deshacer'){ if(confirm('¿Quitar la última huella?')) op({op:'deshacer',id:sel},function(){ di('Huella retirada.'); }); }
   else if(x.a==='borrar'){ if(confirm('Se borran sus datos, huellas y premios. No se puede deshacer. ¿Continuar?')) op({op:'borrar',id:sel},function(){ sel=null; di('Datos borrados.'); }); }

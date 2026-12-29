@@ -49,31 +49,53 @@ function objetoGoogle(env, m, v) {
     heroImage: img('/images/lealtad/google-' + v.huellas.length + '.png', v.huellas.length + ' de ' + v.meta + ' huellas'),
     textModulesData: [
       { id: 'premio', header: v.porCanjear.length ? 'Premio listo' : 'Siguiente premio', body: v.porCanjear.length ? v.porCanjear.map((p) => p.titulo).join(' · ') : v.siguiente },
-      { id: 'camada', header: v.camada.nombre, body: v.camada.lleva + ' de ' + v.camada.meta + ' personas' },
     ],
     linksModuleData: { uris: [{ id: 'tarjeta', uri: SITIO + '/nueve-vidas#k=' + m.k, description: 'Ver mi tarjeta completa' }, { id: 'exp', uri: SITIO + '/experiencias', description: 'Próximas experiencias' }] },
   };
 }
-export async function googleGuardar(env, m, v) {
+// La Camada es un segundo pase: su QR sirve para invitar.
+const gClaseC = (env) => env.GOOGLE_WALLET_ISSUER + '.la_camada';
+const invita = (m) => SITIO + '/nueve-vidas?r=' + m.ref;
+const estadoCamada = (c) => { const f = c.meta - c.lleva; return f ? 'Te falta' + (f === 1 ? ' 1 persona' : 'n ' + f + ' personas') : 'Premio listo'; };
+function objetoCamada(env, m, v) {
+  const c = v.camada;
+  return {
+    id: env.GOOGLE_WALLET_ISSUER + '.lc_' + m.id, classId: gClaseC(env), state: 'ACTIVE', accountId: m.id, accountName: m.nombre,
+    loyaltyPoints: { label: 'Personas', balance: { string: c.lleva + ' de ' + c.meta } },
+    barcode: { type: 'QR_CODE', value: invita(m), alternateText: 'QR para invitar' },
+    heroImage: img('/images/lealtad/google-c' + c.lleva + '.png', c.lleva + ' de ' + c.meta + ' personas'),
+    textModulesData: [{ id: 'premio', header: estadoCamada(c), body: c.titulo + '. ' + c.detalle }],
+    linksModuleData: { uris: [{ id: 'invitar', uri: invita(m), description: 'Mi enlace para invitar' }, { id: 'tarjeta', uri: SITIO + '/nueve-vidas#k=' + m.k, description: 'Ver mis tarjetas' }] },
+  };
+}
+async function googleClase(env, id, nombre, color) {
   const clase = {
-    id: gClase(env), issuerName: 'TRATAK CAT', programName: v.programa, countryCode: 'MX', reviewStatus: 'UNDER_REVIEW',
-    hexBackgroundColor: '#1f1a2b', programLogo: img('/images/lealtad/logo-google.png', 'TRATAK CAT'),
+    id, issuerName: 'TRATAK CAT', programName: nombre, countryCode: 'MX', reviewStatus: 'UNDER_REVIEW',
+    hexBackgroundColor: color, programLogo: img('/images/lealtad/logo-google.png', 'TRATAK CAT'),
     multipleDevicesAndHoldersAllowedStatus: 'ONE_USER_ALL_DEVICES',
   };
-  let r = await google(env, 'GET', 'loyaltyClass/' + clase.id);
+  let r = await google(env, 'GET', 'loyaltyClass/' + id);
   if (r.status === 404) r = await google(env, 'POST', 'loyaltyClass', clase);
   if (!r.ok) throw new Error('Google Wallet no pudo crear el programa (' + r.status + ').');
-  const o = objetoGoogle(env, m, v);
-  r = await google(env, 'POST', 'loyaltyObject', o);
-  if (r.status === 409) r = await google(env, 'PUT', 'loyaltyObject/' + o.id, o);
-  if (!r.ok) throw new Error('Google Wallet no pudo crear tu tarjeta (' + r.status + ').');
+}
+export async function googleGuardar(env, m, v) { // un solo toque guarda las dos tarjetas
+  await googleClase(env, gClase(env), v.programa, '#1f1a2b');
+  await googleClase(env, gClaseC(env), v.camada.nombre, '#4a2f86');
+  const objetos = [objetoGoogle(env, m, v), objetoCamada(env, m, v)];
+  for (const o of objetos) {
+    let r = await google(env, 'POST', 'loyaltyObject', o);
+    if (r.status === 409) r = await google(env, 'PUT', 'loyaltyObject/' + o.id, o);
+    if (!r.ok) throw new Error('Google Wallet no pudo crear tu tarjeta (' + r.status + ').');
+  }
   const cuenta = JSON.parse(env.GOOGLE_WALLET_CUENTA);
-  const jwt = await jwtGoogle(cuenta, { iss: cuenta.client_email, aud: 'google', typ: 'savetowallet', iat: Math.floor(Date.now() / 1000), origins: [SITIO], payload: { loyaltyObjects: [{ id: o.id, classId: o.classId }] } });
+  const jwt = await jwtGoogle(cuenta, { iss: cuenta.client_email, aud: 'google', typ: 'savetowallet', iat: Math.floor(Date.now() / 1000), origins: [SITIO], payload: { loyaltyObjects: objetos.map((o) => ({ id: o.id, classId: o.classId })) } });
   return 'https://pay.google.com/gp/v/save/' + jwt;
 }
 export async function googleActualizar(env, m, v) {
-  const r = await google(env, 'PATCH', 'loyaltyObject/' + gId(env, m), { ...objetoGoogle(env, m, v), notifyPreference: 'NOTIFY_ON_UPDATE' });
-  if (!r.ok) throw new Error('Google Wallet ' + r.status);
+  for (const o of [objetoGoogle(env, m, v), objetoCamada(env, m, v)]) {
+    const r = await google(env, 'PATCH', 'loyaltyObject/' + o.id, { ...o, notifyPreference: 'NOTIFY_ON_UPDATE' });
+    if (!r.ok && r.status !== 404) throw new Error('Google Wallet ' + r.status);
+  }
 }
 export async function googleAviso(env, titulo, texto) {
   const r = await google(env, 'POST', 'loyaltyClass/' + gClase(env) + '/addMessage', { message: { id: 'a' + Date.now(), header: titulo, body: texto, messageType: 'TEXT_AND_NOTIFY' } });
@@ -127,24 +149,26 @@ export function zip(archivos) { // sin compresión: basta para un .pkpass
   f.setUint32(0, 0x06054b50, true); f.setUint16(8, archivos.length, true); f.setUint16(10, archivos.length, true); f.setUint32(12, cd.length, true); f.setUint32(16, pos, true);
   return junta(...partes, cd, new Uint8Array(f.buffer));
 }
-export async function applePase(env, m, v, aviso) {
-  const n = v.huellas.length;
+export async function applePase(env, m, v, aviso, cual = 'vidas') {
+  const camada = cual === 'camada', c = v.camada, n = camada ? 'c' + c.lleva : v.huellas.length;
   const premio = v.porCanjear.length ? { key: 'premio', label: 'PREMIO LISTO', value: v.porCanjear[0].titulo } : { key: 'premio', label: 'SIGUIENTE PREMIO', value: v.siguiente };
+  const nombre = { key: 'nombre', label: 'NOMBRE', value: m.nombre }, liga = { key: 'liga', label: 'Mis tarjetas y reglas', value: SITIO + '/nueve-vidas#k=' + m.k };
   const pase = {
-    formatVersion: 1, passTypeIdentifier: env.APPLE_PASS_TYPE_ID, teamIdentifier: env.APPLE_TEAM_ID, serialNumber: m.id,
+    formatVersion: 1, passTypeIdentifier: env.APPLE_PASS_TYPE_ID, teamIdentifier: env.APPLE_TEAM_ID, serialNumber: m.id + (camada ? 'C' : ''),
     webServiceURL: SITIO + '/api/lealtad/apple/', authenticationToken: m.tok,
-    organizationName: 'TRATAK CAT', description: 'Tarjeta ' + v.programa + ' de TRATAK CAT', logoText: v.programa,
-    foregroundColor: 'rgb(246,239,224)', labelColor: 'rgb(190,168,240)', backgroundColor: 'rgb(31,26,43)',
-    barcodes: [{ format: 'PKBarcodeFormatQR', message: SITIO + '/caja#' + m.id, messageEncoding: 'iso-8859-1', altText: m.id }],
-    storeCard: {
+    organizationName: 'TRATAK CAT', description: 'Tarjeta ' + (camada ? c.nombre : v.programa) + ' de TRATAK CAT', logoText: camada ? c.nombre : v.programa,
+    foregroundColor: 'rgb(246,239,224)', labelColor: camada ? 'rgb(217,200,255)' : 'rgb(190,168,240)', backgroundColor: camada ? 'rgb(74,47,134)' : 'rgb(31,26,43)',
+    barcodes: [{ format: 'PKBarcodeFormatQR', message: camada ? invita(m) : SITIO + '/caja#' + m.id, messageEncoding: 'iso-8859-1', altText: camada ? 'QR para invitar' : m.id }],
+    storeCard: camada ? {
+      headerFields: [{ key: 'personas', label: 'PERSONAS', value: c.lleva + ' de ' + c.meta, changeMessage: 'Tu camada va en %@' }],
+      secondaryFields: [nombre, { key: 'premio', label: estadoCamada(c).toUpperCase(), value: c.titulo }],
+      backFields: [{ key: 'detalle', label: 'Trae a ' + c.meta + ' personas', value: c.titulo + '. ' + c.detalle }, { key: 'invitar', label: 'Mi enlace para invitar', value: invita(m) }, liga],
+    } : {
       headerFields: [{ key: 'huellas', label: 'HUELLAS', value: n + ' de ' + v.meta, changeMessage: 'Tu tarjeta va en %@ huellas' }],
-      secondaryFields: [{ key: 'nombre', label: 'NOMBRE', value: m.nombre }, premio],
-      auxiliaryFields: [{ key: 'camada', label: v.camada.nombre.toUpperCase(), value: v.camada.lleva + ' de ' + v.camada.meta + ' personas', changeMessage: 'Tu camada va en %@' }],
+      secondaryFields: [nombre, premio],
       backFields: [
         ...(aviso ? [{ key: 'aviso', label: 'Aviso', value: aviso, changeMessage: '%@' }] : []),
-        ...v.premios.map((p) => ({ key: 'p' + p.n, label: p.n + ' huellas', value: p.titulo + '. ' + p.detalle })),
-        { key: 'premio_camada', label: v.camada.nombre + ': trae a ' + v.camada.meta + ' personas', value: v.camada.titulo + '. ' + v.camada.detalle },
-        { key: 'liga', label: 'Mi tarjeta y reglas', value: SITIO + '/nueve-vidas#k=' + m.k },
+        ...v.premios.map((p) => ({ key: 'p' + p.n, label: p.n + ' huellas', value: p.titulo + '. ' + p.detalle })), liga,
       ],
     },
   };
@@ -161,6 +185,8 @@ export async function applePase(env, m, v, aviso) {
   archivos.push(['manifest.json', manifiesto], ['signature', await firmaPKCS7(manifiesto, env.APPLE_CERT, env.APPLE_KEY, env.APPLE_WWDR)]);
   return zip(archivos);
 }
+// Los dos pases en un solo archivo: el iPhone ofrece agregarlos juntos.
+export const applePaquete = async (env, m, v, aviso) => zip([['nueve-vidas.pkpass', await applePase(env, m, v, aviso)], ['la-camada.pkpass', await applePase(env, m, v, aviso, 'camada')]]);
 let aToken = null;
 export async function appleAvisar(env, dispositivo) { // toque silencioso: el iPhone vuelve a pedir la tarjeta
   const ahora = Math.floor(Date.now() / 1000);
