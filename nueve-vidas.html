@@ -34,7 +34,8 @@
   .premios .n{ font-family:Georgia,serif; font-size:40px; line-height:1; color:var(--tk-mor); }
   .ley{ display:flex; flex-wrap:wrap; gap:6px 16px; margin:4px 0 0; padding:0; list-style:none; font-size:14.5px; } .ley li{ display:flex; align-items:center; gap:6px; } .ley svg{ width:18px; height:18px; }
   .app details{ border-top:1px solid rgba(36,31,24,.15); padding:13px 0; } .app details:first-child{ border-top:0; padding-top:0; } .app details:last-child{ padding-bottom:0; } .app summary{ cursor:pointer; font-weight:700; font-size:16px; } .app details ul{ margin:10px 0 0; padding-left:20px; font-size:15.5px; line-height:1.5; } .app details li{ margin-bottom:6px; } .app .card details p{ font-size:15.5px; margin:10px 0 0; }
-  .app > p.ejemplo{ text-align:center; font-weight:600; font-size:14.5px; margin:12px 0 0; }
+  .app #info-camada{ margin-top:44px; } .app h2.aparte{ font-size:clamp(30px,8vw,40px); } .app p.aparte{ margin:0 0 16px; font-size:16.5px; line-height:1.5; color:var(--tk-ink); }
+  .app p.ejemplo{ text-align:center; font-weight:600; font-size:14.5px; margin:12px 0 0; }
   :focus-visible{ outline:3px solid var(--tk-mor); outline-offset:2px; }
   [hidden]{ display:none !important; }
 </style>
@@ -57,7 +58,7 @@
   <div id="camada" aria-live="polite" hidden></div>
   <section class="card" id="invitar" hidden>
     <h2>Trae a tu camada</h2>
-    <p>Comparte tu enlace. Quien se registra con él empieza con una huella de regalo, y cuenta para ti cuando paga y toma su primer curso.</p>
+    <p>Comparte tu enlace. Quien se registra con él empieza con una huella de regalo, y cuenta para ti cuando paga y toma su primer curso. <span id="inv-detalle"></span></p>
     <button class="btn" id="b-invitar" type="button">Invitar por WhatsApp</button>
     <button class="btn sec" id="b-copiar" type="button">Compartir mi enlace</button>
   </section>
@@ -88,9 +89,18 @@
     <ul class="premios" id="premios"></ul>
     <p style="margin-top:6px">El color de cada huella es lo que aprendiste ese día:</p>
     <ul class="ley" id="ley"></ul>
-    <h2 style="margin-top:28px" id="c-nombre"></h2>
-    <p>Tu otra tarjeta. Por cada <span id="c-meta"></span> personas nuevas que traigas, ganas:</p>
-    <h3 id="c-titulo"></h3><p id="c-detalle"></p>
+  </section>
+
+  <section id="info-camada" hidden>
+    <h2 class="aparte" id="c-nombre"></h2>
+    <p class="aparte">Tu segunda tarjeta es para cuando traes personas. Viene incluida con la primera.</p>
+    <div id="c-tarjeta"></div>
+    <p class="ejemplo">Así se ve con dos personas</p>
+    <div class="card">
+      <h3>Trae a <span id="c-meta"></span> personas y gana</h3>
+      <p><strong id="c-titulo"></strong>. <span id="c-detalle"></span></p>
+      <p>Cada persona cuenta cuando se registra con tu enlace, paga y toma su primer curso. Ella también gana: empieza con una huella de regalo.</p>
+    </div>
   </section>
 
   <section class="card" id="reglas" hidden>
@@ -129,7 +139,7 @@ function muestra(d){
   delete d.k; if(t&&JSON.stringify(t)===JSON.stringify(d)) return;
   var nuevas=!t?0:d.vuelta>t.vuelta?d.huellas.length:Math.max(0,d.huellas.length-t.huellas.length), gatos=t&&t.camada&&d.camada?Math.max(0,d.camada.lleva-t.camada.lleva):0; t=d;
   $('tarjeta').innerHTML=S.tarjeta(d,nuevas); $('mia').hidden=false; $('alta').hidden=true; $('ejemplo').hidden=true;
-  if(d.camada){ $('camada').innerHTML=S.camada(d,gatos); $('camada').hidden=$('invitar').hidden=false; }
+  if(d.camada){ $('camada').innerHTML=S.camada(d,gatos); $('camada').hidden=$('invitar').hidden=false; $('info-camada').hidden=true; }
   $('titulo').textContent='Hola, '+d.nombre.split(' ')[0]+'.'; $('intro').textContent='Enseña este código al llegar y te ponemos tu huella.';
   if(cfg.wallets){ var ua=navigator.userAgent, ios=/iPhone|iPad|iPod/.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints>1), and=/Android/.test(ua);
     $('b-apple').hidden=!cfg.wallets.apple||and; if(!DEMO) $('b-apple').href='/api/lealtad/pase.pkpass?k='+k; $('b-google').hidden=!cfg.wallets.google||ios; }
@@ -139,7 +149,8 @@ function pintaInfo(){
   $('premios').innerHTML=cfg.premios.map(function(p){ return '<li><span class="n" aria-label="'+p.n+' huellas">'+p.n+'</span><div><h3>'+S.esc(p.titulo)+'</h3><p>'+S.esc(p.detalle)+'</p></div></li>'; }).join('');
   $('ley').innerHTML=cfg.topicos.map(function(x){ return '<li>'+S.huella(x.color)+S.esc(x.nombre)+'</li>'; }).join('');
   $('topico').innerHTML+=cfg.topicos.map(function(x){ return '<option value="'+x.id+'">'+S.esc(x.nombre)+'</option>'; }).join('');
-  $('r-dias').textContent=cfg.vigencia_premio_dias; $('c-nombre').textContent=cfg.camada.nombre; $('c-meta').textContent=cfg.camada.meta; $('c-titulo').textContent=cfg.camada.titulo; $('c-detalle').textContent=cfg.camada.detalle; $('info').hidden=$('reglas').hidden=false;
+  $('r-dias').textContent=cfg.vigencia_premio_dias; $('c-nombre').textContent=cfg.camada.nombre; $('inv-detalle').textContent='Con '+cfg.camada.meta+' ganas: '+cfg.camada.detalle.charAt(0).toLowerCase()+cfg.camada.detalle.slice(1); $('c-meta').textContent=cfg.camada.meta; $('c-titulo').textContent=cfg.camada.titulo; $('c-detalle').textContent=cfg.camada.detalle;
+  $('c-tarjeta').innerHTML=S.camada({ref:'EJEMPLO',camada:Object.assign({lleva:cfg.camada.meta-1,porVenir:0},cfg.camada)},0); $('info-camada').hidden=!!t; $('info').hidden=$('reglas').hidden=false;
 }
 function trae(primera){ return api('tarjeta',{k:k}).then(function(d){ if(primera) guarda(k); muestra(d); }).catch(function(e){ if(e.status===404){ guarda(''); if(primera) nueva(); else location.reload(); } else if(primera){ $('ejemplo').textContent='No pudimos cargar tu tarjeta. Revisa tu conexión y recarga la página.'; $('ejemplo').hidden=false; } }); }
 function nueva(){ if(REF) $('alta-txt').textContent='Alguien de TRATAK CAT te invitó: empiezas con una huella de regalo.'; muestraEjemplo(cfg.abierto?'Así se ve tu tarjeta':'Así se verá tu tarjeta'); $(cfg.abierto?'alta':'pronto').hidden=false; }
