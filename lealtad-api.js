@@ -46,21 +46,33 @@ export function agregarHuella(m, h, cfg, ahora = Date.now()) {
   if (p) m.premios.push({ id: azar(8), h: nueva.id, n, v: m.vuelta, titulo: p.titulo, detalle: p.detalle, ganado: nueva.f, vence: new Date(ahora + cfg.vigencia_premio_dias * DIA).toISOString() });
   return p || null;
 }
+// La Camada: personas que alguien trajo. Se anotan al registrarse y cuentan cuando pagan su primer curso.
+export function premiarCamada(m, cfg, ahora = Date.now()) {
+  const c = cfg.camada, completas = Math.floor((m.camada || []).filter((x) => x.vino).length / c.meta);
+  const dados = m.premios.filter((p) => p.tipo === 'camada');
+  if (completas > dados.length) m.premios.push({ id: azar(8), tipo: 'camada', n: c.meta, titulo: c.titulo, detalle: c.detalle, ganado: new Date(ahora).toISOString(), vence: new Date(ahora + cfg.vigencia_premio_dias * DIA).toISOString() });
+  else if (completas < dados.length && !dados[dados.length - 1].canjeado) m.premios.splice(m.premios.indexOf(dados[dados.length - 1]), 1);
+}
+function vistaCamada(m, cfg, ahora) {
+  const c = cfg.camada, lista = m.camada || [], total = lista.filter((x) => x.vino).length, resto = total % c.meta;
+  const listo = m.premios.some((p) => p.tipo === 'camada' && !p.canjeado && Date.parse(p.vence) > ahora);
+  return { nombre: c.nombre, meta: c.meta, titulo: c.titulo, detalle: c.detalle, total, lleva: total && !resto && listo ? c.meta : resto, porVenir: lista.length - total };
+}
 export function vista(m, cfg, ahora = Date.now()) {
   const huellas = m.huellas.filter((x) => x.v === m.vuelta).map((x) => ({ f: x.f, tipo: x.tipo, topico: x.topico || '' }));
   const prox = cfg.premios.find((p) => p.n > huellas.length);
   return {
-    programa: cfg.programa, meta: cfg.meta, huellas, premios: cfg.premios,
+    programa: cfg.programa, meta: cfg.meta, huellas, premios: cfg.premios, camada: vistaCamada(m, cfg, ahora),
     porCanjear: m.premios.filter((p) => !p.canjeado && Date.parse(p.vence) > ahora),
     siguiente: prox ? prox.titulo + ' (te falta' + (prox.n - huellas.length === 1 ? ' 1 huella)' : 'n ' + (prox.n - huellas.length) + ' huellas)') : 'Tarjeta completa. Tu próxima visita abre una nueva.',
   };
 }
-const visitas = (m) => m.huellas.filter((x) => x.tipo !== 'invitado');
+const visitas = (m) => m.huellas.filter((x) => x.tipo !== 'regalo');
 
 export class LealtadDB {
   constructor(state, env) { this.st = state.storage; this.env = env; this.state = state; }
 
-  async cfg() { const g = (await this.st.get('config')) || {}; return { ...BASE, abierto: !!g.abierto, premios: BASE.premios.map((p) => ({ ...p, ...((g.premios || {})[p.n] || {}) })) }; }
+  async cfg() { const g = (await this.st.get('config')) || {}; return { ...BASE, abierto: !!g.abierto, camada: { ...BASE.camada, ...(g.camada || {}) }, premios: BASE.premios.map((p) => ({ ...p, ...((g.premios || {})[p.n] || {}) })) }; }
   async por(indice, valor) { const id = valor && (await this.st.get(indice + ':' + valor)); return id ? this.st.get('m:' + id) : null; }
   async guarda(m) { m.act = Date.now(); await this.st.put('m:' + m.id, m); }
   async todos() { return [...(await this.st.list({ prefix: 'm:' })).values()]; }
@@ -119,11 +131,25 @@ export class LealtadDB {
       await this.st.put('rl', rl.concat({ ip, t: ahora }).slice(-1000));
     }
     if (await this.st.get('tel:' + tel)) throw falla('Ese WhatsApp ya tiene tarjeta. Pídenos tu enlace por WhatsApp y te lo mandamos.', 409, { existe: true });
-    const amigo = await this.por('ref', str(b.ref, 12).toUpperCase());
-    const m = { id: azar(8), k: azar(24), tok: azar(24), ref: azar(6), nombre, tel, avisos: b.avisos === true, topico: cfg.topicos.some((t) => t.id === b.topico) ? b.topico : '', alta: new Date().toISOString(), privacidad: staff ? 'en caja' : new Date().toISOString(), vuelta: 1, huellas: [], premios: [], ...(amigo ? { invito: amigo.id } : {}) };
+    const m = { id: azar(8), k: azar(24), tok: azar(24), ref: azar(6), nombre, tel, avisos: b.avisos === true, topico: cfg.topicos.some((t) => t.id === b.topico) ? b.topico : '', alta: new Date().toISOString(), privacidad: staff ? 'en caja' : new Date().toISOString(), vuelta: 1, huellas: [], premios: []};
     await this.st.put({ ['tel:' + tel]: m.id, ['k:' + m.k]: m.id, ['ref:' + m.ref]: m.id });
+    await this.invitar(m, await this.por('ref', str(b.ref, 12).toUpperCase()), cfg);
     await this.guarda(m);
     return staff ? this.privada(m, cfg) : { k: m.k, ...this.publica(m, cfg) };
+  }
+
+  async invitar(m, amigo, cfg) {
+    if (!amigo || amigo.id === m.id) return;
+    m.invito = amigo.id;
+    for (let i = 0; i < cfg.camada.regalo_invitado; i++) agregarHuella(m, { tipo: 'regalo' }, cfg);
+    amigo.camada = (amigo.camada || []).concat({ de: m.id, f: new Date().toISOString() });
+    await this.guarda(amigo); this.empuja(amigo, cfg);
+  }
+  async camada(m, cfg, vino) {
+    const am = m.invito && (await this.st.get('m:' + m.invito)), x = am && (am.camada || []).find((c) => c.de === m.id);
+    if (!x || !!x.vino === vino) return;
+    if (vino) x.vino = new Date().toISOString(); else delete x.vino;
+    premiarCamada(am, cfg); await this.guarda(am); this.empuja(am, cfg);
   }
 
   async login(b, secreto) {
@@ -144,10 +170,11 @@ export class LealtadDB {
     const con = ms.filter((m) => visitas(m).length), rep = con.filter((m) => new Set(visitas(m).map((h) => diaMX(Date.parse(h.f)))).size > 1);
     const huecos = []; let mes = 0;
     for (const m of con) { const d = [...new Set(visitas(m).map((h) => diaMX(Date.parse(h.f))))].map((x) => Date.parse(x)).sort(); for (let i = 1; i < d.length; i++) huecos.push((d[i] - d[i - 1]) / DIA); mes += visitas(m).filter((h) => Date.parse(h.f) > ahora - 30 * DIA).length; }
+    const nombres = Object.fromEntries(ms.map((m) => [m.id, m.nombre]));
     const prem = ms.flatMap((m) => m.premios);
     return {
       cfg: { ...cfg, wallets: { google: googleListo(this.env), apple: appleListo(this.env), appleAvisa: appleAvisa(this.env) } },
-      miembros: ms.map((m) => this.privada(m, cfg)).sort((a, b) => (b.ultima || b.alta).localeCompare(a.ultima || a.alta)),
+      miembros: ms.map((m) => ({ ...this.privada(m, cfg), invitadoPor: m.invito ? nombres[m.invito] || 'alguien que ya no está' : '' })).sort((a, b) => (b.ultima || b.alta).localeCompare(a.ultima || a.alta)),
       numeros: { miembros: ms.length, asistieron: con.length, regresaron: rep.length, huellas30: mes, dias: huecos.length ? Math.round(huecos.reduce((a, b) => a + b, 0) / huecos.length) : null, ganados: prem.length, canjeados: prem.filter((p) => p.canjeado).length, invitados: ms.filter((m) => m.invito && visitas(m).length).length },
     };
   }
@@ -166,6 +193,7 @@ export class LealtadDB {
       const g = (await this.st.get('config')) || {};
       if ('abierto' in b) g.abierto = b.abierto === true;
       if (b.premios) { g.premios = {}; for (const p of BASE.premios) { const x = b.premios[p.n] || {}; g.premios[p.n] = { titulo: str(x.titulo, 60) || p.titulo, detalle: str(x.detalle, 240) || p.detalle }; } }
+      if (b.camada) g.camada = { titulo: str(b.camada.titulo, 60) || BASE.camada.titulo, detalle: str(b.camada.detalle, 240) || BASE.camada.detalle };
       await this.st.put('config', g); return { ok: true, cfg: await this.cfg() };
     }
     if (b.op === 'aviso') {
@@ -187,30 +215,29 @@ export class LealtadDB {
       const primera = !visitas(m).length, topico = cfg.topicos.some((t) => t.id === b.topico) ? b.topico : '';
       const lote = azar(6);
       for (let i = 0; i < a.huellas; i++) gano = agregarHuella(m, { tipo: a.id, topico, por: quien, lote }, cfg) || gano;
-      if (primera && m.invito) {
-        const am = await this.st.get('m:' + m.invito);
-        if (am) {
-          const vActual = am.huellas.filter((x) => x.v === am.vuelta).length >= cfg.meta ? am.vuelta + 1 : am.vuelta;
-          if (am.huellas.filter((h) => h.tipo === 'invitado' && h.v === vActual).length < cfg.max_invitados_por_vuelta) { agregarHuella(am, { tipo: 'invitado', de: m.id, lote }, cfg); await this.guarda(am); this.empuja(am, cfg); }
-        }
-      }
+      if (primera) await this.camada(m, cfg, true);
     } else if (b.op === 'deshacer') {
       const u = m.huellas[m.huellas.length - 1];
-      if (!u) throw falla('No hay huellas que quitar.');
-      const quita = m.huellas.filter((h) => (u.lote && u.tipo !== 'invitado' ? h.lote === u.lote && h.tipo === u.tipo : h.id === u.id)).map((h) => h.id);
+      if (!u || u.tipo === 'regalo') throw falla('No hay huellas que quitar.');
+      const quita = m.huellas.filter((h) => (u.lote ? h.lote === u.lote : h.id === u.id)).map((h) => h.id);
       if (m.premios.some((p) => quita.includes(p.h) && p.canjeado)) throw falla('Esa huella ya dio un premio que se entregó.', 409);
       m.huellas = m.huellas.filter((h) => !quita.includes(h.id)); m.premios = m.premios.filter((p) => !quita.includes(p.h));
       m.vuelta = Math.max(1, ...m.huellas.map((h) => h.v));
-      if (m.invito && !visitas(m).length) { // si era su primera visita, también se retira la huella de quien invitó
-        const am = await this.st.get('m:' + m.invito), hx = am && am.huellas.find((h) => h.tipo === 'invitado' && h.de === m.id);
-        if (hx && !am.premios.some((p) => p.h === hx.id && p.canjeado) && am.huellas[am.huellas.length - 1].id === hx.id) { am.huellas.pop(); am.premios = am.premios.filter((p) => p.h !== hx.id); am.vuelta = Math.max(1, ...am.huellas.map((h) => h.v)); await this.guarda(am); this.empuja(am, cfg); }
-      }
+      if (!visitas(m).length) await this.camada(m, cfg, false); // era su primera visita: deja de contar en la camada
     } else if (b.op === 'canje') {
       const p = m.premios.find((x) => x.id === b.premio); if (!p) throw falla('Ese premio no existe.', 404);
       if (p.canjeado) throw falla('Ese premio ya se entregó.', 409);
       if (Date.parse(p.vence) < Date.now() && !b.forzar) throw falla('Ese premio ya venció.', 409, { vencido: true });
       p.canjeado = new Date().toISOString(); p.por = quien;
+    } else if (b.op === 'invito') {
+      if (m.invito) throw falla('Ya tiene registrado quién le invitó.', 409);
+      if (visitas(m).length) throw falla('Solo se puede anotar antes de su primera visita.', 409);
+      const am = await this.por('ref', str(b.ref, 12).toUpperCase());
+      if (!am || am.id === m.id) throw falla('No encontramos a quien le invitó.', 404);
+      await this.invitar(m, am, cfg);
     } else if (b.op === 'borrar') {
+      const am = m.invito && (await this.st.get('m:' + m.invito));
+      if (am && (am.camada || []).some((c) => c.de === m.id && !c.vino)) { am.camada = am.camada.filter((c) => c.de !== m.id); await this.guarda(am); this.empuja(am, cfg); }
       await this.st.delete(['m:' + m.id, 'tel:' + m.tel, 'k:' + m.k, 'ref:' + m.ref]); return { ok: true, borrado: m.id };
     } else throw falla('Operación desconocida.');
     await this.guarda(m); this.empuja(m, cfg);

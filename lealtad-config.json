@@ -2,7 +2,13 @@
   "programa": "Nueve Vidas",
   "meta": 9,
   "vigencia_premio_dias": 90,
-  "max_invitados_por_vuelta": 2,
+  "camada": {
+    "nombre": "La Camada",
+    "meta": 3,
+    "regalo_invitado": 1,
+    "titulo": "Micro-taller gratis o su valor en un tópico",
+    "detalle": "Elige un micro-taller de 2 horas sin costo, o descuenta ese valor de un tópico del plan de estudios."
+  },
   "actividades": [
     {"id": "clase", "nombre": "Clase", "huellas": 1},
     {"id": "mentoria", "nombre": "Mentoría", "huellas": 1},
