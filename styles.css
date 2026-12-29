@@ -851,11 +851,8 @@ footer.wrap{ padding-top:40px; }
 .btn.fx-magia{ animation:fxVibra 11s ease-in-out infinite; }
 @keyframes fxVibra{ 0%,14%,100%{ transform:none; } 1.3%{ transform:translateX(-3px) rotate(-1.4deg) scale(1.03); } 3%{ transform:translateX(3px) rotate(1.4deg) scale(1.04); } 5%{ transform:translateX(-3px) rotate(-1.2deg) scale(1.03); } 7%{ transform:translateX(3px) rotate(1.2deg) scale(1.04); } 9%{ transform:translateX(-2px) rotate(-.8deg) scale(1.03); } 11%{ transform:translateX(2px) rotate(.8deg) scale(1.03); } 12.5%{ transform:scale(1.03); } }
 .fx-chispas{ position:absolute; inset:0; pointer-events:none; z-index:3; }
-.fx-chispas i{ position:absolute; left:0; top:0; width:0; height:0; offset-path:inset(-5px round 6px); offset-rotate:auto; animation:fxOrbita 14s linear infinite; }
-.fx-chispas i::before{ content:''; position:absolute; left:-4px; top:-4px; width:8px; height:8px; background:#ffe27a; clip-path:polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); filter:drop-shadow(0 0 3px rgba(255,226,122,.9)); opacity:.95; }
-.fx-chispas i::after{ content:''; position:absolute; right:2px; top:-2px; width:86px; height:4px; border-radius:4px; background:linear-gradient(90deg, rgba(255,200,60,0), rgba(255,208,80,.28) 45%, rgba(255,232,150,.75)); filter:blur(1.3px) drop-shadow(0 0 5px rgba(255,201,40,.55)); }
-.fx-chispas i:nth-child(1){ --o:0%; } .fx-chispas i:nth-child(2){ --o:17%; } .fx-chispas i:nth-child(3){ --o:33%; }
-.fx-chispas i:nth-child(4){ --o:50%; } .fx-chispas i:nth-child(5){ --o:67%; } .fx-chispas i:nth-child(6){ --o:83%; }
+.fx-chispas i{ position:absolute; left:0; top:0; width:var(--s,4px); height:var(--s,4px); margin:calc(var(--s,4px) / -2) 0 0 calc(var(--s,4px) / -2); border-radius:50%; background:#ffd96a; opacity:var(--a,.5); box-shadow:0 0 5px 1px rgba(255,201,40,.5); filter:blur(1px); offset-path:inset(-5px round 8px); offset-rotate:0deg; animation:fxOrbita 14s linear infinite; }
+.fx-chispas i.cab{ border-radius:0; background:#ffe27a; clip-path:polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); box-shadow:none; filter:drop-shadow(0 0 3px rgba(255,226,122,.95)); }
 @keyframes fxOrbita{ from{ offset-distance:var(--o); } to{ offset-distance:calc(var(--o) + 100%); } }
 
 /* 2) Experiencias en la naturaleza: enredaderas que van cubriendo el botón + «¡Nuevo!» */
