@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/icon_32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/icons/icon_16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/icons/icon_180.png">
+<link rel="manifest" href="/manifest.json">
+<link rel="stylesheet" href="styles.css?v=65">
+<link rel="stylesheet" href="assets/shishi.css?v=40">
+<meta name="apple-mobile-web-app-title" content="TRATAK CAT">
+<meta name="theme-color" content="#2a1b55">
+<title>Tu primera clase · Hazlo en 2 horas y llévatelo · TRATAK CAT</title>
+<meta name="description" content="Clases individuales o en grupo de hasta 4 personas: imprime tu pieza en cerámica LDM, crea tu biomaterial o haz tu primera obra en VR en 2 horas. Primera probada del plan de estudios de TRATAK CAT.">
+<link rel="canonical" href="https://tratakcat.com/primera-clase.html">
+<style>
+  /* Página "Tu primera clase" — precios en el objeto PRECIOS del script */
+  :root{ --tk-ink:#1f1830; --tk-mor:#5b3aa8; --tk-amb:#b8602f; --tk-ver:#2f7a47; --tk-card:rgba(255,255,255,.94); --tk-sub:#f1ecfa; --tk-linea:rgba(31,24,48,.18); }
+  body.modo-noche{ --tk-ink:#f3ecff; --tk-card:rgba(31,23,48,.94); --tk-sub:#2a2040; --tk-linea:rgba(243,236,255,.22); --tk-mor:#c9a6ff; --tk-amb:#ffb27a; --tk-ver:#8fe3a2; }
+  *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body{ min-height:100vh; background:linear-gradient(160deg,#c9a6ee 0%,#a9d2f0 50%,#bdeeb2 100%) fixed !important; }
+  body.modo-noche{ background:linear-gradient(160deg,#150f1f 0%,#1a1630 55%,#122019 100%) fixed !important; }
+  body.con-nav .app{ padding-top:10px; }
+  .app{ max-width:960px; margin:0 auto; padding:18px 16px 120px; color:var(--tk-ink); font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; }
+  .app .card{ background:var(--tk-card); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); border-radius:26px; padding:26px 22px; box-shadow:0 12px 40px rgba(60,40,110,.16); margin-bottom:16px; scroll-margin-top:70px; color:var(--tk-ink); }
+  .app h1,.app h2,.app h3{ font-family:Georgia,'Times New Roman',serif; font-weight:400; margin:0 0 10px; line-height:1.12; color:var(--tk-ink); max-width:none; }
+  .app h1{ font-size:clamp(32px,8.4vw,52px); text-wrap:balance; } .app h2{ font-size:clamp(25px,6.2vw,33px); } .app h3{ font-size:21px; }
+  .app p{ margin:0 0 10px; font-size:16px; line-height:1.55; color:var(--tk-ink); } .suave{ opacity:.82; } .fine{ font-size:14px !important; opacity:.78; line-height:1.45; }
+  .borrador{ display:inline-block; font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#7a3b00; background:#ffe9c7; border:1px dashed #b8602f; border-radius:8px; padding:3px 8px; margin-left:6px; vertical-align:middle; }
+  body.modo-noche .borrador{ color:#ffd9a8; background:#3a2a14; }
+  .tag{ display:inline-block; font-size:13px; letter-spacing:.14em; text-transform:uppercase; font-weight:700; background:var(--tk-ink); color:var(--tk-card); border-radius:999px; padding:6px 12px; margin-bottom:12px; }
+  .btns{ display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; }
+  .btn{ display:inline-block; border:0; cursor:pointer; background:var(--tk-mor); color:#fff !important; text-decoration:none; font:inherit; font-weight:700; font-size:15.5px; padding:13px 20px; border-radius:999px; min-height:44px; }
+  body.modo-noche .btn{ background:#c9a6ff; color:#1a1030 !important; }
+  .app .btn.ghost{ background:transparent !important; color:var(--tk-ink) !important; border:1.5px solid var(--tk-ink) !important; } .btn.amb{ background:#9c4a1f; } body.modo-noche .btn.amb{ background:#ffb27a; color:#2a1200 !important; } .btn.sm{ font-size:14px; padding:10px 14px; }
+  .anclas{ display:flex; gap:6px; overflow-x:auto; background:var(--tk-card); padding:6px; border-radius:999px; margin-bottom:14px; position:sticky; top:6px; z-index:5; scrollbar-width:none; }
+  .anclas::-webkit-scrollbar{ display:none; } .anclas a{ flex:none; text-decoration:none; color:var(--tk-ink); font-weight:700; font-size:14px; padding:11px 14px; border-radius:999px; } .anclas a:hover{ background:var(--tk-ink); color:var(--tk-card); }
+
+  .hero{ position:relative; overflow:hidden; border-radius:30px; min-height:470px; display:flex; align-items:flex-end; margin-bottom:16px; color:#fff; box-shadow:0 16px 46px rgba(30,20,70,.35); background:#241545; }
+  .hero img.fondo{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.5; }
+  .hero::after{ content:''; position:absolute; inset:0; background:linear-gradient(180deg,rgba(25,12,60,.25) 0%,rgba(25,12,60,.9) 82%); }
+  .hero-in{ position:relative; z-index:2; padding:28px 22px 26px; max-width:620px; }
+  .app .hero h1,.app .hero p{ color:#fff; } .app .hero h1 em{ color:#ffd58a; } .hero .tag{ background:rgba(255,255,255,.94); color:#1f1830; } .hero p{ text-shadow:0 1px 8px rgba(0,0,0,.4); }
+  .hero .btn{ background:#fff; color:#1f1830 !important; } .app .hero .btn.ghost{ background:transparent !important; color:#fff !important; border-color:#fff !important; }
+
+  .cifras{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin-top:14px; }
+  .cifra{ background:var(--tk-sub); border-radius:20px; padding:16px 14px; text-align:center; } .cifra b{ display:block; font-family:Georgia,serif; font-weight:400; font-size:clamp(34px,9vw,46px); line-height:1; color:var(--tk-mor); } .cifra span{ display:block; font-size:14px; margin-top:6px; opacity:.85; }
+
+  .grid{ display:grid; gap:14px; margin-top:12px; } @media (min-width:760px){ .g3{ grid-template-columns:repeat(3,1fr); } .g2{ grid-template-columns:repeat(2,1fr); } .g4{ grid-template-columns:repeat(4,1fr); } }
+  .tier,.fondo-c,.pil{ position:relative; border:2px solid var(--ac,var(--tk-mor)); border-radius:22px; padding:20px 18px; background:var(--tk-card); display:flex; flex-direction:column; }
+  .tier .ico,.fondo-c .ico{ font-size:32px; line-height:1; } .tier h3,.fondo-c h3,.pil h3{ margin:6px 0 2px; } .tier .sub{ font-size:14px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; opacity:.7; }
+  .tier .precio,.fondo-c .precio{ font-family:Georgia,serif; font-size:32px; margin:8px 0 0; color:var(--ac,var(--tk-mor)); } .precio small{ display:block; font-family:system-ui,sans-serif; font-size:14px; opacity:.8; color:var(--tk-ink); }
+  .tier ul,.fondo-c ul,.pil ul{ margin:10px 0; padding-left:18px; font-size:14.5px; line-height:1.5; } li{ margin-bottom:3px; }
+  .tier .btn,.fondo-c .btn{ margin-top:auto; text-align:center; background:var(--ac,var(--tk-mor)); } body.modo-noche .tier .btn,body.modo-noche .fondo-c .btn{ color:#14091f !important; }
+  .ahorro{ font-size:14px !important; margin:4px 0 8px !important; opacity:.9; } .ahorro s{ opacity:.75; }
+  .resultado{ background:var(--tk-sub); border-left:4px solid var(--ac,var(--tk-mor)); border-radius:12px; padding:10px 12px; font-size:15px; line-height:1.45; margin:6px 0; }
+  .cinta{ position:absolute; top:-12px; right:14px; background:var(--ac,var(--tk-mor)); color:#fff; font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; padding:4px 10px; border-radius:999px; } body.modo-noche .cinta{ color:#14091f; }
+
+  .calc label.lbl{ font-size:13px; letter-spacing:.1em; text-transform:uppercase; font-weight:700; opacity:.8; display:block; margin:12px 0 6px; }
+  .calc select,.calc input[type=text],.calc input[type=number],.calc textarea{ font:inherit; font-size:16px; color:var(--tk-ink); background:var(--tk-card); border:1.5px solid var(--tk-linea); border-radius:12px; padding:11px; width:100%; }
+  .calc textarea{ min-height:90px; resize:vertical; }
+  .step{ display:inline-flex; align-items:center; background:var(--tk-sub); border-radius:999px; } .step button{ width:46px; height:46px; border:0; background:transparent; font-size:22px; cursor:pointer; color:var(--tk-ink); border-radius:50%; } .step output{ min-width:36px; text-align:center; font-weight:700; font-size:18px; }
+  .total{ background:var(--tk-ink); color:var(--tk-card); border-radius:20px; padding:18px; margin-top:14px; } .total b{ font-family:Georgia,serif; font-weight:400; font-size:clamp(32px,8vw,42px); line-height:1.05; } .total small{ display:block; opacity:.85; margin-top:4px; font-size:14px; }
+
+  .barras{ display:grid; gap:12px; margin-top:12px; } .barra{ } .barra .fila{ display:flex; justify-content:space-between; gap:10px; font-size:14.5px; font-weight:700; margin-bottom:5px; }
+  .barra .riel{ height:16px; border-radius:99px; background:var(--tk-sub); overflow:hidden; } .barra .riel i{ display:block; height:100%; width:0; border-radius:99px; background:linear-gradient(90deg,var(--tk-mor),var(--tk-amb)); transition:width 1.4s cubic-bezier(.2,.8,.2,1); } .barras.on .riel i{ width:var(--w); }
+
+  .ruta{ list-style:none; padding:0; margin:10px 0 0; counter-reset:p; display:grid; gap:12px; } @media (min-width:760px){ .ruta{ grid-template-columns:repeat(4,1fr); } }
+  .ruta li{ counter-increment:p; background:var(--tk-sub); border-radius:20px; padding:16px; position:relative; } .ruta li::before{ content:counter(p); position:absolute; top:-12px; left:14px; width:32px; height:32px; border-radius:50%; background:var(--tk-mor); color:#fff; font-weight:700; display:grid; place-items:center; } body.modo-noche .ruta li::before{ color:#14091f; }
+  .ruta b{ display:block; font-family:Georgia,serif; font-weight:400; font-size:19px; margin:6px 0 4px; }
+  .chips{ display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; } .chips span{ background:var(--tk-sub); border-radius:999px; padding:9px 14px; font-size:14.5px; }
+  .galeria-obra{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px; }
+  .galeria-obra .foto{ margin:0; border-radius:16px; overflow:hidden; background:var(--tk-card); box-shadow:0 6px 18px rgba(60,40,110,.14); }
+  .galeria-obra .foto.grande{ grid-column:1 / -1; }
+  .galeria-obra img{ display:block; width:100%; height:200px; object-fit:cover; }
+  .galeria-obra.tres{ grid-template-columns:repeat(3,1fr); } .galeria-obra.tres .foto.grande{ grid-column:1 / -1; } .galeria-obra.tres .foto.grande img{ height:min(62vw,380px); } .galeria-obra.tres img{ height:170px; }
+  @media(max-width:620px){ .galeria-obra.tres{ grid-template-columns:1fr 1fr; } .galeria-obra.tres img{ height:190px; } }
+  .galeria-obra .grande img{ height:min(62vw,380px); }
+  .galeria-obra figcaption{ font-size:14px; line-height:1.4; padding:8px 11px 10px; color:var(--tk-ink); }
+  .galeria-obra.tres{ grid-template-columns:repeat(3,1fr); } .galeria-obra.tres img{ height:150px; }
+  @media(max-width:620px){ .galeria-obra.tres{ grid-template-columns:1fr 1fr; } .galeria-obra.tres img{ height:170px; } }
+  body.kit-print .galeria-obra{ display:none; }
+  .puente{ border:2px dashed var(--tk-mor); }
+  details.faq{ border-top:1px solid var(--tk-linea); padding:10px 0; } details.faq summary{ cursor:pointer; font-weight:700; min-height:32px; }
+  body.modo-noche .tier,body.modo-noche .fondo-c{ --ac:#c9a6ff !important; }
+  .app .calc h3,.app .puente h2,.app .card h3{ color:var(--tk-ink) !important; opacity:1; }
+  .maullido{ text-align:center; opacity:.8; font-size:14px !important; }
+  a:not(.btn){ color:var(--tk-mor); }
+
+  /* Kit imprimible: al imprimir solo se ve el kit */
+  .kit-print-only{ display:none; }
+  @media print{
+    body.kit-print .app > *:not(#kit), body.kit-print #site-top, body.kit-print #site-floating, body.kit-print .anclas{ display:none !important; }
+    body.kit-print{ background:#fff !important; } body.kit-print #kit{ box-shadow:none; background:#fff; color:#000; } body.kit-print #kit *{ color:#000 !important; } body.kit-print .kit-print-only{ display:block; } body.kit-print .no-print{ display:none !important; }
+  }
+  @media (prefers-reduced-motion:reduce){ .barra .riel i{ transition:none; } }
+
+  .vol-hero-img{ object-position:center 40%; }
+  .pasos{ list-style:none; padding:0; margin:10px 0 0; counter-reset:p; display:grid; gap:12px; } @media (min-width:760px){ .pasos{ grid-template-columns:repeat(4,1fr); } }
+  .pasos li{ counter-increment:p; background:var(--tk-sub); border-radius:20px; padding:18px 16px 16px; position:relative; margin-top:8px; } .pasos li::before{ content:counter(p); position:absolute; top:-12px; left:14px; width:32px; height:32px; border-radius:50%; background:var(--tk-mor); color:#fff; font-weight:700; display:grid; place-items:center; } body.modo-noche .pasos li::before{ color:#14091f; }
+  .pasos b{ display:block; font-family:Georgia,serif; font-weight:400; font-size:19px; margin:6px 0 4px; }
+  .areas{ display:grid; gap:12px; margin-top:12px; } @media (min-width:700px){ .areas{ grid-template-columns:repeat(3,1fr); } }
+  .area{ background:var(--tk-sub); border-radius:20px; padding:18px 16px; } .area svg{ width:34px; height:34px; stroke:var(--tk-mor); fill:none; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; } .area h3{ margin:8px 0 4px; } .area p{ font-size:15px; margin:0; }
+  .noche-card{ border:2px solid var(--tk-ver); }
+  .lista-ok{ list-style:none; padding:0; margin:10px 0; display:grid; gap:8px; } .lista-ok li{ padding-left:30px; position:relative; font-size:15.5px; line-height:1.45; } .lista-ok li::before{ content:''; position:absolute; left:2px; top:3px; width:18px; height:18px; border-radius:50%; background:var(--tk-ver); opacity:.9; } .lista-ok li::after{ content:''; position:absolute; left:8px; top:7px; width:5px; height:9px; border:solid #fff; border-width:0 2px 2px 0; transform:rotate(45deg); } body.modo-noche .lista-ok li::after{ border-color:#14091f; }
+  .tabla-mod{ display:grid; gap:12px; margin-top:12px; } @media (min-width:760px){ .tabla-mod{ grid-template-columns:repeat(3,1fr); } }
+  .mod{ border:2px solid var(--ac,var(--tk-mor)); border-radius:22px; padding:20px 18px; background:var(--tk-card); display:flex; flex-direction:column; } .mod h3{ margin:0; } .mod .dur{ font-family:Georgia,serif; font-size:30px; color:var(--ac,var(--tk-mor)); margin:6px 0; } .mod ul{ margin:8px 0 14px; padding-left:18px; font-size:14.5px; line-height:1.5; } .mod .btn{ margin-top:auto; text-align:center; background:var(--ac,var(--tk-mor)); } body.modo-noche .mod{ --ac:#c9a6ff !important; } body.modo-noche .mod .btn{ color:#14091f !important; }
+  .por-confirmar{ display:inline-block; font-size:13px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:#7a3b00; background:#ffe9c7; border:1px dashed #b8602f; border-radius:8px; padding:2px 8px; margin-left:6px; vertical-align:2px; } body.modo-noche .por-confirmar{ color:#ffd9a8; background:#3a2a14; }
+  .maullido{ text-align:center; opacity:.8; font-size:14px !important; }
+  a:not(.btn){ color:var(--tk-mor); }
+  .app .card h2,.app .card h3{ color:var(--tk-ink) !important; }
+  .hero{ min-height:430px; } .hero img.fondo{ opacity:.55; object-position:center 35%; }
+  .sel{ display:flex; flex-wrap:wrap; align-items:center; gap:14px; margin:12px 0 4px; }
+  .sel .lbl2{ font-weight:700; font-size:15.5px; }
+  .tabla-p{ display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:12px; }
+  .tabla-p button{ font:inherit; cursor:pointer; background:var(--tk-sub); color:var(--tk-ink); border:2px solid transparent; border-radius:16px; padding:12px 6px; text-align:center; min-height:44px; }
+  .tabla-p button b{ display:block; font-family:Georgia,serif; font-weight:400; font-size:clamp(20px,5.4vw,28px); color:var(--tk-mor); } .tabla-p button span{ display:block; font-size:13.5px; opacity:.85; }
+  .tabla-p button[aria-pressed=true]{ border-color:var(--tk-mor); background:var(--tk-card); box-shadow:0 4px 14px rgba(60,40,110,.18); }
+  .cl{ border:2px solid var(--ac,var(--tk-mor)); border-radius:22px; background:var(--tk-card); overflow:hidden; display:flex; flex-direction:column; }
+  .cl img{ width:100%; height:190px; object-fit:cover; display:block; } .cl .in{ padding:16px 16px 18px; display:flex; flex-direction:column; flex:1; }
+  .cl h3{ margin:0 0 4px; } .cl .llevas{ background:var(--tk-sub); border-left:4px solid var(--ac,var(--tk-mor)); border-radius:12px; padding:9px 12px; font-size:15px; line-height:1.4; margin:8px 0; }
+  .cl .precio-c{ font-family:Georgia,serif; font-size:30px; color:var(--ac,var(--tk-mor)); margin:6px 0 0; } .cl .precio-c small{ display:block; font-family:system-ui,sans-serif; font-size:14px; color:var(--tk-ink); opacity:.8; }
+  .cl .btn{ margin-top:auto; text-align:center; background:var(--ac,var(--tk-mor)); } body.modo-noche .cl{ --ac:#c9a6ff !important; } body.modo-noche .cl .btn{ color:#14091f !important; }
+  .puente-plan .chips span{ font-weight:700; }
+</style></head>
+<body>
+<div id="site-top"></div>
+<div id="site-floating"></div>
+<div class="app">
+
+  <header class="hero" id="inicio">
+    <img class="fondo" src="images/plan/ldm-impresion.jpg" alt="" loading="eager">
+    <div class="hero-in">
+      <span class="tag">Tu primera clase · 2 horas</span>
+      <h1>En dos horas, te llevas <em>algo hecho por ti</em>.</h1>
+      <p>Imprime tu propia pieza en cerámica LDM, crea tu biomaterial o haz tu primera obra en realidad virtual. Sin experiencia, solo o en grupo de hasta 4, y a un precio pensado para probar.</p>
+      <div class="btns"><a class="btn" href="#clases">Ver las clases</a><a class="btn ghost" href="#precio">Cuánto cuesta</a></div>
+    </div>
+  </header>
+
+  <nav class="anclas" aria-label="Secciones">
+    <a href="#clases">Clases</a><a href="#precio">Precio</a><a href="#como">Cómo funciona</a><a href="#despues">Y después</a><a href="#dudas">Dudas</a>
+  </nav>
+
+  <section class="card" id="precio">
+    <span class="tag">Precio por persona</span>
+    <h2>Entre más personas, más barato para todos</h2>
+    <p>Puedes venir solo y la clase es para ti. Si se juntan de 2 a 4 personas se abre grupo y el precio por persona baja. Elige cuántos son:</p>
+    <div class="tabla-p" id="tabla-p" role="group" aria-label="Número de personas"></div>
+    <div class="total" aria-live="polite"><b id="t-total"></b><small id="t-nota"></small></div>
+  </section>
+
+  <section class="card" id="clases">
+    <span class="tag">Elige tu clase</span>
+    <h2>Tres formas de empezar</h2>
+    <p>Todas duran unas 2 horas, no necesitas saber nada antes y terminas con algo tuyo.</p>
+    <div class="grid g3">
+      <article class="cl" style="--ac:#5b3aa8">
+        <img src="images/plan/ldm-impresion.jpg" alt="Impresora 3D de cerámica LDM depositando una pieza" loading="lazy">
+        <div class="in"><h3>Imprime tu pieza en cerámica LDM</h3>
+          <p>Diseñas una pieza sencilla y la ves nacer en la impresora 3D de barro, capa por capa.</p>
+          <div class="llevas"><b>Te llevas:</b> tu propia pieza impresa.</div>
+          <p class="precio-c"><span data-precio-pp></span><small>por persona · <span data-n-txt></span></small></p>
+          <a class="btn" data-clase="Imprime tu pieza en cerámica LDM" href="#">Agendar esta clase</a></div>
+      </article>
+      <article class="cl" style="--ac:#2f7a47">
+        <img src="images/plan/bio-placas.jpg" alt="Placas de biomaterial hechas a mano" loading="lazy">
+        <div class="in"><h3>Crea tu propio biomaterial</h3>
+          <p>Mezclas, cocinas y moldeas un material hecho de residuos orgánicos, con tu propia receta.</p>
+          <div class="llevas"><b>Te llevas:</b> tu muestra de biomaterial y su receta.</div>
+          <p class="precio-c"><span data-precio-pp></span><small>por persona · <span data-n-txt></span></small></p>
+          <a class="btn" data-clase="Crea tu propio biomaterial" href="#">Agendar esta clase</a></div>
+      </article>
+      <article class="cl" style="--ac:#1d6fa5">
+        <img src="images/plan/vr-visor.jpg" alt="Persona modelando en realidad virtual con visor" loading="lazy">
+        <div class="in"><h3>Tu primera obra en realidad virtual</h3>
+          <p>Te pones el visor y esculpes en el aire. En una sesión pasas de la hoja en blanco a una obra.</p>
+          <div class="llevas"><b>Te llevas:</b> tu obra en VR, con su archivo y capturas.</div>
+          <p class="precio-c"><span data-precio-pp></span><small>por persona · <span data-n-txt></span></small></p>
+          <a class="btn" data-clase="Tu primera obra en realidad virtual" href="#">Agendar esta clase</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="card puente" id="como">
+    <span class="tag">Cómo funciona</span>
+    <h2>Fácil y sin compromiso</h2>
+    <ol class="pasos">
+      <li><b>Elige</b>La clase y cuántas personas van.</li>
+      <li><b>Escríbenos</b>Por WhatsApp acordamos fecha y hora.</li>
+      <li><b>Ven y haz</b>Dos horas guiadas, con todos los materiales.</li>
+      <li><b>Llévatelo</b>Sales con tu pieza, tu muestra o tu obra.</li>
+    </ol>
+  </section>
+
+  <section class="card puente puente-plan" id="despues">
+    <span class="tag">Y después</span>
+    <h2>Es la primera probada del plan de estudios</h2>
+    <p>Lo que haces en esta clase es un pedacito de uno de los tres tópicos del plan. Si te gusta, puedes seguir profundizando a tu ritmo, sin prisa.</p>
+    <div class="chips"><span>Impresión 3D LDM</span><span>Cultura biomaterial</span><span>Diseño en realidad virtual</span></div>
+    <div class="btns"><a class="btn" href="plan-de-estudios.html">Conocer el plan de estudios</a><a class="btn ghost" href="armar-plan.html">Armar y cotizar mi plan</a></div>
+  </section>
+
+  <section class="card" id="dudas">
+    <span class="tag">Dudas</span>
+    <h2>Preguntas frecuentes</h2>
+    <details class="faq"><summary>¿Necesito experiencia?</summary><p>No. Te guiamos paso a paso y no hace falta saber de diseño ni de tecnología.</p></details>
+    <details class="faq"><summary>¿Puedo ir solo?</summary><p>Sí. La clase puede ser para una sola persona. Si vienes con alguien más, el precio por persona baja, hasta un grupo de 4.</p></details>
+    <details class="faq"><summary>¿Dónde es?</summary><p>Presencial, en Guadalajara. Te confirmamos el lugar y los horarios por WhatsApp al agendar.</p></details>
+    <details class="faq"><summary>¿Qué pasa con mi pieza de cerámica?</summary><p>Te la llevas. El secado y la cocción de la cerámica los coordinamos contigo por WhatsApp.</p></details>
+    <details class="faq"><summary>¿Y si quiero otra clase u otro horario?</summary><p>Escríbenos y lo vemos. Podemos armar un grupo con tus amigos, tu familia o tu equipo.</p></details>
+    <div class="btns"><a class="btn amb" id="wa-gen" href="#">Preguntar por WhatsApp</a></div>
+    <p class="maullido">Te leemos a un maullido. 🐾</p>
+  </section>
+</div>
+<script src="assets/site.js?v=80"></script>
+<script src="assets/shishi.js?v=41"></script>
+<script>
+(function(){
+var WA='523332480289', $=function(s){return document.querySelector(s);};
+/* Precio por persona según el tamaño del grupo (MXN). Edita aquí. */
+var PRECIOS={1:1500,2:1100,3:900,4:800};
+var n=1;
+function mx(v){ return '$'+v.toLocaleString('es-MX'); }
+function wa(t){ return 'https://wa.me/'+WA+'?text='+encodeURIComponent(t); }
+function pinta(){
+  var pp=PRECIOS[n], tot=pp*n;
+  document.querySelectorAll('#tabla-p button').forEach(function(b){ b.setAttribute('aria-pressed', String(+b.dataset.n===n)); });
+  document.querySelectorAll('[data-precio-pp]').forEach(function(e){ e.textContent=mx(pp); });
+  document.querySelectorAll('[data-n-txt]').forEach(function(e){ e.textContent= n===1 ? 'solo tú' : 'grupo de '+n; });
+  $('#t-total').textContent= n===1 ? mx(tot)+' en total' : mx(tot)+' en total ('+n+' × '+mx(pp)+')';
+  $('#t-nota').textContent= n===1 ? 'Clase individual de unas 2 horas, con materiales incluidos.' : 'Grupo de '+n+' personas, unas 2 horas, con materiales incluidos.';
+  document.querySelectorAll('[data-clase]').forEach(function(a){
+    a.href=wa('Hola, quiero agendar mi primera clase: '+a.dataset.clase+'. Somos '+n+(n===1?' persona':' personas')+' ('+mx(pp)+' por persona).'); });
+  $('#wa-gen').href=wa('Hola, tengo una duda sobre las primeras clases de TRATAK CAT.');
+}
+var t=$('#tabla-p');
+[1,2,3,4].forEach(function(k){ var b=document.createElement('button'); b.type='button'; b.dataset.n=k;
+  b.innerHTML='<b>'+mx(PRECIOS[k])+'</b><span>'+(k===1?'1 persona':k+' personas')+'</span>';
+  b.addEventListener('click',function(){ n=k; pinta(); }); t.appendChild(b); });
+pinta();
+fetch('content.json?_='+Date.now()).then(function(r){ return r.json(); }).then(function(c){
+  var R=window.TratakRender; R.applyTheme(c.theme,document.documentElement.style);
+  $('#site-top').innerHTML=R.renderNav(c.theme); $('#site-floating').innerHTML=R.renderFloatingButtons(c.contacto);
+  document.body.classList.add('con-nav'); R.bindGlobalInteractions(c.theme); if(window.Shishi) Shishi.montar(c);
+}).catch(function(){});
+})();
+</script>
+</body>
+</html>
