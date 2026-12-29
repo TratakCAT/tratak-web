@@ -842,3 +842,44 @@ footer.wrap{ padding-top:40px; }
   .whatsapp-flotante, .instagram-flotante, .modo-noche-toggle, .b-sonido{ transition:opacity .25s ease, transform .25s ease; }
   body.fab-desk-oculto .whatsapp-flotante, body.fab-desk-oculto .instagram-flotante, body.fab-desk-oculto .modo-noche-toggle, body.fab-desk-oculto .b-sonido{ opacity:0 !important; transform:translateY(18px) scale(.9) !important; pointer-events:none !important; }
 }
+
+/* ===== Hero: efectos en los 3 botones ===== */
+.hero .cta-row .btn{ position:relative; overflow:visible; }
+.hero .cta-row .btn .btn-txt{ position:relative; z-index:2; }
+
+/* 1) Agenda tu primera clase: brillitos amarillos que giran y el botón vibra; rápido y luego pausa */
+.btn.fx-magia{ animation:fxVibra 5.2s ease-in-out infinite; }
+@keyframes fxVibra{ 0%,34%,100%{ transform:none; } 2%{ transform:translateX(-3px) rotate(-1.4deg) scale(1.03); } 5%{ transform:translateX(3px) rotate(1.4deg) scale(1.04); } 8%{ transform:translateX(-3px) rotate(-1.2deg) scale(1.03); } 11%{ transform:translateX(3px) rotate(1.2deg) scale(1.04); } 14%{ transform:translateX(-2px) rotate(-.8deg) scale(1.03); } 17%{ transform:translateX(2px) rotate(.8deg) scale(1.03); } 20%{ transform:scale(1.04); } 26%{ transform:scale(1.02); } }
+.fx-chispas{ position:absolute; inset:0; pointer-events:none; z-index:3; }
+.fx-chispas i{ position:absolute; left:0; top:0; width:14px; height:14px; margin:-7px 0 0 -7px; background:#ffd84d; clip-path:polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); filter:drop-shadow(0 0 4px #ffe27a) drop-shadow(0 0 8px #ffc928); opacity:0;
+  offset-path:inset(-2px round 4px); offset-rotate:0deg; animation:fxOrbita 5.2s linear infinite; }
+.fx-chispas i:nth-child(1){ animation-delay:0s; }
+.fx-chispas i:nth-child(2){ animation-delay:-.06s; width:9px; height:9px; margin:-4.5px 0 0 -4.5px; }
+.fx-chispas i:nth-child(3){ animation-delay:-.12s; }
+.fx-chispas i:nth-child(4){ animation-delay:-.18s; width:10px; height:10px; margin:-5px 0 0 -5px; }
+.fx-chispas i:nth-child(5){ animation-delay:-.24s; }
+.fx-chispas i:nth-child(6){ animation-delay:-.3s; width:8px; height:8px; margin:-4px 0 0 -4px; }
+@keyframes fxOrbita{ 0%{ offset-distance:0%; opacity:0; transform:scale(.4) rotate(0); } 3%{ opacity:1; transform:scale(1) rotate(60deg); } 30%{ offset-distance:300%; opacity:1; transform:scale(1.1) rotate(540deg); } 34%,100%{ offset-distance:300%; opacity:0; transform:scale(.3) rotate(600deg); } }
+
+/* 2) Experiencias en la naturaleza: enredaderas que van cubriendo el botón + «¡Nuevo!» */
+.btn.fx-enredadera{ isolation:isolate; text-shadow:0 1px 3px rgba(10,40,16,.7); }
+.btn.fx-enredadera::before{ content:''; position:absolute; inset:0; z-index:0; border-radius:inherit; background:linear-gradient(135deg,#2f7a47,#3c9a56 55%,#2a6e41); opacity:0; animation:fxVerde 24s ease-in-out infinite; }
+.fx-vid{ position:absolute; inset:0; z-index:1; overflow:hidden; border-radius:inherit; pointer-events:none; }
+.fx-vid svg{ width:100%; height:100%; display:block; }
+.fx-vid path{ fill:none; stroke:#7de772; stroke-width:2.2; stroke-linecap:round; vector-effect:non-scaling-stroke; stroke-dasharray:1; stroke-dashoffset:1; animation:fxCrece 24s ease-in-out infinite; }
+.fx-vid path:nth-child(2){ animation-delay:.8s; stroke:#a8ff7b; } .fx-vid path:nth-child(3){ animation-delay:1.6s; stroke:#5bd36b; } .fx-vid path:nth-child(4){ animation-delay:2.4s; } .fx-vid path:nth-child(5){ animation-delay:3.2s; stroke:#a8ff7b; }
+@keyframes fxCrece{ 0%{ stroke-dashoffset:1; opacity:1; } 55%,86%{ stroke-dashoffset:0; opacity:1; } 96%,100%{ stroke-dashoffset:0; opacity:0; } }
+@keyframes fxVerde{ 0%{ opacity:0; } 55%,86%{ opacity:.86; } 96%,100%{ opacity:0; } }
+.fx-nuevo{ position:absolute; z-index:4; top:-16px; right:-10px; padding:5px 9px 4px; font:800 13px/1 'Space Grotesk',system-ui,sans-serif; letter-spacing:.02em; text-transform:uppercase; color:#1a1226; background:#ffd84d; border:2px solid #1a1226; border-radius:10px; transform:rotate(8deg); box-shadow:2px 3px 0 #1a1226; text-shadow:none; pointer-events:none; animation:fxPop 2.6s ease-in-out infinite; }
+.fx-nuevo::after{ content:''; position:absolute; left:10px; bottom:-8px; width:10px; height:10px; background:#ffd84d; border-right:2px solid #1a1226; border-bottom:2px solid #1a1226; transform:skewX(-20deg) rotate(45deg); }
+@keyframes fxPop{ 0%,100%{ transform:rotate(8deg) scale(1); } 45%{ transform:rotate(4deg) scale(1.14); } 60%{ transform:rotate(10deg) scale(1.04); } }
+
+/* 3) Ver plan de estudios: de blanco a lila, una y otra vez, despacio */
+.btn.fx-lila{ background:#fff !important; color:#1a1226 !important; border-color:#fff !important; animation:fxLila 6s ease-in-out infinite alternate; }
+@keyframes fxLila{ from{ background-color:#ffffff; border-color:#ffffff; box-shadow:0 0 0 0 rgba(199,118,228,0); } to{ background-color:#c776e4; border-color:#e7c3f5; box-shadow:0 0 18px 2px rgba(199,118,228,.45); } }
+.btn.fx-lila{ animation-name:fxLila; }
+
+@media (prefers-reduced-motion:reduce){
+  .btn.fx-magia, .fx-chispas i, .btn.fx-enredadera::before, .fx-vid path, .fx-nuevo, .btn.fx-lila{ animation:none !important; }
+  .fx-chispas{ display:none; } .fx-vid{ display:none; } .btn.fx-lila{ background-color:#fff; }
+}
