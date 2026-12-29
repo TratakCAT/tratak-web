@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/icons/icon_16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon_180.png">
 <link rel="manifest" href="/manifest.json">
-<link rel="stylesheet" href="styles.css?v=57">
+<link rel="stylesheet" href="styles.css?v=60">
 <link rel="stylesheet" href="assets/shishi.css?v=40">
 <meta name="theme-color" content="#b9edb2">
 <title>Personajes y referentes · TRATAK CAT</title>
@@ -47,7 +47,7 @@
 <div id="site-top"></div>
 <div id="site-floating"></div>
 <div class="app" id="app"><section class="card"><p>Cargando…</p></section></div>
-<script src="assets/site.js?v=77"></script>
+<script src="assets/site.js?v=78"></script>
 <script src="assets/shishi.js?v=41"></script>
 <script>
 (function(){
@@ -77,7 +77,7 @@ fetch('content.json?_='+Date.now()).then(function(r){ return r.json(); }).then(f
       '<h2 style="margin-top:18px">Desde dónde lo abordamos</h2>'+(p.enfoque||[]).map(function(t){ return '<p>'+esc(t)+'</p>'; }).join('')+
       ((p.practica&&p.practica.length)?'<h3 style="margin-top:14px">Cómo se vive en CAT</h3><ul>'+p.practica.map(function(t){ return '<li>'+esc(t)+'</li>'; }).join('')+'</ul>':'')+'</section>'+
       '<section class="card"><h2>Más referentes</h2><div class="otros">'+items.map(function(o){ return o.slug===slug?'':'<a href="personaje.html?slug='+encodeURIComponent(o.slug)+'">'+esc(o.nombre)+'</a>'; }).join('')+'</div>'+
-      '<div class="btns"><a class="btn ghost" href="personaje.html?slug='+encodeURIComponent(ant.slug)+'">← '+esc(ant.nombre)+'</a><a class="btn" href="personaje.html?slug='+encodeURIComponent(sig.slug)+'">'+esc(sig.nombre)+' →</a></div>'+
+      '<div class="btns"><a class="btn ghost" href="personaje.html?slug='+encodeURIComponent(ant.slug)+'">← '+esc(ant.nombre)+'</a><a class="btn" href="personaje.html?slug='+encodeURIComponent(sig.slug)+'">'+esc(sig.nombre)+'</a></div>'+
       '<p class="nota-ed" style="margin-top:14px">Estos perfiles son una introducción y una lectura propia desde CAT; no sustituyen las fuentes originales.</p>'+
       '<div class="btns"><a class="btn ghost" href="plan-de-estudios.html">Conoce el plan de estudios</a><a class="btn ghost" href="experiencias.html">Experiencias en la naturaleza</a></div></section>';
   }

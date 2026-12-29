@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/icons/icon_16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon_180.png">
 <link rel="manifest" href="/manifest.json">
-<link rel="stylesheet" href="styles.css?v=57">
+<link rel="stylesheet" href="styles.css?v=60">
 <link rel="stylesheet" href="assets/shishi.css?v=40">
 <meta name="apple-mobile-web-app-title" content="TRATAK CAT">
 <meta name="theme-color" content="#b9edb2">
@@ -93,7 +93,7 @@
       <span class="tag">TRATAK CAT × El Capricho</span>
       <h1>Una tarde con las manos en la materia y los <em>pies en la tierra.</em></h1>
       <p>Experiencias de unas horas o de un fin de semana en El Capricho, junto a la comunidad ecológica Los Guayabos: tecnología digital, cerámica, biomateriales, hongos y contemplación, en medio del bosque.</p>
-      <div class="btns"><a class="btn" href="#reservar">Reservar mi lugar →</a><a class="btn ghost" href="#experiencias">Ver experiencias</a></div>
+      <div class="btns"><a class="btn" href="#reservar">Reservar mi lugar</a><a class="btn ghost" href="#experiencias">Ver experiencias</a></div>
     </div>
   </header>
 
@@ -167,7 +167,7 @@
       <div><label class="lbl" for="c-fecha">Fecha que te acomoda (opcional)</label><input type="date" id="c-fecha"></div>
     </div>
     <div class="total" id="c-total"></div>
-    <div class="btns"><a class="btn verde" id="c-wa" href="#" target="_blank" rel="noopener">Reservar por WhatsApp →</a></div>
+    <div class="btns"><a class="btn verde" id="c-wa" href="#" target="_blank" rel="noopener">Reservar por WhatsApp</a></div>
     <p class="fine" style="margin-top:10px">Pagas por transferencia sin costo extra, o con tarjeta (se suma la comisión de la plataforma). Con 6 o más personas, descuento de grupo. Para escuelas, empresas y colectivos armamos una propuesta a tu medida.</p>
   </section>
 
@@ -185,11 +185,11 @@
   <section class="card" id="contacto-exp">
     <h2>¿Hablamos?</h2>
     <p>Cuéntanos qué te gustaría vivir y con quién. Te respondemos y armamos la fecha.</p>
-    <div class="btns"><a class="btn verde" href="https://wa.me/523332480289?text=Hola%2C%20quiero%20informes%20de%20las%20experiencias%20en%20El%20Capricho" target="_blank" rel="noopener">WhatsApp →</a></div>
+    <div class="btns"><a class="btn verde" href="https://wa.me/523332480289?text=Hola%2C%20quiero%20informes%20de%20las%20experiencias%20en%20El%20Capricho" target="_blank" rel="noopener">WhatsApp</a></div>
     <p class="maullido">Te leemos a un maullido. 🐾</p>
   </section>
 </div>
-<script src="assets/site.js?v=77"></script>
+<script src="assets/site.js?v=78"></script>
 <script src="assets/shishi.js?v=41"></script>
 <script>
 (function(){
@@ -230,13 +230,13 @@ function $(id){ return document.getElementById(id); }
 function money(x){ return '$'+Math.round(x).toLocaleString('es-MX'); }
 function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 
-$('escalera').innerHTML=EXP.map(function(e){ return '<article class="ex" style="--ac:'+e.color+'">'+(e.cinta?'<span class="cinta">'+e.cinta+'</span>':'')+'<div class="ico">'+TratakRender.iconoSVG(e.emoji)+'</div><h3>'+esc(e.nombre)+'</h3><div class="dur">'+esc(e.dur)+'</div><div class="precio">'+(e.id==='micro'?'<small>desde </small>':'')+money(e.precio)+' <small>por persona</small></div><ul>'+e.lista.map(function(l){ return '<li>'+esc(l)+'</li>'; }).join('')+'</ul><a class="btn" href="#reservar" data-exp="'+e.id+'">Reservar →</a></article>'; }).join('');
+$('escalera').innerHTML=EXP.map(function(e){ return '<article class="ex" style="--ac:'+e.color+'">'+(e.cinta?'<span class="cinta">'+e.cinta+'</span>':'')+'<div class="ico">'+TratakRender.iconoSVG(e.emoji)+'</div><h3>'+esc(e.nombre)+'</h3><div class="dur">'+esc(e.dur)+'</div><div class="precio">'+(e.id==='micro'?'<small>desde </small>':'')+money(e.precio)+' <small>por persona</small></div><ul>'+e.lista.map(function(l){ return '<li>'+esc(l)+'</li>'; }).join('')+'</ul><a class="btn" href="#reservar" data-exp="'+e.id+'">Reservar</a></article>'; }).join('');
 $('tecnicas-g').innerHTML=TEC.map(function(t){ return '<div class="tc"><div class="foto">'+(t[3]?'<img'+(t[3]==='t-sla'?' class="sla"':'')+' src="images/exp/'+t[3]+'.jpg" alt="'+esc(t[1])+'" loading="lazy">':TratakRender.iconoSVG(t[0]))+'</div><div class="cuerpo"><b>'+esc(t[1])+'</b><span class="d">'+esc(t[2])+'</span><h5>Podrías crear</h5><ul>'+t[4].map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul></div></div>'; }).join('');
 $('galeria').innerHTML=GAL.map(function(g){ return '<figure class="gt">'+(g.t==='v'?'<video muted loop playsinline preload="none" poster="'+g.s+'.jpg" data-auto><source src="'+g.s+'.mp4" type="video/mp4"></video>':'<img src="'+g.s+'" alt="'+esc(g.c)+'" loading="lazy">')+'<figcaption>'+esc(g.c)+'</figcaption></figure>'; }).join('');
 
 // mapa: pega aquí el src del iframe de Google Maps (Compartir > Insertar un mapa) para ver el mapa incrustado
 var MAPA_EMBED='https://maps.google.com/maps?q=20.7787863,-103.4127147&t=k&z=17&hl=es&output=embed', MAPA_LINK='https://maps.app.goo.gl/y8Umvj2vc6DFHThW7';
-$('mapa').innerHTML=(MAPA_EMBED?'<iframe src="'+MAPA_EMBED+'" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa satelital: entrada a Los Guayabos"></iframe><div class="btns"><a class="btn verde" href="'+MAPA_LINK+'" target="_blank" rel="noopener">Cómo llegar · abrir en Google Maps ↗</a></div>':'<div class="mapa-card"><div class="pin">📍</div><div><b>Entrada a Los Guayabos</b><span>Abre la ubicación y te lleva con tu app de mapas.</span></div><a class="btn" href="'+MAPA_LINK+'" target="_blank" rel="noopener">Cómo llegar →</a></div>');
+$('mapa').innerHTML=(MAPA_EMBED?'<iframe src="'+MAPA_EMBED+'" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa satelital: entrada a Los Guayabos"></iframe><div class="btns"><a class="btn verde" href="'+MAPA_LINK+'" target="_blank" rel="noopener">Cómo llegar · abrir en Google Maps ↗</a></div>':'<div class="mapa-card"><div class="pin">📍</div><div><b>Entrada a Los Guayabos</b><span>Abre la ubicación y te lleva con tu app de mapas.</span></div><a class="btn" href="'+MAPA_LINK+'" target="_blank" rel="noopener">Cómo llegar</a></div>');
 
 // galería: flechas por clic y deslizamiento al acercar el mouse
 (function(){ var g=$('galeria'), a=g.parentNode.querySelector('.izq'), d=g.parentNode.querySelector('.der'), dir=0, raf=0;
