@@ -1,5 +1,6 @@
 {
   "programa": "Nueve Vidas",
+  "abierto": true,
   "meta": 9,
   "vigencia_premio_dias": 90,
   "camada": {
