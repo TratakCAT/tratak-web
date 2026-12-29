@@ -30,15 +30,15 @@
     "kicker": "Escuela-laboratorio · Guadalajara · En línea ",
     "botones": [
       {
-        "texto": "Agenda tu primera clase →",
+        "texto": "Agenda tu primera clase",
         "link": "https://wa.me/523332480289?text=Hola%2C%20quiero%20agendar%20una%20clase"
       },
       {
-        "texto": "Experiencias en la naturaleza →",
+        "texto": "Experiencias en la naturaleza",
         "link": "experiencias.html"
       },
       {
-        "texto": "Ver plan de estudios →",
+        "texto": "Ver plan de estudios",
         "link": "plan-de-estudios.html"
       }
     ],
@@ -71,7 +71,7 @@
       "imagen_fondo": "/images/exp/estanque.jpg",
       "estilo": "fondo",
       "color_texto": "claro",
-      "boton_texto": "Ver experiencias →",
+      "boton_texto": "Ver experiencias",
       "eyebrow": "Nuevo · El Capricho × Los Guayabos",
       "layout": "fondo_completo",
       "video_fondo": "",
@@ -238,7 +238,7 @@
       "titulo": "Voluntariado: aprende haciendo y quédate a dormir",
       "texto1": "Pasa una jornada, un fin de semana o unas semanas en el taller y el bosque. Hay espacios para pernoctar.",
       "texto2": "Cerámica LDM, biomateriales y regeneración, con alguien que te acompaña.",
-      "boton_texto": "Quiero ser voluntario →",
+      "boton_texto": "Quiero ser voluntario",
       "boton_link": "voluntariado.html",
       "imagen_fondo": "/images/exp/estanque.jpg",
       "estilo": "fondo",
@@ -258,7 +258,7 @@
       "titulo": "Cada día que vienes a aprender deja huella",
       "texto1": "Suma una huella por cada clase, mentoría o taller. Cada tres ganas un premio.",
       "texto2": "",
-      "boton_texto": "Ver mi tarjeta →",
+      "boton_texto": "Ver mi tarjeta",
       "boton_link": "nueve-vidas.html",
       "imagen_fondo": "/images/lealtad/portada.png",
       "estilo": "fondo",
@@ -314,7 +314,7 @@
       "imagen_fondo": "/images/taller-ldm.jpg",
       "estilo": "fondo",
       "color_texto": "claro",
-      "boton_texto": "Agendar visita →",
+      "boton_texto": "Agendar visita",
       "eyebrow": "Quiénes somos",
       "layout": "fondo_completo",
       "video_fondo": "",
@@ -1158,7 +1158,7 @@
       "titulo": "Colabora: becas, proyectos piloto y fondos",
       "texto1": "Empresas, institutos, fundaciones y personas pueden financiar becas, impulsar un piloto de bioconstrucción o apoyar cada mes.",
       "texto2": "Becas desde $9,000. Apoyo mensual desde $120.",
-      "boton_texto": "Ver cómo colaborar →",
+      "boton_texto": "Ver cómo colaborar",
       "boton_link": "colaborar.html",
       "imagen_fondo": "/images/exp/muro.jpg",
       "estilo": "fondo",

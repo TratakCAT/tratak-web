@@ -382,7 +382,7 @@
       '<li><a data-ancla="multimedia" href="' + homeHref + '#multimedia">Video</a></li>' +
       '<li><a href="landing.html">Eventos</a></li>' +
       '</ul>' +
-      '<a class="cta" data-ancla="plan" href="' + homeHref + '#plan">Inscríbete →</a>' +
+      '<a class="cta" data-ancla="plan" href="' + homeHref + '#plan">Inscríbete</a>' +
       '<button type="button" class="menu-burger" data-menu-abrir aria-label="Abrir menú" aria-expanded="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>' +
       '</div></nav>' + renderMenu(homeHref, theme)
     );
@@ -600,7 +600,7 @@
   }
 
   function verTodoLink(id, label) {
-    return '<a class="ver-todo-link" href="pagina-seccion.html?id=' + esc(id) + '">' + (label || 'Ver todo') + ' →</a>';
+    return '<a class="ver-todo-link" href="pagina-seccion.html?id=' + esc(id) + '">' + (label || 'Ver todo') + '</a>';
   }
 
   function renderEstadisticas(s) {
@@ -857,14 +857,14 @@
           var atributos = esExterno ? ' target="_blank" rel="noopener"' : '';
           precioHTML = /\d/.test(it.price || '')
             ? '<a class="price price-link" href="' + esc(link) + '"' + atributos + '>' + esc(it.price) + '</a>'
-            : '<a class="price price-link cotiza" href="' + esc(link) + '"' + atributos + '>Cotizar por WhatsApp →</a>';
+            : '<a class="price price-link cotiza" href="' + esc(link) + '"' + atributos + '>Cotizar por WhatsApp</a>';
         }
         var verClases = (it.clases && it.clases.length) ? '<details class="plan-clases"><summary>Ver las ' + it.clases.length + ' clases</summary>' + clasesLista(it.clases) + '<p class="plan-clases-nota">Después: 3 mentorías especializadas.</p></details>' : '';
         return '<div class="plan-item' + (esPlan ? ' plan-tile' : '') + '">' + img +
           '<div class="plan-item-main">' + (ICONOS[it.icono] ? '<span class="plan-ico">' + iconoSVG(it.icono) + '</span>' : '') + '<span class="code">' + esc(it.code) + '</span><h3>' + esc(it.title) + '</h3>' + (esPlan ? metaChips(it.meta) : '<div class="meta">' + esc(it.meta) + '</div>') + verClases + '</div>' +
           precioHTML + '</div>';
       }).join('') + '</div>' + (s.nota ? '<p class="plan-nota">' + esc(s.nota) + '</p>' : '') + (plega ? '</details>' : '') +
-      '<div class="plan-cta"><a class="btn primary" href="plan-de-estudios.html">Saber más del plan de estudios →</a><a class="btn ghost" href="' + wa + '" target="_blank" rel="noopener">Cotizar por WhatsApp →</a></div></div></section>';
+      '<div class="plan-cta"><a class="btn primary" href="plan-de-estudios.html">Saber más del plan de estudios</a><a class="btn ghost" href="' + wa + '" target="_blank" rel="noopener">Cotizar por WhatsApp</a></div></div></section>';
   }
 
   function productoCard(p, whatsapp) {
@@ -988,7 +988,7 @@
           '<div class="evento-item-contenido">' +
           '<h2>' + esc(tituloPlano) + '</h2><p>' + esc(fechaLinea) + '</p>' +
           '<p class="evento-bloque-desc">' + esc(resumenEvento(landing)) + '</p>' +
-          '<a class="btn primary" href="' + link + '">Ver detalles e inscribirme →</a>' +
+          '<a class="btn primary" href="' + link + '">Ver detalles e inscribirme</a>' +
           '</div>';
 
         if (landing.foto_hero) {
@@ -1025,7 +1025,7 @@
       '<div class="evento-pasado-img">' + img + '</div>' +
       '<div class="evento-pasado-fecha">' + esc(ev.fecha) + '</div>' +
       '<h3>' + esc(ev.titulo) + '</h3>' + descripcionCorta(ev.descripcion) +
-      '<a class="btn ghost evento-pasado-btn" href="' + link + '" target="_blank" rel="noopener">Solicitar que se repita →</a>' +
+      '<a class="btn ghost evento-pasado-btn" href="' + link + '" target="_blank" rel="noopener">Solicitar que se repita</a>' +
       '</div>'
     );
   }
@@ -1264,7 +1264,7 @@
       '<h2>' + esc(landing.titulo_evento_html ? landing.titulo_evento_html.replace(/<[^>]+>/g, ' ') : '') + '</h2>' +
       '<p>' + fechaLinea + '</p>' +
       '<p id="evento-desc">' + esc(landing.descripcion) + '</p>' +
-      '<a class="btn primary" href="landing.html">Ver detalles e inscribirme →</a>' +
+      '<a class="btn primary" href="landing.html">Ver detalles e inscribirme</a>' +
       '</div></div></section>'
     );
   }
