@@ -26,7 +26,7 @@
       "botones"
     ],
     "fuente_titulo": "",
-    "title_em": "forma.",
+    "title_em": "rumbo.",
     "kicker": "Escuela-laboratorio · Guadalajara · En línea ",
     "botones": [
       {
@@ -46,7 +46,24 @@
     "title_line3": "",
     "lede": "Contempla, biofabrica y diseña con materia viva: biomateriales, impresión 3D y realidad virtual.",
     "image": "/images/hero-pieza.jpg",
-    "title_pre": "Démosle "
+    "title_pre": "Dale ",
+    "title_variantes": [
+      "Dale rumbo.",
+      "Despeja el camino.",
+      "Aclara la mente.",
+      "Dale dirección.",
+      "Siembra intención.",
+      "Déjala echar raíz.",
+      "Sigue su cauce.",
+      "Escucha su ritmo.",
+      "Cultívala.",
+      "Haz que florezca.",
+      "Ábrele paso.",
+      "Dale tierra.",
+      "Afina la atención.",
+      "Da el primer paso.",
+      "Hazle espacio."
+    ]
   },
   "secciones": [
     {
@@ -82,7 +99,7 @@
           "title": "Diseño en Realidad Virtual",
           "meta": "Presencial / En línea / Híbrido · 6 sesiones + 3 mentorías (13.5 hrs)",
           "price": "Consultar precio",
-          "imagen": "",
+          "imagen": "/images/plan/vr-visor.jpg",
           "clases": [
             {
               "titulo": "Introducción al espacio virtual",
@@ -115,7 +132,7 @@
           "title": "Cultura Biomaterial",
           "meta": "Presencial / En línea / Híbrido · 6 sesiones + 3 mentorías (13.5 hrs)",
           "price": "Consultar precio",
-          "imagen": "",
+          "imagen": "/images/plan/bio-placas.jpg",
           "clases": [
             {
               "titulo": "Lenguaje bio",
@@ -169,7 +186,7 @@
           "title": "Impresión 3D LDM",
           "meta": "Presencial / En línea / Híbrido · 6 sesiones + 3 mentorías (13.5 hrs)",
           "price": "Consultar precio",
-          "imagen": "",
+          "imagen": "/images/plan/ldm-impresion.jpg",
           "clases": [
             {
               "titulo": "Materia prima",
@@ -206,13 +223,33 @@
       "fuente_titulo": "",
       "fondo": "imagen",
       "color_etiqueta": "#ffedd9",
-      "color_fondo": "#5b52d0",
+      "color_fondo": "#5e56d7",
       "color_titulo": "#ffffff",
       "icono": "laboratorio",
       "titulo": "Plan de estudios",
       "type": "lista_precios",
       "id": "plan",
       "nota": "El precio depende de la modalidad (presencial, en línea o híbrido) y de si vas solo/a o en grupo de 2 a 4 personas. Escríbenos y te cotizamos el mismo día."
+    },
+    {
+      "id": "voluntariado",
+      "type": "destacado",
+      "eyebrow": "Voluntariado · estancias",
+      "titulo": "Voluntariado: aprende haciendo y quédate a dormir",
+      "texto1": "Pasa una jornada, un fin de semana o unas semanas en el taller y el bosque. Hay espacios para pernoctar.",
+      "texto2": "Cerámica LDM, biomateriales y regeneración, con alguien que te acompaña.",
+      "boton_texto": "Quiero ser voluntario →",
+      "boton_link": "voluntariado.html",
+      "imagen_fondo": "/images/exp/estanque.jpg",
+      "estilo": "fondo",
+      "layout": "fondo_completo",
+      "fondo": "imagen",
+      "color_texto": "claro",
+      "color_titulo": "#ffffff",
+      "color_acento": "#a8ff7b",
+      "icono": "hoja",
+      "video_fondo": "",
+      "fuente_titulo": ""
     },
     {
       "id": "nueve-vidas",
@@ -259,12 +296,12 @@
           "image": "/images/whatsapp-image-2026-09-07-at-7.44.03-pm.jpeg"
         }
       ],
-      "color_acento": "#5b52d0",
+      "color_acento": "",
       "color_texto": "oscuro",
       "eyebrow": "Neo-Artesanías",
       "fuente_titulo": "",
       "fondo": "color",
-      "color_fondo": "#f6f1e8",
+      "color_fondo": "#6ebe6e",
       "icono": "semilla",
       "titulo": "Materializaciones bajo pedido",
       "type": "productos",
@@ -324,13 +361,13 @@
         }
       ],
       "color_acento": "#ffffff",
-      "color_texto": "claro",
+      "color_texto": "oscuro",
       "eyebrow": "Materia · Técnica · Contemplación",
       "fuente_titulo": "",
       "fondo": "ninguno",
       "color_etiqueta": "",
-      "color_fondo": "#5b52d0",
-      "color_titulo": "#ffffff",
+      "color_fondo": "#71b7dc",
+      "color_titulo": "#000000",
       "icono": "atomo",
       "titulo": "Los valores de CAT",
       "type": "pilares",
@@ -341,13 +378,13 @@
     },
     {
       "estilo_fuente": null,
-      "color_acento": "#5b52d0",
+      "color_acento": "#5e9dff",
       "color_texto": "oscuro",
       "eyebrow": "Impacto",
       "fuente_titulo": "",
       "fondo": "color",
-      "color_fondo": "#f6f1e8",
-      "color_titulo": "#1a1226",
+      "color_fondo": "#d0f6d0",
+      "color_titulo": "#d946da",
       "icono": "infinito",
       "titulo": "",
       "type": "estadisticas",
@@ -381,10 +418,10 @@
       ],
       "color_acento": "#ed8b66",
       "texto": "La máxima distinción otorgada por el Gobierno del Estado de Jalisco para reconocer a personas, empresas e instituciones que impulsan la innovación, el empleo y la competitividad.",
-      "color_texto": "claro",
+      "color_texto": "oscuro",
       "eyebrow": "Galardón",
       "fondo": "color",
-      "color_fondo": "#5b52d0",
+      "color_fondo": "#5e56d7",
       "color_titulo": "#ffffff",
       "icono": "llama",
       "titulo": "Premio Emprendimiento Jalisco 2026 - Categoría Promesa",
@@ -573,12 +610,12 @@
           "link": "https://tratakcat.com/blog"
         }
       ],
-      "color_acento": "#5b52d0",
+      "color_acento": "",
       "color_texto": "oscuro",
       "eyebrow": "Blog",
       "fuente_titulo": "",
       "fondo": "ninguno",
-      "color_fondo": "#f6f1e8",
+      "color_fondo": "#71b7dc",
       "icono": "libro",
       "titulo": "Historias, narrativas y sueños",
       "type": "blog",
@@ -1131,26 +1168,6 @@
       "color_titulo": "#ffffff",
       "color_acento": "#ffd58a",
       "icono": "corazon",
-      "video_fondo": "",
-      "fuente_titulo": ""
-    },
-    {
-      "id": "voluntariado",
-      "type": "destacado",
-      "eyebrow": "Voluntariado · estancias",
-      "titulo": "Voluntariado: aprende haciendo y quédate a dormir",
-      "texto1": "Pasa una jornada, un fin de semana o unas semanas en el taller y el bosque. Hay espacios para pernoctar.",
-      "texto2": "Cerámica LDM, biomateriales y regeneración, con alguien que te acompaña.",
-      "boton_texto": "Quiero ser voluntario →",
-      "boton_link": "voluntariado.html",
-      "imagen_fondo": "/images/arquitectura/modulos-barro-recien-impresos.jpg",
-      "estilo": "fondo",
-      "layout": "fondo_completo",
-      "fondo": "imagen",
-      "color_texto": "claro",
-      "color_titulo": "#ffffff",
-      "color_acento": "#a8ff7b",
-      "icono": "hoja",
       "video_fondo": "",
       "fuente_titulo": ""
     }

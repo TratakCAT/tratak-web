@@ -815,3 +815,30 @@ footer.wrap{ padding-top:40px; }
 .foot-grid .brand{ font-family:'Fraunces',serif; font-size:22px; }
 .stat .l{ font-size:14px; }
 .stat .n small, .stat .n .u{ font-size:14px; }
+
+/* Plan: foto de lo que se hace sobre cada tópico */
+.gk-foto{ display:block; width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:12px; margin:0 0 8px; box-shadow:0 4px 14px rgba(20,12,45,.22); }
+.gk-item > span{ min-width:0; flex:1; }
+.plan-item.plan-tile .plan-item-img{ width:100%; height:auto; aspect-ratio:16/9; margin-bottom:10px; }
+.plan-item.plan-tile .plan-item-img img{ border-radius:14px !important; }
+.plan-item.plan-tile{ flex-direction:column; align-items:stretch; }
+@media (min-width:781px){ .gk-foto{ max-width:280px; } }
+
+/* Hero: frase rotativa */
+.hero-rota{ display:inline-block; min-height:1.1em; vertical-align:top; transition:opacity .55s ease, filter .55s ease, transform .55s ease; }
+.hero-rota.sale{ opacity:0; filter:blur(8px); transform:translateY(-8px); }
+.hero-rota.entra{ animation:heroEntra .7s ease both; }
+@keyframes heroEntra{ from{ opacity:0; filter:blur(8px); transform:translateY(10px); } to{ opacity:1; filter:none; transform:none; } }
+@media (prefers-reduced-motion:reduce){ .hero-rota, .hero-rota.sale, .hero-rota.entra{ transition:none; animation:none; filter:none; transform:none; opacity:1; } }
+
+/* Hero: color de resalte al azar entre lila, azul y verde de la marca */
+.hero-fondo h1 .hero-rota.t-lila em{ color:#dba6f2 !important; }
+.hero-fondo h1 .hero-rota.t-azul em{ color:#98d0f5 !important; }
+.hero-fondo h1 .hero-rota.t-verde em{ color:#7de772 !important; }
+.hero-rota em{ transition:color .6s ease; }
+
+/* FAB-ESCRITORIO: ocultar al bajar, mostrar al subir */
+@media (min-width:781px){
+  .whatsapp-flotante, .instagram-flotante, .modo-noche-toggle, .b-sonido{ transition:opacity .25s ease, transform .25s ease; }
+  body.fab-desk-oculto .whatsapp-flotante, body.fab-desk-oculto .instagram-flotante, body.fab-desk-oculto .modo-noche-toggle, body.fab-desk-oculto .b-sonido{ opacity:0 !important; transform:translateY(18px) scale(.9) !important; pointer-events:none !important; }
+}

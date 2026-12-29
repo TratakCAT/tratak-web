@@ -389,6 +389,45 @@
   }
 
   // ---------- hero ----------
+  // frase rotativa del hero: cambia cada pocos segundos con un fundido suave (respeta "reducir movimiento")
+  function heroFraseHTML(f) { var i = f.lastIndexOf(' '); var pre = i > 0 ? f.slice(0, i + 1) : '', em = i > 0 ? f.slice(i + 1) : f; return esc(pre) + '<em>' + esc(em) + '</em>'; }
+  // «bolsa» de frases: se barajan y salen todas antes de repetir; se recuerda entre visitas
+  var heroBolsa = null;
+  function heroSiguiente(fr, evita) {
+    if (!heroBolsa) { try { heroBolsa = JSON.parse(localStorage.getItem('hero-bolsa') || '[]').filter(function (x) { return fr.indexOf(x) >= 0; }); } catch (e) { heroBolsa = []; } }
+    if (!heroBolsa.length) {
+      heroBolsa = fr.slice();
+      for (var i = heroBolsa.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = heroBolsa[i]; heroBolsa[i] = heroBolsa[j]; heroBolsa[j] = t; }
+    }
+    var k = heroBolsa.length - 1;
+    if (evita && heroBolsa[k] === evita && heroBolsa.length > 1) k = 0;
+    var f = heroBolsa.splice(k, 1)[0];
+    try { localStorage.setItem('hero-bolsa', JSON.stringify(heroBolsa)); } catch (e) {}
+    return f;
+  }
+  var HERO_TONOS = ['t-lila', 't-azul', 't-verde'];
+  function heroTono(excluye) { var c = HERO_TONOS.filter(function (t) { return t !== excluye; }); return c[Math.floor(Math.random() * c.length)]; }
+  function heroFrase(hero) {
+    var fr = hero.title_variantes;
+    if (!fr || !fr.length) return esc(hero.title_pre) + '<em>' + esc(hero.title_em) + '</em>';
+    var ini = heroSiguiente(fr);
+    return '<span class="hero-rota ' + heroTono() + '" data-frases="' + encodeURIComponent(JSON.stringify(fr)) + '" aria-live="off">' + heroFraseHTML(ini) + '</span>';
+  }
+  var heroRotaOn = false;
+  function iniciaHeroRota() {
+    if (heroRotaOn) return;
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    heroRotaOn = true;
+    setInterval(function () {
+      var el = document.querySelector('.hero-rota'); if (!el || document.hidden) return;
+      var fr; try { fr = JSON.parse(decodeURIComponent(el.getAttribute('data-frases'))); } catch (e) { return; }
+      if (!fr || fr.length < 2) return;
+      var actual = el.textContent.trim();
+      var nueva = heroSiguiente(fr, actual);
+      el.classList.add('sale');
+      setTimeout(function () { var tono = heroTono((el.className.match(/t-(lila|azul|verde)/) || [])[0]); HERO_TONOS.forEach(function (t) { el.classList.remove(t); }); el.classList.add(tono); el.innerHTML = heroFraseHTML(nueva); el.classList.remove('sale'); el.classList.add('entra'); setTimeout(function () { el.classList.remove('entra'); }, 700); }, 600);
+    }, 5200);
+  }
   function renderHero(hero) {
     if (!hero) return '';
     var estiloInline = '';
@@ -410,7 +449,7 @@
       '</div>';
     var bloques = {
       kicker: '<p class="kicker">' + esc(hero.kicker) + '</p>',
-      titulo: '<h1>' + esc(hero.title_line1) + '<br>' + esc(hero.title_pre) + '<em>' + esc(hero.title_em) + '</em><br>' + esc(hero.title_line3) + '</h1>',
+      titulo: '<h1>' + esc(hero.title_line1) + '<br>' + heroFrase(hero) + '<br>' + esc(hero.title_line3) + '</h1>',
       texto: '<p class="lede">' + esc(hero.lede) + '</p>',
       botones: ctas
     };
@@ -599,9 +638,9 @@
   // ---------- gankyil (la espiral triple de Shishi) ----------
   var SHISHI_CFG = {};
   var GK_BRAZOS = [
-    { id: 'contemplacion', color: '#9fcbec', claro: '#c4e0f5', nombre: 'Diseño en Realidad Virtual', pilar: 'Contemplación', desc: 'percepción · mente', re: /\bVR\b|realidad virtual/i },
-    { id: 'tecnologia', color: '#c0a2ec', claro: '#d9c8f6', nombre: 'Impresión 3D LDM', pilar: 'Tecnología', desc: 'técnica · palabra', re: /\bLDM\b|impresi[oó]n 3d/i },
-    { id: 'materialidad', color: '#b9edb2', claro: '#d6f5d1', nombre: 'Cultura Biomaterial', pilar: 'Materialidad', desc: 'materia · cuerpo', re: /biomaterial/i }
+    { id: 'contemplacion', color: '#9fcbec', claro: '#c4e0f5', foto: '/images/plan/vr-visor.jpg', nombre: 'Diseño en Realidad Virtual', pilar: 'Contemplación', desc: 'percepción · mente', re: /\bVR\b|realidad virtual/i },
+    { id: 'tecnologia', color: '#c0a2ec', claro: '#d9c8f6', foto: '/images/plan/ldm-impresion.jpg', nombre: 'Impresión 3D LDM', pilar: 'Tecnología', desc: 'técnica · palabra', re: /\bLDM\b|impresi[oó]n 3d/i },
+    { id: 'materialidad', color: '#b9edb2', claro: '#d6f5d1', foto: '/images/plan/bio-placas.jpg', nombre: 'Cultura Biomaterial', pilar: 'Materialidad', desc: 'materia · cuerpo', re: /biomaterial/i }
   ];
   var GK_TEXTOS = {
     clases: '6',
@@ -701,7 +740,7 @@
   function gankyilBloque(s) {
     if (s.gankyil === false) return '';
     var leyenda = GK_BRAZOS.map(function (b) {
-      return '<li class="gk-item" data-brazo="' + b.id + '" tabindex="0"><i style="background:' + b.color + '"></i><span><strong>' + esc(b.nombre) + '</strong><small>' + esc(b.pilar) + ' · ' + esc(b.desc) + '</small>' + gkPuntosFilas(b.color) + '</span></li>';
+      return '<li class="gk-item" data-brazo="' + b.id + '" tabindex="0"><i style="background:' + b.color + '"></i><span>' + (b.foto ? '<img class="gk-foto" loading="lazy" src="' + b.foto + '" alt="">' : '') + '<strong>' + esc(b.nombre) + '</strong><small>' + esc(b.pilar) + ' · ' + esc(b.desc) + '</small>' + gkPuntosFilas(b.color) + '</span></li>';
     }).join('');
     return '<div class="gk-wrap" data-gk>' +
       '<div class="gk-svg">' + gankyilSVG({ interactivo: true }) + '</div>' +
@@ -1392,6 +1431,7 @@
   }
 
   function bindGlobalInteractions(theme) {
+    iniciaHeroRota(); setTimeout(iniciaHeroRota, 1200);
     bindAnclas();
     bindMenu();
     bindGankyil();
@@ -1511,4 +1551,18 @@
     var y0 = 0, st; window.addEventListener('scroll', function () { if (inicial && scrollY > 90) { inicial = false; cierra(); avisa(); } document.body.classList.add('fab-scroll'); clearTimeout(st); st = setTimeout(function () { document.body.classList.remove('fab-scroll'); }, 900); if (!inicial && document.body.classList.contains('fab-abierto') && Math.abs(scrollY - y0) > 80) cierra(); y0 = scrollY; }, { passive: true });
   }
   [300, 900, 2000, 4500].forEach(function (ms) { setTimeout(montar, ms); });
+})();
+
+/* FAB-ESCRITORIO: en pantallas anchas los botones flotantes se ocultan al bajar y vuelven al subir */
+(function () {
+  var mq = window.matchMedia && matchMedia('(min-width:781px)'); if (!mq) return;
+  var y0 = window.scrollY || 0, oculto = false;
+  window.addEventListener('scroll', function () {
+    if (!mq.matches) { if (oculto) { document.body.classList.remove('fab-desk-oculto'); oculto = false; } y0 = scrollY; return; }
+    var y = scrollY, d = y - y0;
+    if (y < 160) { if (oculto) { document.body.classList.remove('fab-desk-oculto'); oculto = false; } }
+    else if (d > 12 && !oculto) { document.body.classList.add('fab-desk-oculto'); oculto = true; }
+    else if (d < -12 && oculto) { document.body.classList.remove('fab-desk-oculto'); oculto = false; }
+    if (Math.abs(d) > 12) y0 = y;
+  }, { passive: true });
 })();
