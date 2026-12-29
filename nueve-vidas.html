@@ -9,7 +9,7 @@
 <!-- Sin manifest a propósito: así "Agregar a pantalla de inicio" guarda la tarjeta y no la portada. -->
 <link rel="stylesheet" href="styles.css?v=60">
 <link rel="stylesheet" href="assets/shishi.css?v=40">
-<link rel="stylesheet" href="assets/nueve-vidas.css?v=2">
+<link rel="stylesheet" href="assets/nueve-vidas.css?v=3">
 <meta name="apple-mobile-web-app-title" content="Nueve Vidas">
 <meta name="theme-color" content="#c9a6ee">
 <title>Nueve Vidas · Tarjeta de huellas de TRATAK CAT</title>
@@ -50,9 +50,10 @@
   <p class="ejemplo" id="ejemplo" hidden></p>
 
   <section class="card" id="mia" hidden>
-    <a class="btn" id="b-apple" hidden>Agregar a Apple Wallet</a>
-    <button class="btn" id="b-google" type="button" hidden>Agregar a Google Wallet</button>
-    <button class="btn sec" id="b-guardar" type="button">Guardar o mandarme mi tarjeta</button>
+    <a class="btn" id="b-apple" hidden>Agregar mis dos tarjetas a Apple Wallet</a>
+    <button class="btn" id="b-google" type="button" hidden>Agregar mis dos tarjetas a Google Wallet</button>
+    <button class="btn sec" id="b-guardar" type="button">Mandarme el enlace de mis tarjetas</button>
+    <details id="inicio" style="margin-top:18px"><summary>Tenerlas en mi pantalla de inicio</summary><p id="inicio-pasos"></p></details>
     <p class="error" id="e-mia" hidden></p>
   </section>
   <div id="camada" aria-live="polite" hidden></div>
@@ -126,7 +127,7 @@
 <script src="assets/site.js?v=78"></script>
 <script src="assets/shishi.js?v=41"></script>
 <script src="assets/vendor/qrcode.js"></script>
-<script src="assets/nueve-vidas.js?v=2"></script>
+<script src="assets/nueve-vidas.js?v=3"></script>
 <script>
 (function(){
 var $=function(i){ return document.getElementById(i); }, S=window.NueveVidas, q=new URLSearchParams(location.search), DEMO=q.has('demo');
@@ -141,8 +142,10 @@ function muestra(d){
   $('tarjeta').innerHTML=S.tarjeta(d,nuevas); $('mia').hidden=false; $('alta').hidden=true; $('ejemplo').hidden=true;
   if(d.camada){ $('camada').innerHTML=S.camada(d,gatos); $('camada').hidden=$('invitar').hidden=false; $('info-camada').hidden=true; }
   $('titulo').textContent='Hola, '+d.nombre.split(' ')[0]+'.'; $('intro').textContent='Enseña este código al llegar y te ponemos tu huella.';
-  if(cfg.wallets){ var ua=navigator.userAgent, ios=/iPhone|iPad|iPod/.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints>1), and=/Android/.test(ua);
-    $('b-apple').hidden=!cfg.wallets.apple||and; if(!DEMO) $('b-apple').href='/api/lealtad/pase.pkpass?k='+k; $('b-google').hidden=!cfg.wallets.google||ios; }
+  var ua=navigator.userAgent, ios=/iPhone|iPad|iPod/.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints>1), and=/Android/.test(ua);
+  $('inicio-pasos').textContent=ios?'En Safari, toca Compartir y luego "Agregar a inicio". Quedan como una app en tu iPhone.':and?'En Chrome, abre el menú de tres puntos y toca "Agregar a pantalla principal". Quedan como una app en tu teléfono.':'Ábrelas en tu teléfono con el enlace y agrégalas a la pantalla de inicio desde el menú del navegador.';
+  if(cfg.wallets){
+    $('b-apple').hidden=!cfg.wallets.apple||and; if(!DEMO) $('b-apple').href='/api/lealtad/tarjetas.pkpasses?k='+k; $('b-google').hidden=!cfg.wallets.google||ios; }
 }
 function muestraEjemplo(txt){ $('tarjeta').innerHTML=S.tarjeta({programa:cfg.programa,meta:9,premios:cfg.premios||[{n:3},{n:6},{n:9}],nombre:'Tu nombre',id:'EJEMPLO',vuelta:1,porCanjear:[],siguiente:cfg.premios?cfg.premios[0].titulo+' (te falta 1 huella)':'Muy pronto',huellas:[{topico:'nat'},{topico:'ldm'}]}); $('ejemplo').textContent=txt; $('ejemplo').hidden=false; }
 function pintaInfo(){

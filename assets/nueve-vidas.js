@@ -33,16 +33,20 @@
   }
   // La Camada: tarjeta de quien trae personas, con un gatito por cada una
   var GATO = '<path d="M50 90C27 90 12 76 12 55 12 40 13 22 19 10c9 4 17 10 23 17a45 45 0 0 1 16 0c6-7 14-13 23-17 6 12 7 30 7 45 0 21-15 35-38 35z"/>';
-  function camada(t, nuevos) {
-    var c = t.camada, falta = c.meta - c.lleva, h = '';
+  function gatos(c, nuevos) {
+    var h = '';
     for (var i = 0; i < c.meta; i++) {
       var si = i < c.lleva;
       h += '<li class="' + (nuevos && si && i >= c.lleva - nuevos ? 'nueva' : '') + '"><svg viewBox="0 0 100 100" aria-hidden="true" ' + (si ? 'fill="' + ['#f3bd4a', '#7cc4f5', '#6fd08a'][i % 3] + '"' : 'fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="5 4.5"') + '>' + GATO + (si ? '<g fill="none" stroke="#2b1d4f" stroke-width="4" stroke-linecap="round"><path d="M28 54q6 6 12 0M60 54q6 6 12 0M44 68q6 6 12 0"/></g>' : '') + '</svg></li>';
     }
+    return '<ol class="sv-gatos" aria-label="' + c.lleva + ' de ' + c.meta + ' personas">' + h + '</ol>';
+  }
+  function camada(t, nuevos) {
+    var c = t.camada, falta = c.meta - c.lleva;
     return '<article class="sv-tarjeta sv-camada"><div class="sv-fila"><div><span>Trae a ' + c.meta + ' personas</span><strong>' + esc(c.nombre) + '</strong></div><div class="sv-num"><b>' + c.lleva + '</b> de ' + c.meta + '</div></div>' +
-      '<ol aria-label="' + c.lleva + ' de ' + c.meta + ' personas">' + h + '</ol>' +
+      gatos(c, nuevos) +
       '<div class="sv-fila"><div><span>' + (falta ? 'Te falta' + (falta === 1 ? ' 1 persona para' : 'n ' + falta + ' personas para') : 'Premio listo') + '</span><p>' + esc(c.titulo) + '</p>' + (c.porVenir ? '<span>' + (c.porVenir === 1 ? '1 registrada, falta que venga' : c.porVenir + ' registradas, falta que vengan') + '</span>' : '') + '</div>' +
       '<div class="sv-id">' + qr('https://tratakcat.com/nueve-vidas?r=' + t.ref) + '<small>Tu QR para invitar</small></div></div></article>';
   }
-  g.NueveVidas = { camada: camada, COL: COL, esc: esc, huella: huella, rastro: rastro, qr: qr, tarjeta: tarjeta };
+  g.NueveVidas = { gatos: gatos, camada: camada, COL: COL, esc: esc, huella: huella, rastro: rastro, qr: qr, tarjeta: tarjeta };
 })(window);

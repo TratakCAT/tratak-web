@@ -2,7 +2,7 @@
 // Los datos de las personas NO viven en este repositorio (es público): se guardan
 // en un Durable Object de Cloudflare. La caja se protege con el secreto LEALTAD_PASSWORD.
 import BASE from './lealtad-config.json';
-import { googleListo, googleGuardar, googleActualizar, googleAviso, appleListo, appleAvisa, applePase, appleAvisar } from './lealtad-wallet.js';
+import { googleListo, googleGuardar, googleActualizar, googleAviso, appleListo, appleAvisa, applePase, applePaquete, appleAvisar } from './lealtad-wallet.js';
 
 const DIA = 864e5;
 const enc = new TextEncoder();
@@ -56,7 +56,7 @@ export function premiarCamada(m, cfg, ahora = Date.now()) {
 function vistaCamada(m, cfg, ahora) {
   const c = cfg.camada, lista = m.camada || [], total = lista.filter((x) => x.vino).length, resto = total % c.meta;
   const listo = m.premios.some((p) => p.tipo === 'camada' && !p.canjeado && Date.parse(p.vence) > ahora);
-  return { nombre: c.nombre, meta: c.meta, titulo: c.titulo, detalle: c.detalle, total, lleva: total && !resto && listo ? c.meta : resto, porVenir: lista.length - total };
+  return { nombre: c.nombre, meta: c.meta, titulo: c.titulo, detalle: c.detalle, total, lleva: total && !resto && listo ? c.meta : resto, porVenir: lista.length - total, manual: lista.filter((x) => x.por).length };
 }
 export function vista(m, cfg, ahora = Date.now()) {
   const huellas = m.huellas.filter((x) => x.v === m.vuelta).map((x) => ({ f: x.f, tipo: x.tipo, topico: x.topico || '' }));
@@ -102,10 +102,10 @@ export class LealtadDB {
       let u; try { u = await googleGuardar(this.env, m, vista(m, cfg)); } catch (e) { throw falla(e.message, 502); }
       m.google = 1; await this.guarda(m); return json({ url: u });
     }
-    if (es('GET', 'pase.pkpass')) {
+    if (es('GET', 'tarjetas.pkpasses')) {
       const m = await this.por('k', str(url.searchParams.get('k'), 40)); if (!m) throw falla('No encontramos esa tarjeta.', 404);
       if (!appleListo(this.env)) throw falla('Apple Wallet aún no está activado.', 503);
-      return this.pase(m, cfg);
+      return this.pase(m, cfg, 'ambas');
     }
     if (es('POST', 'login')) return this.login(await cuerpo(), secreto);
 
@@ -117,7 +117,7 @@ export class LealtadDB {
   }
 
   publica(m, cfg) { return { nombre: m.nombre, id: m.id, ref: m.ref, vuelta: m.vuelta, visitas: visitas(m).length, ...vista(m, cfg) }; }
-  privada(m, cfg) { return { ...this.publica(m, cfg), tel: m.tel, avisos: m.avisos, topico: m.topico, alta: m.alta, ultima: (visitas(m).slice(-1)[0] || {}).f || null, k: m.k, wallet: [m.google && 'Google', m.apple && 'Apple'].filter(Boolean), historia: m.huellas.slice(-30).reverse(), todosPremios: m.premios }; }
+  privada(m, cfg) { return { ...this.publica(m, cfg), tel: m.tel, avisos: m.avisos, topico: m.topico, alta: m.alta, ultima: (visitas(m).slice(-1)[0] || {}).f || null, k: m.k, wallet: [m.google && 'Google', (m.apple || m.appleC) && 'Apple'].filter(Boolean), historia: m.huellas.slice(-30).reverse(), todosPremios: m.premios }; }
 
   async alta(b, cfg, ip, staff) {
     if (!cfg.abierto && !staff) throw falla('Las inscripciones aún no están abiertas.', 403);
@@ -183,7 +183,7 @@ export class LealtadDB {
   empuja(m, cfg) {
     const t = [];
     if (m.google && googleListo(this.env)) t.push(googleActualizar(this.env, m, vista(m, cfg)));
-    if (m.apple && appleAvisa(this.env)) for (const d of Object.values(m.apple)) t.push(appleAvisar(this.env, d));
+    if (appleAvisa(this.env)) for (const d of new Set(Object.values({ ...m.apple, ...m.appleC }))) t.push(appleAvisar(this.env, d));
     if (t.length) this.state.waitUntil(Promise.allSettled(t).then((rs) => rs.forEach((r) => { if (r.status === 'rejected') console.warn('wallet', String(r.reason)); })));
   }
 
@@ -229,6 +229,11 @@ export class LealtadDB {
       if (p.canjeado) throw falla('Ese premio ya se entregó.', 409);
       if (Date.parse(p.vence) < Date.now() && !b.forzar) throw falla('Ese premio ya venció.', 409, { vencido: true });
       p.canjeado = new Date().toISOString(); p.por = quien;
+    } else if (b.op === 'camada') { // sumar o quitar a mano a alguien que vino sin registrarse
+      const lista = m.camada || [];
+      if (b.quitar) { const i = lista.map((c) => !!c.por).lastIndexOf(true); if (i < 0) throw falla('No hay personas sumadas a mano que quitar.'); m.camada = lista.filter((_, j) => j !== i); }
+      else m.camada = lista.concat({ de: 'mano-' + azar(6), f: new Date().toISOString(), vino: new Date().toISOString(), por: quien });
+      const antes = m.premios.length; premiarCamada(m, cfg); if (m.premios.length > antes) gano = m.premios[m.premios.length - 1];
     } else if (b.op === 'invito') {
       if (m.invito) throw falla('Ya tiene registrado quién le invitó.', 409);
       if (visitas(m).length) throw falla('Solo se puede anotar antes de su primera visita.', 409);
@@ -244,9 +249,10 @@ export class LealtadDB {
     return { ok: true, gano, miembro: this.privada(m, cfg) };
   }
 
-  async pase(m, cfg) {
-    let z; try { z = await applePase(this.env, m, vista(m, cfg), await this.st.get('aviso')); } catch (e) { console.warn('pase', String(e)); throw falla('No pudimos crear el pase de Apple. Revisa los certificados.', 502); }
-    return new Response(z, { headers: { 'content-type': 'application/vnd.apple.pkpass', 'content-disposition': 'attachment; filename="nueve-vidas.pkpass"', 'last-modified': new Date(m.act).toUTCString(), 'cache-control': 'no-store' } });
+  async pase(m, cfg, cual) {
+    const ambas = cual === 'ambas', v = vista(m, cfg), aviso = await this.st.get('aviso');
+    let z; try { z = await (ambas ? applePaquete(this.env, m, v, aviso) : applePase(this.env, m, v, aviso, cual)); } catch (e) { console.warn('pase', String(e)); throw falla('No pudimos crear el pase de Apple. Revisa los certificados.', 502); }
+    return new Response(z, { headers: { 'content-type': 'application/vnd.apple.pkpass' + (ambas ? 'es' : ''), 'content-disposition': 'attachment; filename="tratak-cat.pkpass' + (ambas ? 'es' : '') + '"', 'last-modified': new Date(m.act).toUTCString(), 'cache-control': 'no-store' } });
   }
   // Servicio web que Apple Wallet consulta para mantener el pase al día.
   async apple(req, url, ruta, cfg) {
@@ -254,19 +260,20 @@ export class LealtadDB {
     if (s[0] === 'log') return vacio(200);
     if (s[0] === 'devices' && s[2] === 'registrations' && s[3] === this.env.APPLE_PASS_TYPE_ID && req.method === 'GET' && !s[4]) {
       const desde = Number(url.searchParams.get('passesUpdatedSince')) || 0;
-      const ms = (await this.todos()).filter((m) => m.apple && m.apple[s[1]]), n = ms.filter((m) => m.act > desde);
+      const ms = (await this.todos()).filter((m) => (m.apple && m.apple[s[1]]) || (m.appleC && m.appleC[s[1]])), n = ms.filter((m) => m.act > desde);
       if (!n.length) return vacio(ms.length ? 204 : 404);
-      return json({ serialNumbers: n.map((m) => m.id), lastUpdated: String(Math.max(...n.map((m) => m.act))) });
+      return json({ serialNumbers: n.flatMap((m) => [m.apple && m.apple[s[1]] && m.id, m.appleC && m.appleC[s[1]] && m.id + 'C'].filter(Boolean)), lastUpdated: String(Math.max(...n.map((m) => m.act))) });
     }
     const serie = s[0] === 'passes' ? s[2] : s[4], tipo = s[0] === 'passes' ? s[1] : s[3];
-    const m = serie && tipo === this.env.APPLE_PASS_TYPE_ID && (await this.st.get('m:' + str(serie, 12)));
-    if (!m || !(await iguales(req.headers.get('authorization') || '', 'ApplePass ' + m.tok))) return vacio(401);
-    if (s[0] === 'passes' && req.method === 'GET') return Date.parse(req.headers.get('if-modified-since') || 0) >= Math.floor(m.act / 1000) * 1000 ? vacio(304) : this.pase(m, cfg);
+    const m = serie && tipo === this.env.APPLE_PASS_TYPE_ID && (await this.st.get('m:' + str(serie, 12).slice(0, 8)));
+    const esC = !!serie && serie.length === 9 && serie.endsWith('C'), campo = esC ? 'appleC' : 'apple';
+    if (!m || (serie !== m.id && !esC) || !(await iguales(req.headers.get('authorization') || '', 'ApplePass ' + m.tok))) return vacio(401);
+    if (s[0] === 'passes' && req.method === 'GET') return Date.parse(req.headers.get('if-modified-since') || 0) >= Math.floor(m.act / 1000) * 1000 ? vacio(304) : this.pase(m, cfg, esC ? 'camada' : 'vidas');
     if (s[0] === 'devices' && req.method === 'POST') {
       const t = str((await req.json().catch(() => ({}))).pushToken, 200); if (!/^[0-9a-fA-F]+$/.test(t)) return vacio(400);
-      const ya = m.apple && m.apple[s[1]]; m.apple = { ...(m.apple || {}), [str(s[1], 100)]: t }; await this.st.put('m:' + m.id, m); return vacio(ya ? 200 : 201);
+      const ya = m[campo] && m[campo][s[1]]; m[campo] = { ...(m[campo] || {}), [str(s[1], 100)]: t }; await this.st.put('m:' + m.id, m); return vacio(ya ? 200 : 201);
     }
-    if (s[0] === 'devices' && req.method === 'DELETE') { if (m.apple) delete m.apple[s[1]]; await this.st.put('m:' + m.id, m); return vacio(200); }
+    if (s[0] === 'devices' && req.method === 'DELETE') { if (m[campo]) delete m[campo][s[1]]; await this.st.put('m:' + m.id, m); return vacio(200); }
     return vacio(404);
   }
 }
