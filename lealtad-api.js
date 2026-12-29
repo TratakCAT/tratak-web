@@ -72,7 +72,7 @@ const visitas = (m) => m.huellas.filter((x) => x.tipo !== 'regalo');
 export class LealtadDB {
   constructor(state, env) { this.st = state.storage; this.env = env; this.state = state; }
 
-  async cfg() { const g = (await this.st.get('config')) || {}; return { ...BASE, abierto: !!g.abierto, camada: { ...BASE.camada, ...(g.camada || {}) }, premios: BASE.premios.map((p) => ({ ...p, ...((g.premios || {})[p.n] || {}) })) }; }
+  async cfg() { const g = (await this.st.get('config')) || {}; return { ...BASE, abierto: 'abierto' in g ? g.abierto : BASE.abierto === true, camada: { ...BASE.camada, ...(g.camada || {}) }, premios: BASE.premios.map((p) => ({ ...p, ...((g.premios || {})[p.n] || {}) })) }; }
   async por(indice, valor) { const id = valor && (await this.st.get(indice + ':' + valor)); return id ? this.st.get('m:' + id) : null; }
   async guarda(m) { m.act = Date.now(); await this.st.put('m:' + m.id, m); }
   async todos() { return [...(await this.st.list({ prefix: 'm:' })).values()]; }
