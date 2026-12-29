@@ -428,6 +428,12 @@
       setTimeout(function () { var tono = heroTono((el.className.match(/t-(lila|azul|verde)/) || [])[0]); HERO_TONOS.forEach(function (t) { el.classList.remove(t); }); el.classList.add(tono); el.innerHTML = heroFraseHTML(nueva); el.classList.remove('sale'); el.classList.add('entra'); setTimeout(function () { el.classList.remove('entra'); }, 700); }, 600);
     }, 5200);
   }
+  // efectos de los tres botones del hero (solo decorativos; se apagan con "reducir movimiento")
+  var HERO_FX = [
+    { c: 'fx-magia', h: '<span class="fx-chispas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>' },
+    { c: 'fx-enredadera', h: '<span class="fx-vid" aria-hidden="true"><svg viewBox="0 0 240 60" preserveAspectRatio="none"><path pathLength="1" d="M-4 58 C 18 40, 30 62, 52 44 S 90 34, 112 50 S 156 58, 178 38 S 220 30, 246 46"/><path pathLength="1" d="M-4 30 C 20 46, 40 14, 66 30 S 110 48, 136 26 S 186 12, 210 30 S 238 40, 246 22"/><path pathLength="1" d="M-4 6 C 24 16, 44 -2, 74 12 S 120 24, 150 8 S 200 4, 246 14"/><path pathLength="1" d="M240 64 C 232 44, 246 30, 230 10"/><path pathLength="1" d="M122 66 C 130 48, 114 36, 126 14"/></svg></span><b class="fx-nuevo" aria-hidden="true">¡Nuevo!</b>' },
+    { c: 'fx-lila', h: '' }
+  ];
   function renderHero(hero) {
     if (!hero) return '';
     var estiloInline = '';
@@ -444,7 +450,8 @@
     var ctas =
       '<div class="cta-row">' +
       lista.filter(function (b) { return b && b.texto; }).map(function (b, i) {
-        return '<a class="btn ' + (i === 0 ? 'primary' : 'ghost') + '" href="' + esc(b.link || '#') + '">' + esc(b.texto) + '</a>';
+        var fx = HERO_FX[i] || { c: '', h: '' };
+        return '<a class="btn ' + (i === 0 ? 'primary' : 'ghost') + ' ' + fx.c + '" href="' + esc(b.link || '#') + '">' + fx.h + '<span class="btn-txt">' + esc(b.texto) + '</span></a>';
       }).join('') +
       '</div>';
     var bloques = {
@@ -1565,4 +1572,11 @@
     else if (d < -12 && oculto) { document.body.classList.remove('fab-desk-oculto'); oculto = false; }
     if (Math.abs(d) > 12) y0 = y;
   }, { passive: true });
+})();
+
+/* FAB-CSS: cualquier página con site.js carga las reglas de los botones flotantes si no las tiene ya */
+(function () {
+  var ya = Array.prototype.some.call(document.querySelectorAll('link[rel="stylesheet"]'), function (l) { return /styles\.css|fab\.css/.test(l.getAttribute('href') || ''); });
+  if (ya) return;
+  var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'assets/fab.css?v=3'; document.head.appendChild(l);
 })();
