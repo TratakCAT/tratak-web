@@ -280,6 +280,7 @@
     });
     // páginas del sitio que no son secciones de esta página
     var PAGINAS = [
+      { titulo: 'Tu primera clase', snip: 'Clases de 2 horas, solo o en grupo de hasta 4: imprime tu pieza en LDM, crea tu biomaterial o tu obra en VR', href: 'primera-clase.html', claves: 'primera clase clases individuales probar prueba taller barato precio agendar agenda ldm biomaterial vr realidad virtual ceramica pieza 2 horas grupo' },
       { titulo: 'Voluntariado y estancias', snip: 'Jornadas, fines de semana y estancias en el taller y el bosque; hay espacios para pernoctar', href: 'voluntariado.html', claves: 'voluntariado voluntario voluntarios estancia estancias pernoctar dormir hospedaje alojamiento servicio social practicas intercambio quedarme ayudar' },
       { titulo: 'Colaborar: alianzas, becas y fondos', snip: 'Patrocina becas, financia proyectos piloto, fondos, Patreon y Buy Me a Coffee', href: 'colaborar.html', claves: 'colaborar alianza alianzas becas beca patrocinio donar donativo donacion fondo fondos patreon buy me a coffee organizaciones empresa rse fundacion apoyar voluntariado' },
       { titulo: 'Mi tarjeta · Nueve Vidas', snip: 'Tarjeta de huellas: ganas un premio cada tres visitas', href: 'nueve-vidas.html', claves: 'nueve vidas tarjeta lealtad huella huellas premio premios wallet recompensas puntos sellos' },

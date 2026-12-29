@@ -31,7 +31,7 @@
     "botones": [
       {
         "texto": "Agenda tu primera clase",
-        "link": "https://wa.me/523332480289?text=Hola%2C%20quiero%20agendar%20una%20clase"
+        "link": "primera-clase.html"
       },
       {
         "texto": "Experiencias en la naturaleza",
