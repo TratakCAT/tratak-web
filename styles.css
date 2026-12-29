@@ -847,28 +847,42 @@ footer.wrap{ padding-top:40px; }
 .hero .cta-row .btn{ position:relative; overflow:visible; }
 .hero .cta-row .btn .btn-txt{ position:relative; z-index:2; }
 
-/* 1) Agenda tu primera clase: brillitos amarillos que giran y el botón vibra; rápido y luego pausa */
-.btn.fx-magia{ animation:fxVibra 5.2s ease-in-out infinite; }
-@keyframes fxVibra{ 0%,34%,100%{ transform:none; } 2%{ transform:translateX(-3px) rotate(-1.4deg) scale(1.03); } 5%{ transform:translateX(3px) rotate(1.4deg) scale(1.04); } 8%{ transform:translateX(-3px) rotate(-1.2deg) scale(1.03); } 11%{ transform:translateX(3px) rotate(1.2deg) scale(1.04); } 14%{ transform:translateX(-2px) rotate(-.8deg) scale(1.03); } 17%{ transform:translateX(2px) rotate(.8deg) scale(1.03); } 20%{ transform:scale(1.04); } 26%{ transform:scale(1.02); } }
+/* 1) Agenda tu primera clase: estrellas amarillas que giran despacio y el botón vibra rápido; luego pausa */
+.btn.fx-magia{ animation:fxVibra 7s ease-in-out infinite; }
+@keyframes fxVibra{ 0%,22%,100%{ transform:none; } 2%{ transform:translateX(-3px) rotate(-1.4deg) scale(1.03); } 5%{ transform:translateX(3px) rotate(1.4deg) scale(1.04); } 8%{ transform:translateX(-3px) rotate(-1.2deg) scale(1.03); } 11%{ transform:translateX(3px) rotate(1.2deg) scale(1.04); } 14%{ transform:translateX(-2px) rotate(-.8deg) scale(1.03); } 17%{ transform:translateX(2px) rotate(.8deg) scale(1.03); } 19%{ transform:scale(1.03); } }
 .fx-chispas{ position:absolute; inset:0; pointer-events:none; z-index:3; }
-.fx-chispas i{ position:absolute; left:0; top:0; width:14px; height:14px; margin:-7px 0 0 -7px; background:#ffd84d; clip-path:polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); filter:drop-shadow(0 0 4px #ffe27a) drop-shadow(0 0 8px #ffc928); opacity:0;
-  offset-path:inset(-2px round 4px); offset-rotate:0deg; animation:fxOrbita 5.2s linear infinite; }
-.fx-chispas i:nth-child(1){ animation-delay:0s; }
-.fx-chispas i:nth-child(2){ animation-delay:-.06s; width:9px; height:9px; margin:-4.5px 0 0 -4.5px; }
-.fx-chispas i:nth-child(3){ animation-delay:-.12s; }
-.fx-chispas i:nth-child(4){ animation-delay:-.18s; width:10px; height:10px; margin:-5px 0 0 -5px; }
-.fx-chispas i:nth-child(5){ animation-delay:-.24s; }
-.fx-chispas i:nth-child(6){ animation-delay:-.3s; width:8px; height:8px; margin:-4px 0 0 -4px; }
-@keyframes fxOrbita{ 0%{ offset-distance:0%; opacity:0; transform:scale(.4) rotate(0); } 3%{ opacity:1; transform:scale(1) rotate(60deg); } 30%{ offset-distance:300%; opacity:1; transform:scale(1.1) rotate(540deg); } 34%,100%{ offset-distance:300%; opacity:0; transform:scale(.3) rotate(600deg); } }
+.fx-chispas i{ position:absolute; left:0; top:0; width:17px; height:17px; margin:-8.5px 0 0 -8.5px; background:#ffd84d; clip-path:polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); filter:drop-shadow(0 0 3px #fff3b0) drop-shadow(0 0 7px #ffc928); opacity:0;
+  offset-path:inset(-3px round 4px); offset-rotate:0deg; animation:fxOrbita 7s linear infinite; }
+.fx-chispas i:nth-child(1){ --o:0%; }
+.fx-chispas i:nth-child(2){ --o:17%; width:12px; height:12px; margin:-6px 0 0 -6px; }
+.fx-chispas i:nth-child(3){ --o:34%; }
+.fx-chispas i:nth-child(4){ --o:50%; width:12px; height:12px; margin:-6px 0 0 -6px; }
+.fx-chispas i:nth-child(5){ --o:67%; }
+.fx-chispas i:nth-child(6){ --o:84%; width:12px; height:12px; margin:-6px 0 0 -6px; }
+@keyframes fxOrbita{ 0%{ offset-distance:var(--o); opacity:0; transform:scale(.3) rotate(0); } 5%{ opacity:1; transform:scale(1) rotate(40deg); } 55%{ offset-distance:calc(var(--o) + 200%); opacity:1; transform:scale(1.05) rotate(360deg); } 62%,100%{ offset-distance:calc(var(--o) + 200%); opacity:0; transform:scale(.3) rotate(420deg); } }
 
 /* 2) Experiencias en la naturaleza: enredaderas que van cubriendo el botón + «¡Nuevo!» */
 .btn.fx-enredadera{ isolation:isolate; text-shadow:0 1px 3px rgba(10,40,16,.7); }
 .btn.fx-enredadera::before{ content:''; position:absolute; inset:0; z-index:0; border-radius:inherit; background:linear-gradient(135deg,#2f7a47,#3c9a56 55%,#2a6e41); opacity:0; animation:fxVerde 24s ease-in-out infinite; }
-.fx-vid{ position:absolute; inset:0; z-index:1; overflow:hidden; border-radius:inherit; pointer-events:none; }
-.fx-vid svg{ width:100%; height:100%; display:block; }
-.fx-vid path{ fill:none; stroke:#7de772; stroke-width:2.2; stroke-linecap:round; vector-effect:non-scaling-stroke; stroke-dasharray:1; stroke-dashoffset:1; animation:fxCrece 24s ease-in-out infinite; }
-.fx-vid path:nth-child(2){ animation-delay:.8s; stroke:#a8ff7b; } .fx-vid path:nth-child(3){ animation-delay:1.6s; stroke:#5bd36b; } .fx-vid path:nth-child(4){ animation-delay:2.4s; } .fx-vid path:nth-child(5){ animation-delay:3.2s; stroke:#a8ff7b; }
-@keyframes fxCrece{ 0%{ stroke-dashoffset:1; opacity:1; } 55%,86%{ stroke-dashoffset:0; opacity:1; } 96%,100%{ stroke-dashoffset:0; opacity:0; } }
+.fx-vid{ position:absolute; inset:-7px; z-index:1; overflow:visible; pointer-events:none; }
+.fx-vid svg{ width:100%; height:100%; display:block; overflow:visible; }
+.fx-vid path.v{ fill:none; stroke:#5bd36b; stroke-width:2.6; stroke-linecap:round; vector-effect:non-scaling-stroke; stroke-dasharray:1; stroke-dashoffset:1; animation:fxCrece 24s ease-in-out infinite; filter:drop-shadow(0 1px 1px rgba(10,40,16,.5)); }
+.fx-vid path.v:nth-of-type(2){ animation-delay:1.2s; stroke:#7de772; }
+.fx-vid .hojas path{ fill:#7de772; stroke:#2f7a47; stroke-width:.6; opacity:0; transform-box:fill-box; transform-origin:center; animation:fxHoja 24s ease-in-out infinite; }
+.fx-vid .hojas path:nth-child(2n){ fill:#a8ff7b; }
+.fx-vid .hojas path:nth-child(1){ animation-delay:2.8s; }
+.fx-vid .hojas path:nth-child(2){ animation-delay:3.6s; }
+.fx-vid .hojas path:nth-child(3){ animation-delay:4.4s; }
+.fx-vid .hojas path:nth-child(4){ animation-delay:5.2s; }
+.fx-vid .hojas path:nth-child(5){ animation-delay:6.0s; }
+.fx-vid .hojas path:nth-child(6){ animation-delay:6.8s; }
+.fx-vid .hojas path:nth-child(7){ animation-delay:7.6s; }
+.fx-vid .hojas path:nth-child(8){ animation-delay:8.4s; }
+.fx-vid .hojas path:nth-child(9){ animation-delay:9.2s; }
+.fx-vid .hojas path:nth-child(10){ animation-delay:10.0s; }
+.fx-vid .hojas path:nth-child(11){ animation-delay:10.8s; }
+@keyframes fxCrece{ 0%{ stroke-dashoffset:1; opacity:1; } 50%,86%{ stroke-dashoffset:0; opacity:1; } 96%,100%{ stroke-dashoffset:0; opacity:0; } }
+@keyframes fxHoja{ 0%,4%{ opacity:0; transform:scale(0); } 12%,86%{ opacity:1; transform:scale(1); } 96%,100%{ opacity:0; transform:scale(1); } }
 @keyframes fxVerde{ 0%{ opacity:0; } 55%,86%{ opacity:.86; } 96%,100%{ opacity:0; } }
 .fx-nuevo{ position:absolute; z-index:4; top:-16px; right:-10px; padding:5px 9px 4px; font:800 13px/1 'Space Grotesk',system-ui,sans-serif; letter-spacing:.02em; text-transform:uppercase; color:#1a1226; background:#ffd84d; border:2px solid #1a1226; border-radius:10px; transform:rotate(8deg); box-shadow:2px 3px 0 #1a1226; text-shadow:none; pointer-events:none; animation:fxPop 2.6s ease-in-out infinite; }
 .fx-nuevo::after{ content:''; position:absolute; left:10px; bottom:-8px; width:10px; height:10px; background:#ffd84d; border-right:2px solid #1a1226; border-bottom:2px solid #1a1226; transform:skewX(-20deg) rotate(45deg); }
