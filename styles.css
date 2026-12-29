@@ -894,3 +894,8 @@ footer.wrap{ padding-top:40px; }
 
 /* Línea entre secciones: se desvanece hacia los lados */
 section::before, .seccion-bloque::before{ content:''; position:absolute; top:0; left:0; right:0; height:1px; pointer-events:none; z-index:2; background:linear-gradient(90deg, transparent 0%, var(--line) 22%, var(--line) 78%, transparent 100%); -webkit-mask-image:linear-gradient(90deg,transparent,#000 25%,#000 75%,transparent); mask-image:linear-gradient(90deg,transparent,#000 25%,#000 75%,transparent); opacity:.55; }
+
+/* Agenda tu primera clase: sin fondo, solo letras blancas con las estrellas alrededor */
+.btn.fx-magia, .hero-fondo .btn.fx-magia{ background:transparent !important; border-color:transparent !important; box-shadow:none !important; color:#fff !important; text-shadow:0 1px 3px rgba(0,0,0,.65), 0 0 14px rgba(0,0,0,.45); }
+.btn.fx-magia:hover, .btn.fx-magia:focus-visible{ background:rgba(255,255,255,.12) !important; }
+.btn.fx-magia .btn-txt{ color:#fff !important; }
