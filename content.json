@@ -67,6 +67,27 @@
   },
   "secciones": [
     {
+      "color_acento": "#ef8d8d",
+      "imagen_fondo": "/images/taller-ldm.jpg",
+      "estilo": "fondo",
+      "color_texto": "claro",
+      "boton_texto": "Agendar visita",
+      "eyebrow": "Quiénes somos",
+      "layout": "fondo_completo",
+      "video_fondo": "",
+      "fuente_titulo": "",
+      "texto1": "Un laboratorio-escuela para aprender haciendo, entre técnicas ancestrales y de vanguardia: la materia como origen, la técnica como oficio y la contemplación como manera de estar presentes.",
+      "fondo": "imagen",
+      "texto2": "",
+      "boton_link": "#contacto",
+      "color_titulo": "#d946da",
+      "icono": "ubicacion",
+      "titulo": "C.A.T. Centro de Aprendizaje Tecno-ontológico",
+      "type": "destacado",
+      "id": "taller",
+      "plegada": true
+    },
+    {
       "color_acento": "#7de772",
       "imagen_fondo": "/images/exp/estanque.jpg",
       "estilo": "fondo",
@@ -308,26 +329,6 @@
       "id": "tienda bajo pedido",
       "color_titulo": "#1a1226",
       "color_fondo_noche": "#1f3d27"
-    },
-    {
-      "color_acento": "#ef8d8d",
-      "imagen_fondo": "/images/taller-ldm.jpg",
-      "estilo": "fondo",
-      "color_texto": "claro",
-      "boton_texto": "Agendar visita",
-      "eyebrow": "Quiénes somos",
-      "layout": "fondo_completo",
-      "video_fondo": "",
-      "fuente_titulo": "",
-      "texto1": "Un laboratorio-escuela para aprender haciendo, entre técnicas ancestrales y de vanguardia: la materia como origen, la técnica como oficio y la contemplación como manera de estar presentes.",
-      "fondo": "imagen",
-      "texto2": "",
-      "boton_link": "#contacto",
-      "color_titulo": "#d946da",
-      "icono": "ubicacion",
-      "titulo": "C.A.T. Centro de Aprendizaje Tecno-ontológico",
-      "type": "destacado",
-      "id": "taller"
     },
     {
       "items": [
