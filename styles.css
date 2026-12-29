@@ -899,3 +899,33 @@ section::before, .seccion-bloque::before{ content:''; position:absolute; top:0; 
 .btn.fx-magia, .hero-fondo .btn.fx-magia{ background:transparent !important; border-color:transparent !important; box-shadow:none !important; color:#fff !important; text-shadow:0 1px 3px rgba(0,0,0,.65), 0 0 14px rgba(0,0,0,.45); }
 .btn.fx-magia:hover, .btn.fx-magia:focus-visible{ background:rgba(255,255,255,.12) !important; }
 .btn.fx-magia .btn-txt{ color:#fff !important; }
+
+/* Transiciones: cada bloque se difumina en sus bordes y se funde con el vecino */
+#main-sections .seccion-bloque{ --f:48px; margin-top:calc(var(--f) * -1);
+  -webkit-mask-image:linear-gradient(to bottom, transparent 0, #000 var(--f), #000 calc(100% - var(--f)), transparent 100%), linear-gradient(to right, transparent 0, #000 28px, #000 calc(100% - 28px), transparent 100%);
+  -webkit-mask-composite:source-in; mask-image:linear-gradient(to bottom, transparent 0, #000 var(--f), #000 calc(100% - var(--f)), transparent 100%), linear-gradient(to right, transparent 0, #000 28px, #000 calc(100% - 28px), transparent 100%); mask-composite:intersect; }
+#main-sections .seccion-bloque::before{ display:none; }
+#main-sections .seccion-bloque{ padding-top:calc(64px + 8px); padding-bottom:calc(64px + 8px); }
+
+/* Quiénes somos: contraste y tipografía fluida */
+#taller .bloque-media-overlay{ background:linear-gradient(180deg, rgba(14,9,24,.62) 0%, rgba(14,9,24,.78) 100%) !important; }
+#taller .bloque-contenido{ position:relative; z-index:2; }
+#taller .sec-tit h2, #taller h2{ font-family:'Fraunces',Georgia,serif !important; font-weight:500 !important; color:#fff !important; font-size:clamp(26px, 2.4vw + 17px, 46px) !important; line-height:1.1 !important; letter-spacing:-.012em; text-shadow:0 2px 14px rgba(0,0,0,.55); text-wrap:balance; }
+#taller .eyebrow{ color:#ffd6f4 !important; font-size:clamp(14px, .5vw + 12px, 17px) !important; letter-spacing:.16em; text-transform:uppercase; font-weight:600; text-shadow:0 1px 8px rgba(0,0,0,.5); }
+#taller .sec-icono, #taller .sec-icono svg{ color:#ffd6f4 !important; }
+#taller .sec-cuerpo p, #taller p{ color:#fff !important; font-size:clamp(17px, .55vw + 15px, 21px) !important; line-height:1.68 !important; max-width:62ch; text-shadow:0 1px 10px rgba(0,0,0,.5); text-wrap:pretty; }
+#taller .sec-cuerpo p:first-of-type::first-line{ font-weight:600; }
+#taller .sec-det[open] .sec-cuerpo > *{ animation:qsSube .7s cubic-bezier(.2,.7,.2,1) both; }
+#taller .sec-det[open] .sec-cuerpo > *:nth-child(2){ animation-delay:.12s; } #taller .sec-det[open] .sec-cuerpo > *:nth-child(3){ animation-delay:.24s; }
+@keyframes qsSube{ from{ opacity:0; transform:translateY(12px); filter:blur(4px); } to{ opacity:1; transform:none; filter:none; } }
+@media (prefers-reduced-motion:reduce){ #taller .sec-det[open] .sec-cuerpo > *{ animation:none; } }
+
+/* Bloques plegados: borde difuminado más corto para no comerse el título */
+#main-sections > section.sec-plegada{ --f:30px; padding-top:30px; padding-bottom:30px; }
+
+/* Botones del hero en móvil: más aire */
+@media (max-width:780px){
+  .hero-fondo-contenido .cta-row{ gap:16px 12px; padding-bottom:6px; }
+  .hero-fondo-contenido .cta-row .btn.primary{ margin-bottom:14px; padding:20px 14px; min-height:66px; }
+  .hero-fondo-contenido .cta-row .btn:not(.primary){ margin-top:6px; }
+}

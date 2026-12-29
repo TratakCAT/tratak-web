@@ -1547,7 +1547,7 @@
   var btn = null, t = null, inicial = true, hint = null;
   function avisa() { try { if (sessionStorage.getItem('fab-hint')) return; sessionStorage.setItem('fab-hint', '1'); } catch (e) {} hint = document.createElement('div'); hint.className = 'fab-hint'; hint.textContent = 'Tus accesos están aquí'; hint.setAttribute('role', 'status'); document.body.appendChild(hint); document.body.classList.add('fab-hint-on'); btn.classList.add('fab-pulso'); setTimeout(function () { if (hint) hint.remove(); btn.classList.remove('fab-pulso'); document.body.classList.remove('fab-hint-on'); }, 4200); }
   function cierra() { document.body.classList.remove('fab-abierto'); if (btn) { btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-label', 'Abrir accesos rápidos'); btn.textContent = '＋'; } }
-  function abre() { document.body.classList.add('fab-abierto'); btn.setAttribute('aria-expanded', 'true'); btn.setAttribute('aria-label', 'Cerrar accesos rápidos'); btn.textContent = '＋'; clearTimeout(t); t = setTimeout(cierra, 7000); }
+  function abre() { document.body.classList.add('fab-abierto'); btn.setAttribute('aria-expanded', 'true'); btn.setAttribute('aria-label', 'Cerrar accesos rápidos'); btn.textContent = '＋'; clearTimeout(t); t = setTimeout(cierra, 5000); }
   function montar() {
     if (btn || !document.body) return;
     if (!document.querySelector('.whatsapp-flotante, .instagram-flotante, .modo-noche-toggle, .b-sonido')) return;
@@ -1556,23 +1556,22 @@
     document.body.appendChild(btn); document.body.classList.add('fab-ready'); if (scrollY < 90) { document.body.classList.add('fab-abierto'); btn.setAttribute('aria-expanded', 'true'); btn.setAttribute('aria-label', 'Cerrar accesos rápidos'); } else { inicial = false; }
     document.addEventListener('click', function (e) { if (!inicial && document.body.classList.contains('fab-abierto') && !e.target.closest('.fab-toggle, .whatsapp-flotante, .instagram-flotante, .modo-noche-toggle, .b-sonido')) cierra(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') cierra(); });
-    var y0 = 0, st; window.addEventListener('scroll', function () { if (inicial && scrollY > 90) { inicial = false; cierra(); avisa(); } document.body.classList.add('fab-scroll'); clearTimeout(st); st = setTimeout(function () { document.body.classList.remove('fab-scroll'); }, 900); if (!inicial && document.body.classList.contains('fab-abierto') && Math.abs(scrollY - y0) > 80) cierra(); y0 = scrollY; }, { passive: true });
+    var st; window.addEventListener('scroll', function () { document.body.classList.add('fab-scroll'); clearTimeout(st); st = setTimeout(function () { document.body.classList.remove('fab-scroll'); }, 900); }, { passive: true });
+    if (document.body.classList.contains('fab-abierto')) { clearTimeout(t); t = setTimeout(function () { cierra(); if (inicial) { inicial = false; avisa(); } }, 4500); }
   }
   [300, 900, 2000, 4500].forEach(function (ms) { setTimeout(montar, ms); });
 })();
 
-/* FAB-ESCRITORIO: en pantallas anchas los botones flotantes se ocultan al bajar y vuelven al subir */
+/* FAB-ESCRITORIO: en pantallas anchas los botones flotantes se ocultan solos a los pocos segundos; vuelven al subir o al acercar el cursor a las esquinas */
 (function () {
   var mq = window.matchMedia && matchMedia('(min-width:781px)'); if (!mq) return;
-  var y0 = window.scrollY || 0, oculto = false;
-  window.addEventListener('scroll', function () {
-    if (!mq.matches) { if (oculto) { document.body.classList.remove('fab-desk-oculto'); oculto = false; } y0 = scrollY; return; }
-    var y = scrollY, d = y - y0;
-    if (y < 160) { if (oculto) { document.body.classList.remove('fab-desk-oculto'); oculto = false; } }
-    else if (d > 12 && !oculto) { document.body.classList.add('fab-desk-oculto'); oculto = true; }
-    else if (d < -12 && oculto) { document.body.classList.remove('fab-desk-oculto'); oculto = false; }
-    if (Math.abs(d) > 12) y0 = y;
-  }, { passive: true });
+  var t = null, y0 = window.scrollY || 0;
+  function muestra() { document.body.classList.remove('fab-desk-oculto'); clearTimeout(t); if (mq.matches) t = setTimeout(function () { document.body.classList.add('fab-desk-oculto'); }, 5000); }
+  function arranca() { if (!document.body) return setTimeout(arranca, 100); muestra(); }
+  arranca();
+  window.addEventListener('scroll', function () { var d = scrollY - y0; if (d < -12 || scrollY < 160) muestra(); if (Math.abs(d) > 12) y0 = scrollY; }, { passive: true });
+  document.addEventListener('mousemove', function (e) { if (mq.matches && e.clientY > innerHeight - 340 && (e.clientX > innerWidth - 170 || e.clientX < 170) && document.body.classList.contains('fab-desk-oculto')) muestra(); });
+  document.addEventListener('focusin', function (e) { if (e.target.closest && e.target.closest('.whatsapp-flotante, .instagram-flotante, .modo-noche-toggle, .b-sonido')) muestra(); });
 })();
 
 /* FAB-CSS: cualquier página con site.js carga las reglas de los botones flotantes si no las tiene ya */
